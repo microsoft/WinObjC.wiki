@@ -7,7 +7,7 @@ To use the Windows Bridge for iOS you'll need:
     1. Programming Languages -> Visual C++
     2. Universal Windows App Development Tools (all)
     3. Windows 8.1 and Windows Phone 8.0/8.1 Tools (all)
-- And the SDK itself: [winobjc](https://github.com/Microsoft/WinObjC/releases/download/0.1-preview/winobjc.zip)
+- And the SDK itself: [winobjc](https://github.com/Microsoft/WinObjC/releases/download/0.1.0.151112/winobjc.zip)
 
 ## Build the SDK
 If you'd like to build the SDK from source, you can use the following process:
@@ -34,7 +34,7 @@ The **vsimporter** tool enables you to import your Xcode project into a new Visu
 
 To use the tool:
 
-1. Download the prebuilt SDK from [here](https://github.com/Microsoft/WinObjC/releases/download/0.1-preview/winobjc.zip) and extract the files to a directory (for example `c:\winobjc`)
+1. Download the prebuilt SDK from [here](https://github.com/Microsoft/WinObjC/releases/download/0.1.0.151112/winobjc.zip) and extract the files to a directory (for example `c:\winobjc`)
 2. From a command prompt, navigate to the directory containing your Xcode project, for example `c:\winobjc\samples\WOCCatalog`
 3. At the command prompt, run **vsimporter.exe**
 
@@ -70,7 +70,7 @@ For help running **vsimporter**, use the **-help** option at the command line to
 ### Add Objective-C support to a new (or existing) Visual Studio project
 Rather than importing an existing Xcode project, you can choose to instead add Objective-C functionality to a new or existing VS project using the following process:
 
-1. Download the prebuilt SDK [here](https://github.com/Microsoft/WinObjC/releases/download/0.1-preview/winobjc.zip) and extract the files to a directory.
+1. Download the prebuilt SDK [here](https://github.com/Microsoft/WinObjC/releases/download/0.1.0.151112/winobjc.zip) and extract the files to a directory.
 2. Open a new or existing UWP app project in Visual Studio.
 3. Within the Visual Studio solution, right-click on the project.
 2. Select **Build Dependencies > Build Customizations…**.

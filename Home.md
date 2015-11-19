@@ -7,7 +7,7 @@ To use the Windows Bridge for iOS you'll need:
     1. Programming Languages -> Visual C++
     2. Universal Windows App Development Tools (all)
     3. Windows 8.1 and Windows Phone 8.0/8.1 Tools (all)
-- And the SDK itself: [winobjc](https://github.com/Microsoft/WinObjC/releases/download/0.1.0.151112/winobjc.zip)
+- And the SDK itself: [winobjc](https://github.com/Microsoft/WinObjC/releases/download/0.1.0.151119/winobjc.zip)
 
 ## Build the SDK
 If you'd like to build the SDK from source, you can use the following process:

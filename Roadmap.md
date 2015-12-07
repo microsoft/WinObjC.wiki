@@ -38,4 +38,4 @@ We know – the barrier to entry to getting started with the bridge is too high
 
 ## Improving our Objective-C compiler and runtime
 - [ ] ARM support (currently x86 only)
-- [ ] Compiler optimization support (currently debug builds only)
+- [ ] Compiler optimization support

@@ -1,4 +1,4 @@
-# Quick Start Challenge
+# Quick Start
 
 ## Overview
 

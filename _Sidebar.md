@@ -5,7 +5,7 @@
 * [[Using vsimporter]]
 * [[Adding Objective C to an Existing Project]]
 * [[Using the SDK]]
-* [[Quick Start Challenge]]
+* [[Quick Start]]
 * [[Roadmap]]
 
 **Contributing**

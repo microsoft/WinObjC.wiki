@@ -35,9 +35,7 @@ This process can be used to see/edit properties related to building .m and .mm f
 ## Using Windows APIs from Objective-C
 There are a few different ways to leverage Windows APIs from your Objective-C app. Specifically, you can either add .cpp files to your project and, from there, leverage c++/cx or you can alternatively use Windows APIs directly from Objective-C.
 
-To support direct usage of Windows APIs, the `include/Platform/Windows 8.1/UWP` directory contains a set of header files, each of which maps to a Windows namespace. For example, *WSystem.h* maps to the `Windows::System` namespace and this header file contains an Objective-C projection of the APIs in that namespace. Similarly, classes are prefixed with the letters that constitute their containing namespace, so `Windows::System::Launcher` is presented as an Objective-C `@interface` named *WSLauncher*.
-
-The underlying implementations for these Objective-C projections use the Windows Runtime Library and are located in the libraries in `lib/Windows 8.1/x86`.
+To support direct usage of Windows APIs, the `include/Platform/Universal Windows/UWP` directory contains a set of header files, each of which maps to a Windows namespace. For example, *WSystem.h* maps to the `Windows::System` namespace and this header file contains an Objective-C projection of the APIs in that namespace. Similarly, classes are prefixed with the letters that constitute their containing namespace, so `Windows::System::Launcher` is presented as an Objective-C `@interface` named *WSLauncher*.
 
 To see a detailed example of directly calling Windows APIs in Objective-C, take a look at our [WOCCatalog sample app](https://github.com/Microsoft/WinObjC/tree/master/samples/WOCCatalog).
 

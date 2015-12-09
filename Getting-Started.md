@@ -12,4 +12,4 @@ Installing the SDK is simple. Just extract the winobjc.zip file to an appropriat
 
 **Note:** The path of your installation location must not contain any spaces.
 
-To set up Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.
+To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.

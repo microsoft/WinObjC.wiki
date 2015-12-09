@@ -1,11 +1,6 @@
 # How To Contribute
-To make it easy to get started with the bridge, we’re working on an automatic app analyzer. You’ll be able to upload your IPA and our website will analyze it for compatibility with the bridge, delivering your results right in your browser. You’ll be able to see exactly how much work you’ll have to do to bring your app to Windows, along with suggestions, tips and workarounds for any libraries you’re using that the bridge doesn’t support yet.
 
-We’re currently in the process of testing the app analyzer, but we need your help to make sure it’s ready.
-
-If you want to support the project, please [submit your app](https://dev.windows.com/en-us/bridges/ios/app-submission) to help us test our analysis pipeline.
-
-There are also many other ways you can contribute:
+There are lots of ways you can contribute to the bridge project:
 
 - File a bug/issue
 - Verify fixes for bugs/issues

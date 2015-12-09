@@ -22,7 +22,7 @@ We know – the barrier to entry to getting started with the bridge is too high
 - [x] New project Wiki on GitHub
 - [x] Useful, standardized source code annotations
 - [x] Publish coding conventions and standards
-- [x] Downloadable evaluation virtual machines, so you can try out the bridge using the virtualization environment of your choice
+- [x] [Downloadable evaluation virtual machines](https://dev.windows.com/en-us/bridges/ios#vms), so you can try out the bridge using the virtualization environment of your choice
 - [ ] Automatic app analysis tool, so you can see how much of your app is compatible with the bridge
 - [ ] API availability browsing, so you can see exactly what the bridge supports
 - [ ] Improved documentation, samples and tutorials

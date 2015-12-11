@@ -20,7 +20,6 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [ ] Improved support for system frameworks
   - [ ] StoreKit
   - [ ] EventKit
-  - [ ] AddressBook
 
 ## Making it easier to get started
 We know – the barrier to entry to getting started with the bridge is too high. Here's what we're working on to make it easier.

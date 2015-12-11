@@ -5,6 +5,7 @@ Here are the high-level objectives for our team over the next few months.
 We're adding APIs and fixing bugs with every release. Here are some of our highest priorities at the moment. If you think we should be focusing on something not mentioned here, [file an issue](https://github.com/Microsoft/WinObjC/issues/new) and let us know!
 - [x] KVO/KVC
 - [x] GLKit
+- [ ] Improved OpenGL support
 - [ ] Improved UIKit support
   - [ ] Mapping iOS controls to Windows 10 controls
   - [ ] Improved accessibility support
@@ -15,6 +16,11 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [ ] Support for popular iOS third-party frameworks
   - [ ] Cocos2D
   - [ ] AFNetworking
+  - [ ] Facebook SDK
+- [ ] Improved support for system frameworks
+  - [ ] StoreKit
+  - [ ] EventKit
+  - [ ] AddressBook
 
 ## Making it easier to get started
 We know – the barrier to entry to getting started with the bridge is too high. Here's what we're working on to make it easier.

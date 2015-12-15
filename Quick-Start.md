@@ -13,7 +13,7 @@ In this Quick Start, you will learn how to:
 * Build the imported project as a Universal Windows Platform (UWP) app and run it on Windows
 * Customize the imported project to call Windows APIs from Objective-C
 
-## Tools You’ll Use
+## Tools you’ll use
 * A computer or virtual machine running Windows 10
 * Visual Studio  2015 and the Windows developer tools
 * The Windows Bridge for iOS SDK and its vsimporter tool
@@ -21,7 +21,7 @@ In this Quick Start, you will learn how to:
 If you’re not using a pre-configured VM and need to install the tools, check the "Using the Bridge" section of the [Windows Bridge for IOS website](https://dev.windows-int.com/en-us/bridges/ios) for the installation instructions.
 
 ## The Challenge
-### Sub-challenge 1: Building & running Objective-C on Windows
+### Sub-challenge 1: Building and running Objective-C on Windows
 
 Are you ready to get started? This section walks you through the basics of developing with the Windows Bridge for iOS. First, it shows you how to enable Objective-C syntax highlighting for Visual Studio so that you can have a great development experience. Then, it shows you how to use the vsimporter tool to import an Xcode project into Visual Studio, build the project for Windows, and run the resulting UWP app.
 
@@ -84,7 +84,7 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image014.png)
 
-12. After Visual Studio finishes building the sample app, it[will launch in a new window. Take some time to play around with the app and explore the associated source code.
+12. After Visual Studio finishes building the sample app, it will launch in a new window. Take some time to play around with the app and explore the associated source code.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image015.png)
 
@@ -167,10 +167,10 @@ Now that you know the basic development flow, let’s explore the possibilities 
 
 13. To use other Windows APIs from Objective-C, you can use the WOCCatalog sample code as an example and/or search the Microsoft documentation for the desired API, and then locate the corresponding bindings on the header files of **C:\winobjc\include\Platform\Universal Windows\UWP**, as you did in the previous steps.
 
-14. Now you’ve learned how to leverage XAML controls from Objective-C and add your own callback. You have also learned that to support Windows APIs, the directory include\Platform\Universal Windows\UWP of the SDK contains a set of header files, each mapping to a Windows namespace. If you’re feeling adventurous, try out the next sub-challenge where you will make the callback to do something more useful.
+14. Now you’ve learned how to leverage XAML controls from Objective-C and add your own callback. You have also learned that to support Windows APIs, the directory **include\Platform\Universal Windows\UWP** of the SDK contains a set of header files, each mapping to a Windows namespace. If you’re feeling adventurous, try out the next sub-challenge where you will make the callback to do something more useful.
 
 
-### Sub-challenge 3: Make the slider Adjust the Video’s Volume
+### Sub-challenge 3: Make the slider adjust the video’s volume
 
 Now that you’re comfortable extending the app, this section will focus on making the slider event callback function more useful. Rather than just output a debugging message, you will modify the callback function to adjust the volume of a playing video. 
 
@@ -182,7 +182,7 @@ Now that you’re comfortable extending the app, this section will focus on maki
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image035.png)
 
-3. The **mediaElement** class [documentation is available on MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/windows.ui.xaml.controls.mediaelement.aspx). As you review the documentation, you’ll find that to modify the volume of the media player, you need to set a property called [volume](https://msdn.microsoft.com/en-us/library/windows/apps/windows.ui.xaml.controls.mediaelement.volume.aspx) with a value between 0 and 1. The following code illustrates how to set the volume, where newVolume should correspond to the value of the slider: 
+3. The **mediaElement** class [documentation is available on MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/windows.ui.xaml.controls.mediaelement.aspx). As you review the documentation, you’ll find that to modify the volume of the media player, you need to set a property called [volume](https://msdn.microsoft.com/en-us/library/windows/apps/windows.ui.xaml.controls.mediaelement.volume.aspx) with a value between 0 and 1. The following code illustrates how to set the volume, where **newVolume** should correspond to the value of the slider: 
 
 		self.mediaElement.volume = newVolume;
 		

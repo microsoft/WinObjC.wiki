@@ -1,12 +1,15 @@
 **Project**
 * [[Home]]
+* [[Roadmap]]
+* [[FAQ]]
+
+**Using the bridge**
 * [[Getting Started]]
+* [[Quick Start Tutorial]]
 * [[Building From Source]]
 * [[Using vsimporter]]
 * [[Adding Objective C to an Existing Project]]
 * [[Using the SDK]]
-* [[Quick Start]]
-* [[Roadmap]]
 
 **Contributing**
 * [[How to Contribute]]

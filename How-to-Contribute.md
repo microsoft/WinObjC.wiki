@@ -11,7 +11,11 @@ There are lots of ways you can contribute to the bridge project:
 - Submit feedback on the project
 
 ## Code Conventions
-Be sure to familiarize yourself with our [coding standards](https://github.com/Microsoft/WinObjC/blob/master/Coding_Standards.md) before contributing code fixes.
+Be sure to familiarize yourself with our [coding standards](https://github.com/Microsoft/WinObjC/wiki/Coding-Standards) before contributing code fixes.
+
+### ClangFormat
+
+In addition to the above coding standards, code should be formatted using [ClangFormat](https://github.com/Microsoft/WinObjC/wiki/ClangFormat).
 
 ## Automated Tests
 
@@ -75,7 +79,8 @@ Please ensure the following before submitting a pull request for your changes:
 
 - You have signed the [CLA](#contribution-license-agreement) and adhered to it.
 - The entire solution (<root>\build\build.sln) builds with no errors for all flavors.
-- The changed code follows our [code conventions](https://github.com/Microsoft/WinObjC/blob/master/Coding_Standards.md).
+- The changed code follows our [code conventions](https://github.com/Microsoft/WinObjC/wiki/Coding-Standards).
+- The code is formatted using [ClangFormat](https://github.com/Microsoft/WinObjC/wiki/ClangFormat).
 - New tests have been added for all new features.
 - All of the [automated tests](#automated-tests) pass with no failures.
 

@@ -50,7 +50,7 @@ This section describes code layout and formatting requirements.
 
 -   All code files must contain the Microsoft copyright/MIT license banner.
 
--   [Bracing style](#2.1.6-bracing-style) is most similar to the [Stroustrup variant of the K&R style](https://en.wikipedia.org/wiki/Indent_style#Variant:_Stroustrup).
+-   [Bracing style](#2.2.6-bracing-style) is most similar to the [Stroustrup variant of the K&R style](https://en.wikipedia.org/wiki/Indent_style#Variant:_Stroustrup).
     
 -   Each variable declaration should go on its own line (**no comma-delineated variable declarations**).
 
@@ -62,7 +62,7 @@ This section describes code layout and formatting requirements.
 
 -   Each class, interface, struct, and function must be commented with adequate descriptions.
 
--   The 'auto' keyword is encouraged [under specific conditions](#2.1.9-auto-keyword).
+-   The 'auto' keyword is encouraged [under specific conditions](#2.2.9-auto-keyword).
 
 -   Prefer C++ language types over Win32 SHOUTY types.
 
@@ -86,9 +86,13 @@ This section describes code layout and formatting requirements.
 
 Beyond the above, certain additional formatting requirements are described by example in the sections that below. There are also examples with additional discussion and clarification for some of the above requirements.
 
-### 2.1    Additional Examples and Requirements
+### 2.1 ClangFormat
 
-#### 2.1.1 Breaking Parameters for Function Calls
+In addition to the above coding format rules, code should be formatted using [ClangFormat](https://github.com/Microsoft/WinObjC/wiki/ClangFormat).
+
+### 2.2    Additional Examples and Requirements
+
+#### 2.2.1 Breaking Parameters for Function Calls
 
 When calling a function with many parameters that won't all fit on a single line, split up the parameters one per line.
 
@@ -119,7 +123,7 @@ retVal = createFile("file.txt", GENERIC_READ, FILE_SHARE_READ, nullptr,
     OPEN_EXISTING, FILE_FLAG_OVERLAPPED, nullptr);
 ```
 
-#### 2.1.2    Line Folding
+#### 2.2.2    Line Folding
 
 If a statement fits in a single line, then it should use a single line. For example,
 
@@ -158,7 +162,7 @@ if ((a > c) &&
 }
 ```
 
-#### 2.1.3    Spacing
+#### 2.2.3    Spacing
 
 When splitting up parameters for function calls, expressions within a for-loop, or similar patterns, you must use spaces between the expressions/parameters.
 
@@ -225,7 +229,7 @@ for (int i = 0; i &lt; 10; i ++) { // Incorrect - no space between 'i' and '++'
 }
 ```
 
-#### 2.1.4    Use Plenty of Empty Lines to Improve Code Readability
+#### 2.2.4    Use Plenty of Empty Lines to Improve Code Readability
 
 Make liberal use of empty lines to separate code, member variables, etc. to aid in readability.
 
@@ -304,7 +308,7 @@ HRESULT myFunc(int i, int j) {
 }
 ```
 
-#### 2.1.5    Copyright/Licensing Banner
+#### 2.2.5    Copyright/Licensing Banner
 
 
 All first-party and modified third-party code files must contain *at least* the below Microsoft copyright/MIT license banner. If *additional* attribution is applicable, be sure to include that as well.
@@ -329,7 +333,7 @@ All first-party and modified third-party code files must contain *at least* the 
 //******************************************************************************
 ```
 
-#### 2.1.6 Bracing Style
+#### 2.2.6 Bracing Style
 
 Our bracing style is most similar to the [Stroustrup variant of the K&R style](https://en.wikipedia.org/wiki/Indent_style#Variant:_Stroustrup). Open-braces go on the same line as the statement control statement, class name, function name, etc. However, the closing brace always goes on its own line, unless it's 'cuddled' against an else statement.
 
@@ -361,7 +365,7 @@ else if (b < a) { // Incorrect - else should be 'cuddled' on the previous line
 
 ```
 
-#### 2.1.7    Always Use Braces Around Bodies
+#### 2.2.7    Always Use Braces Around Bodies
 
 ***Always uses braces to indicate the scope of a given body of code***. This prevents easily avoidable bugs such as the infamous "goto fail" SSL security flaw.
 
@@ -400,7 +404,7 @@ switch (val) {
 }
 ```
 
-#### 2.1.8    Add Parenthesis around Binary Expressions
+#### 2.2.8    Add Parenthesis around Binary Expressions
 
 Parenthesis **should be** used where ambiguity may otherwise exist for the reader, and to also make complex statements easier to visually parse.
 
@@ -427,7 +431,7 @@ if (foo > 10 && !bar && (zot & 0x8) == 0x8 && message == "ponies") {
 bool isValid = foo > 10 && !bar && (zot & 0x8) == 0x8 && message == "ponies";
 ```
 
-#### 2.1.9 auto Keyword
+#### 2.2.9 auto Keyword
 
 Use the auto keyword when the type on the lefthand side of an assignment is redundant, because the type is *also* clearly specified on the righthand side.
 
@@ -463,7 +467,7 @@ for (auto& mapEntry : map) {
 auto lambda = []() -> void {};
 ```
 
-#### 2.1.10    init and dealloc
+#### 2.2.10    init and dealloc
 
 **init** methods should be placed at the top of the implementation, directly after the @synthesize and @dynamic statements. **dealloc** should be placed directly below the init methods of any class. In files with ARC disabled, **dealloc** *must* call **super**'s dealloc at the end of its implementation.
 
@@ -482,7 +486,7 @@ Init methods should be structured as follows:
 See [Apple's initialization documentation](https://developer.apple.com/library/ios/documentation/General/Conceptual/CocoaEncyclopedia/Initialization/Initialization.html) for more info.
 
 
-#### 2.1.11    Objective C ARC Variable Qualifiers
+#### 2.2.11    Objective C ARC Variable Qualifiers
 
 ARC variable qualifiers (__strong, __weak, __unsafe_unretained, __autoreleasing) should be placed before the variable name.
 
@@ -490,11 +494,11 @@ ARC variable qualifiers (__strong, __weak, __unsafe_unretained, __autoreleasing)
 NSString* __weak name;
 ```
 
-#### 2.1.12    Use "" and &lt;&gt; correctly in #include and #import directives
+#### 2.2.12    Use "" and &lt;&gt; correctly in #include and #import directives
 
 For readability purposes, use "header.h" when referring to a header which is local to the project of the includer. Use &lt;header.h&gt; when referring to a header which is not local to project of the includer. 
 
-#### 2.1.13    Avoid Comma Delimited Variable Declarations
+#### 2.2.13    Avoid Comma Delimited Variable Declarations
 
 Avoid declaring more than one variable name after a given type, as that conflicts with our [variable initialization guidance](#4.1.3-variable-declarations-and-assignment).
 
@@ -507,7 +511,7 @@ MyType* type1;
 MyType type2;
 ```
 
-#### 2.1.14    Grouped Declarations
+#### 2.2.14    Grouped Declarations
 
 When declaring a set of variables, the members of a class, or any other sequence of defined objects, **avoid vertically aligning the *names* of the variables**. The quick reader should not need to scan horizontally to find the name of the local whose type is "int":
 
@@ -535,7 +539,7 @@ struct Zoom
 };
 ```
 
-#### 2.1.15    Comments Format
+#### 2.2.15    Comments Format
 
 Every class, struct, interface, method, and function declaration **should be** commented - including private and protected ones.
 
@@ -576,7 +580,7 @@ class Foo : public IFoo {
 
 Implementation details are commented inside the actual implementation using regular C++ style comments.
 
-**Avoid** adding comments *next to* code on the same line - instead, prefer to place comments on the previous line (with the exception of [documenting large function calls](#2.1.1-breaking-parameters-for-function-calls)).
+**Avoid** adding comments *next to* code on the same line - instead, prefer to place comments on the previous line (with the exception of [documenting large function calls](#2.2.1-breaking-parameters-for-function-calls)).
 
 If there are general comments that apply to a method implementation, they can go above the implementation:
 
@@ -600,7 +604,7 @@ void initialize() {
 }
 ```
 
-#### 2.1.16    Prefer standard C++ types over Win32 typedefs
+#### 2.2.16    Prefer standard C++ types over Win32 typedefs
 Use C++ types; avoid using 'shouty' Win32 types. Interop concerns, however, can override this guideline.
 
 ```Objective-C++
@@ -620,7 +624,7 @@ TCHAR character;
 LPWSTR wideStr;
 ```
 
-#### 2.1.17    No space between a type name and any associated pointer, hat, or reference symbols
+#### 2.2.17    No space between a type name and any associated pointer, hat, or reference symbols
 
 ```Objective-C++
 // Correct
@@ -641,7 +645,7 @@ MyStruct &doSomething(Foo ^foo);
 std::vector<Foo ^> m_vector;
 ```
 
-#### 2.1.18    Namespace declarations
+#### 2.2.18    Namespace declarations
 
 Nested namespace declarations should each get their own line, and should not create additional levels of indentation.
 
@@ -683,7 +687,7 @@ class Foo {
 }}}
 ```
 
-#### 2.1.19    Casting
+#### 2.2.19    Casting
 
 Use C++ casts rather than C casts in all cases. C++ casts are more explicit, give finer-grained control, and express the intent of the code more clearly. There are three types of C++ casts we should be using:
 
@@ -703,7 +707,7 @@ Use C++ casts rather than C casts in all cases. C++ casts are more explicit, giv
 
 -   *Sutter, H. (2005). - C++ Coding Standards* - "Item 95: Don't use C-style casts."
 
-#### 2.1.20    Prefer const values over #define constants for better type safety
+#### 2.2.20    Prefer const values over #define constants for better type safety
 
 Define named constant values as 'const' values rather than via macros when possible, to provide the added benefit of type safety.
 
@@ -721,7 +725,7 @@ const int c_defaultIndex = 3;
 
 -   *Sutter, H. (2005). - C++ Coding Standards* - "Item 15: Use const proactively."
 
-#### 2.1.21    Use macros with discretion
+#### 2.2.21    Use macros with discretion
 Use macros only when they are absolutely necessary. Most functionality that is typically achieved through macros can be implemented through other C++ constructs (using constants, enums, inline functions, or templates) which will yield clearer, more resilient, more debuggable code.
 
 ## 3 Naming Conventions

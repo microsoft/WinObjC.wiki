@@ -14,7 +14,9 @@
 **Contributing**
 * [[How to Contribute]]
 * [[Coding Standards]]
+* [[ClangFormat]]
 * [[Contributor License Agreement]]
+
 
 **Links**
 * [Website](https://dev.windows.com/bridges/ios)

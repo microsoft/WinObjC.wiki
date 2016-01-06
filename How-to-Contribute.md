@@ -9,6 +9,7 @@ There are lots of ways you can contribute to the bridge project:
 - Submit additional tests
 - Tell others about the WinObjC project
 - Submit feedback on the project
+- Submit substantive documentation edits
 
 ## Code Conventions
 Be sure to familiarize yourself with our [coding standards](https://github.com/Microsoft/WinObjC/wiki/Coding-Standards) before contributing code fixes.

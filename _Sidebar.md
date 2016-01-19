@@ -5,11 +5,13 @@
 
 **Using the bridge**
 * [[Getting Started]]
-* [[Quick Start Tutorial]]
 * [[Building From Source]]
 * [[Using vsimporter]]
 * [[Adding Objective C to an Existing Project]]
 * [[Using the SDK]]
+
+**Samples and Tutorials**
+* [[Quick Start Tutorial]]
 
 **Contributing**
 * [[How to Contribute]]

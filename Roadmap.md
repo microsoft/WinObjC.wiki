@@ -72,6 +72,6 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [ ] Objective-C annotations in Visual Studio
 
 ## Improving our Objective-C compiler and runtime
-- [ ] Adding support for GNUStep libobjc2 to replace current Objective-C runtime
+- [x] Adding support for GNUStep libobjc2 to replace current Objective-C runtime
 - [ ] ARM support
 - [ ] Compiler optimization support

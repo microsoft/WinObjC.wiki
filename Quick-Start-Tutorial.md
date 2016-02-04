@@ -18,7 +18,7 @@ In this Quick Start, you will learn how to:
 * Visual Studio  2015 and the Windows developer tools
 * The Windows Bridge for iOS SDK and its vsimporter tool
 
-If you’re not using a pre-configured VM and need to install the tools, check the "Using the Bridge" section of the [Windows Bridge for IOS website](https://dev.windows-int.com/en-us/bridges/ios) for the installation instructions.
+If you’re not using a pre-configured VM and need to install the tools, check the "Using the Bridge" section of the [Windows Bridge for iOS website](https://dev.windows.com/en-us/bridges/ios) for the installation instructions.
 
 ## The Challenge
 ### Sub-challenge 1: Building and running Objective-C on Windows
@@ -210,7 +210,7 @@ In this challenge, you learned how to import an Xcode project into Visual Studio
 
 ## Next Steps
 
-If you haven’t done so already, check the [Windows Bridge for IOS website](https://dev.windows-int.com/en-us/bridges/ios) for more information and the latest news about the project. You can also submit your IPAs and help us prioritize the APIs for your IOS apps! 
+If you haven’t done so already, check the [Windows Bridge for IOS website](https://dev.windows.com/en-us/bridges/ios) for more information and the latest news about the project. You can also submit your IPAs and help us prioritize the APIs for your IOS apps! 
 
 To download the latest version of the SDK, go to the [Windows Bridge for IOS GitHub](https://github.com/Microsoft/WinObjC) page. Check the [wiki](https://github.com/Microsoft/WinObjC/wiki) for more details about how to use the bridge, and contribute to the project and our development roadmap.
 

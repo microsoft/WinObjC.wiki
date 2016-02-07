@@ -52,6 +52,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [ ] StoreKit
   - [ ] EventKit
   - [ ] Accounts
+  - [ ] MobileCoreServices
 
 ## Making it easier to get started
 - [x] New [project website](https://dev.windows.com/bridges/ios)

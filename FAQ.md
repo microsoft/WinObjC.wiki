@@ -1,5 +1,5 @@
 # FAQ
-Here are answers to some of the most common questions we receive. This FAQ is a work in progress and will continue to be updated and expanded.
+Here are answers to some of the most common questions we receive. This FAQ is a work in progress and will continue to be updated and expanded..
 
 ### How do I enable syntax highlighting for Objective-C in Visual Studio?
 To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.

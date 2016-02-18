@@ -1,25 +1,6 @@
 # FAQ
 Here are answers to some of the most common questions we receive. This FAQ is a work in progress and will continue to be updated and expanded.
 
-### Application Layout: Automatic Magnification Defaults
-When you create a Project Islandwood application, it sets your default display resolution to match commonly used phone devices. Your application uses a display resolution of 320x480 px (points) with a scale factor of 1.0. 
-
-**What has changed?** 
-In the latest release of the Project Islandwood SDK, we have made some changes to automatic magnification. We will no longer automatically magnify the scale factor to make the application fit in the window. As a result, your application may appear smaller on screen or be displayed in a variable-sized graphical frame. We have made this change to increase compatibility with applications that aren’t written to work with arbitrary scale factors.
-
-**Can I re-enable automatic magnification?** 
-Project Islandwood is designed to be configurable. If you prefer, you can re-enable automatic magnification as the default. Simply place the following code in your AppDelegate.m file. 
-
-App delegate
-ifdef WINOBJC @implementation UIApplication (UIApplicationInitialStartupMode)
-//  WinObjC will call this method very early on during startup to 
-//  configure the application display resolution
-+ (void)setStartupDisplayMode:(WOCDisplayMode*)mode {
-    mode.autoMagnification = YES;
-}
-@end
-endif
-
 ### How do I enable syntax highlighting for Objective-C in Visual Studio?
 To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.
 

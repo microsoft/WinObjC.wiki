@@ -18,7 +18,7 @@ ifdef WINOBJC @implementation UIApplication (UIApplicationInitialStartupMode)
     mode.autoMagnification = YES;
 }
 @end
-#endif
+endif
 
 ### How do I enable syntax highlighting for Objective-C in Visual Studio?
 To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.

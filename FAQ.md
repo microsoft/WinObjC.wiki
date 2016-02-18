@@ -11,7 +11,7 @@ In the latest release of the Project Islandwood SDK, we have made some changes t
 Project Islandwood is designed to be configurable. If you prefer, you can re-enable automatic magnification as the default. Simply place the following code in your AppDelegate.m file. 
 
 App delegate
-#ifdef WINOBJC @implementation UIApplication (UIApplicationInitialStartupMode)
+ifdef WINOBJC @implementation UIApplication (UIApplicationInitialStartupMode)
 //  WinObjC will call this method very early on during startup to 
 //  configure the application display resolution
 + (void)setStartupDisplayMode:(WOCDisplayMode*)mode {

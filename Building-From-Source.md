@@ -11,9 +11,16 @@ If you'd like to build the SDK from source, you can use the following process:
 
     `git clone https://github.com/Microsoft/WinObjC`
 3. Navigate into the **build** directory of the repo and double-click on **build.sln** to open the project solution in Visual Studio.
-4. Set the build type to be **Release**.
-5. Right-click on the **package** project under the **Solution** folder and select build.
-6. The SDK, **winobjc.zip**, will be created in the *build/SDKPackage/Release* directory.
+4. Set the build type to be **Release** and the platform to be **x86**.
+5. Right-click on the solution and select build.
+6. Set the build type to be **Release** and the platform to be **ARM**.
+7. Right-click on the solution and select build.
+8. In the **build** directory of the repo, double-click on **Package.sln** to open the project solution in Visual Studio.
+9. Set the build type to be **Release** and the platform to be **All**.
+10. Right-click on the solution and select build.
+11. The SDK, **winobjc.zip**, will be created in the *build/SDKPackage/Release* directory.
+
+**Note:** You can build the SDK directly from the **Package.sln** solution, skipping the steps 3-7 above, but the build process will take longer.
 
 ## Git LFS Installer Known Issues
 1. When you run the Git LFS installer, if you choose to change the default installation folder, it’s possible for the **git-lfs.exe** executable to be installed on your **Desktop** and not under the path you selected (the **git-lfs-uninstaller.exe** executable, however, should be automatically installed in the right folder). To fix this, simply copy and paste the **git-lfs.exe** executable from your **Desktop** to the folder you chose for the installation.

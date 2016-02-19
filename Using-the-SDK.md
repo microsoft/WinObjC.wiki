@@ -152,6 +152,23 @@ Define NO_STUBS in your project file.
 **Known issues**
 Frameworks foundation and UIKit have some incorrect STUB_* macros in them.  We are working on cleaning them up.
 
+## Testing with the Microsoft Emulator for Windows 10 Mobile
+Even without a Windows Phone, you can test the look and feel of your application with the Microsoft Emulator for Windows 10 Mobile.
+
+### Installing the Microsoft Emulator for Windows 10 Mobile
+First, make sure you have downloaded and installed the emulator. If you have already installed Visual Studio 2015 Update 1, the emulator should also have been installed as part of the Windows Software Development Kit (SDK) for Windows 10. If that’s not the case, get the standalone SDK [here](https://dev.windows.com/en-US/downloads/windows-10-sdk). Once the download is complete, double click the SDK setup executable and follow the installation wizard.
+
+### Using the Microsoft Emulator for Windows 10 Mobile
+Once the emulator is installed, open the application project you want to test in Visual Studio. Then, select x86 or Win32 as the solution platform and choose the desired emulator as the target from the drop-down list next to the **Start Debugging** button.
+
+![](https://github.com/Microsoft/WinObjC/wiki/images/mobileemulator.png)
+
+Finally, just click on the Start Debugging button and the emulator will launch. For more information on the Microsoft Emulator for Windows 10 Mobile, check the [emulator documentation on the Windows Dev Center](https://msdn.microsoft.com/en-us/library/windows/apps/mt188754.aspx).
+
+### Known Issues of the Microsoft Emulator for Windows 10 Mobile
+- ARM emulation is not supported by the emulator. However, the applications will behave the same way since ARM and x86 Windows 10 Mobile images are put together using the same code base. If you want to test for ARM, you’ll need a physical Windows Phone.
+- Even if the emulator was designed to provide a comparable performance to an actual device, its performance will not exactly match the one of a physical device since the emulator uses the processor and GPU of your development machine. For performance testing, we recommend that you test your app on a physical device before publishing to the Windows Store.
+
 ##Modifying an iOS app for Windows
 While the Windows Bridge for iOS provides support for Objective-C within a UWP app, there are some differences between the iOS and Windows platform that might necessitate code modifications or additions.
 

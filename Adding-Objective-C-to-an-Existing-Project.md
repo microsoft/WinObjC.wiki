@@ -14,3 +14,5 @@ Rather than importing an existing Xcode project, you can choose to instead add O
 8. Ensure **starboard.targets** has a check box next to it in the "Build Customizations..." dialog.
 
 That's it! You can now create .m and .mm files within a UWP app project.
+
+**NOTE:** You can only add Objective-C functionality to Visual C++ (Universal Windows) projects. The ‘Build Dependencies’ menu option will not appear for Visual C# (Universal Windows) projects.

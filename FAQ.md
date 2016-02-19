@@ -1,6 +1,41 @@
 # FAQ
 Here are answers to some of the most common questions we receive. This FAQ is a work in progress and will continue to be updated and expanded.
 
+### Does the bridge support ARM?
+As of the 160218 release, the bridge offers preliminary support for ARM devices, so you can test and run your apps on Windows Phone. The ARM compiler is currently in the Community Technical Preview (CTP) stage and we are actively seeking feedback. If you encounter problems building and running your app using the CTP ARM compiler, please [file an issue](https://github.com/Microsoft/WinObjC/issues/new).
+
+### What's the deal with all of these stubs?
+We introduced a large number of framework stubs in the 160218 release which contain headers that match the iOS 9.1 SDK.  These framework stubs have stub implementations that typically return stub values (usually 0).
+
+**Reasoning**
+We want app developers to be able to compile, link and run their iOS apps on Windows 10 as quickly and easily as possible. Stubbing the iOS framework surface area allows developers to see where degraded functionality lies and focus their attention on the areas that need work.  This is the approach we have taken internally to support apps using the Islandwood platform.
+
+**How it works**
+The methods and properties that are stubs have the STUB_METHOD and STUB_PROERTY macros respectively after them.  For example:
+
+```
+GAMEPLAYKIT_EXPORT_CLASS
+@interface GKNSPredicateRule : GKRule
+- (instancetype)initWithPredicate:(NSPredicate*)predicate STUB_METHOD;
+@property (readonly, retain, nonatomic) NSPredicate* predicate STUB_PROPERTY;
+- (BOOL)evaluatePredicateWithSystem:(GKRuleSystem*)sys STUB_METHOD;
+@end
+```
+If your app uses any of these methods or properties, you will get a build time warning that will give you an idea of the missing APIs you may be using. The warning will be of the sort:
+
+```
+Warning: method x is deprecated: it is not implemented
+```
+
+**How to turn the warnings off**
+Define NO_WARN_STUBS in your project file.
+
+**How to cause build errors instead of warnings**
+Define NO_STUBS in your project file.
+
+**Known issues**
+Frameworks foundation and UIKit have some incorrect STUB_* macros in them.  We are working on cleaning them up.
+
 ### How do I enable syntax highlighting for Objective-C in Visual Studio?
 To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.
 
@@ -17,22 +52,19 @@ The easiest way to do this is to override the project's output directory. Right 
 At present, the Windows Bridge for iOS is still in development and does not yet support all the accessibility features your app might use in iOS. Accessibility is extremely important and we are working hard to ensure that future releases include this vital support. We appreciate your patience.
 
 
-#Application Layout: Automatic Magnification Defaults
-When you create a Project Islandwood application, it sets your default display resolution to match commonly used phone devices. Your application uses a display resolution of 320x480 px (points) with a scale factor of 1.0. 
+### Why is automatic layout magnification disabled by default?
+When you create a Project Islandwood application, it sets your default display resolution to match commonly used phone devices. Your application uses a display resolution of 320x480 px (points) with a scale factor of 1.0.
 
 **What has changed?**
- 
-In the latest release of the Project Islandwood SDK, we have made some changes to automatic magnification. We will no longer automatically magnify the scale factor to make the application fit in the window. As a result, your application may appear smaller on screen or be displayed in a variable-sized graphical frame. We have made this change to increase compatibility with applications that aren’t written to work with arbitrary scale factors.
+Beginning with the 160218 release, the bridge will no longer automatically magnify the scale factor to make the application fit in the window. As a result, your application may appear smaller on screen or be displayed in a variable-sized graphical frame. We have made this change to increase compatibility with applications that aren’t written to work with arbitrary scale factors.
 
 **Can I re-enable automatic magnification?**
- 
-Project Islandwood is designed to be configurable. If you prefer, you can re-enable automatic magnification as the default. Simply place the following code in your AppDelegate.m file. 
+Project Islandwood is designed to be configurable. If you prefer, you can re-enable automatic magnification as the default. Simply place the following code in your app delegate file.
 
-**App delegate**
 ```
 #ifdef WINOBJC @implementation UIApplication (UIApplicationInitialStartupMode)
 
-//  WinObjC will call this method very early on during startup to 
+//  WinObjC will call this method very early on during startup to
 //  configure the application display resolution
 + (void)setStartupDisplayMode:(WOCDisplayMode*)mode {
     mode.autoMagnification = YES;

@@ -74,5 +74,5 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 
 ## Improving our Objective-C compiler and runtime
 - [x] Adding support for GNUStep libobjc2 to replace current Objective-C runtime
-- [ ] ARM support
-- [ ] Compiler optimization support
+- [x] ARM support
+- [x] Compiler optimization support

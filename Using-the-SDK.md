@@ -120,6 +120,38 @@ xamlWebView.Height = 550;
 ```
 See **winobjc/samples/WOCCatalog** for more extensive use of this functionality.
 
+## Usage of STUB_METHOD/STUB_PROPERTY macros
+We introduced a large number of framework stubs in the 160218 release which contain headers that match the iOS 9.1 SDK.  These framework stubs have stub implementations that typically return stub values (usually 0).
+
+**Reasoning**
+We want app developers to be able to compile, link and run their iOS apps on Windows 10 as quickly and easily as possible. Stubbing the iOS framework surface area allows developers to see where degraded functionality lies and focus their attention on the areas that need work.  This is the approach we have taken internally to support apps using the Islandwood platform.
+
+**How it works**
+The methods and properties that are stubs have the STUB_METHOD and STUB_PROERTY macros respectively after them.  For example:
+
+```
+GAMEPLAYKIT_EXPORT_CLASS
+@interface GKNSPredicateRule : GKRule
+- (instancetype)initWithPredicate:(NSPredicate*)predicate STUB_METHOD;
+@property (readonly, retain, nonatomic) NSPredicate* predicate STUB_PROPERTY;
+- (BOOL)evaluatePredicateWithSystem:(GKRuleSystem*)sys STUB_METHOD;
+@end
+```
+If your app uses any of these methods or properties, you will get a build time warning that will give you an idea of the missing APIs you may be using. The warning will be of the sort:
+
+```
+Warning: method x is deprecated: it is not implemented
+```
+
+**How to turn the warnings off**
+Define NO_WARN_STUBS in your project file.
+
+**How to cause build errors instead of warnings**
+Define NO_STUBS in your project file.
+
+**Known issues**
+Frameworks foundation and UIKit have some incorrect STUB_* macros in them.  We are working on cleaning them up.
+
 ##Modifying an iOS app for Windows
 While the Windows Bridge for iOS provides support for Objective-C within a UWP app, there are some differences between the iOS and Windows platform that might necessitate code modifications or additions.
 

@@ -3,12 +3,12 @@ Ready to bring your iOS app to Windows? Getting started with the bridge is easy 
 
 To use the Windows Bridge for iOS you'll need:
 
-- Windows 10
+- Windows 10 (any version).
 - Visual Studio 2015. Visual Studio 2015 Community is available for free [here](https://dev.windows.com/downloads).
-- The latest release of the Bridge, which you can download [here](https://github.com/Microsoft/WinObjC/releases/latest)
+- The latest release of the Bridge, which you can download [here](https://github.com/Microsoft/WinObjC/releases/latest).
 
 ## Installing the SDK
-Installing the SDK is simple. Just extract the winobjc.zip file to an appropriate location on your PC.
+Installing the SDK is simple. Just extract the *winobjc.zip* file to an appropriate location on your PC.
 
 **Note:** The path of your installation location must not contain any spaces.
 
@@ -16,7 +16,7 @@ To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* a
 
 ## Virtual machines
 
-You don't even need a PC to get started: Use a virtual machines on your existing Mac to run a version of Windows 10 pre-loaded with the Bridge tools. Images for leading virtualization tools are available on the [Windows Dev Center](https://dev.windows.com/bridges/ios).
+You don't even need a PC to get started: Use a virtual machine on your existing Mac to run a version of Windows 10, pre-loaded with the Bridge tools. Images for leading virtualization tools are available on the [Windows Dev Center](https://dev.windows.com/bridges/ios).
 
 ## Helpful videos and blogs
 

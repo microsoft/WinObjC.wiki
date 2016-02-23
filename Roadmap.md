@@ -11,6 +11,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [ ] Improved NSString
   - [ ] Improved accessibility support
 - [ ] Improved Foundation/CoreFoundation support
+  - [ ] Apple CF
   - [ ] Improved NSValue
   - [ ] NSProgress
   - [ ] NSDataDetector
@@ -18,6 +19,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [ ] NSComparisonPredicate
   - [ ] NSTextCheckingResult
   - [ ] NSPredicate
+  - [ ] NSExpression
   - [ ] NSUserDefaults
   - [ ] CFURLCreateStringByReplacingPercentEscapes
   - [ ] CFURLCopyPath

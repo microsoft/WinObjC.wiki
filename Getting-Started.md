@@ -18,10 +18,4 @@ To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* a
 
 You don't even need a PC to get started: Use a virtual machine on your existing Mac to run a version of Windows 10, pre-loaded with the Bridge tools. Images for leading virtualization tools are available on the [Windows Dev Center](https://dev.windows.com/bridges/ios).
 
-## Helpful videos and blogs
 
-* [Building a simple app with the Windows Bridge for iOS - Blog posting](https://blogs.windows.com/buildingapps/2016/01/20/building-a-simple-app-with-the-windows-bridge-for-ios/)
-* [Building a simple app with the Windows Bridge for iOS - Video](https://channel9.msdn.com/Blogs/One-Dev-Minute/How-to-Convert-your-iOS-app-to-Windows)
-* [Windows Bridge for iOS: Let's open this up](https://blogs.windows.com/buildingapps/2015/08/06/windows-bridge-for-ios-lets-open-this-up/)
-* [Visual Studio Walkthrough for iOS Developers](https://blogs.windows.com/buildingapps/2016/01/27/visual-studio-walkthrough-for-ios-developers/)
-* [Compiling Objective-C Using Visual Studio - Video - (30 min into video)](https://channel9.msdn.com/Events/Build/2015/3-610)

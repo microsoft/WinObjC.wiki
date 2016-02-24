@@ -8,10 +8,10 @@ To use the Windows Bridge for iOS you'll need:
 - The latest release of the Bridge, which you can download [here](https://github.com/Microsoft/WinObjC/releases/latest).
 
 ## Installing the SDK
-Installing the SDK is simple. Just extract the *winobjc.zip* file to an appropriate location on your PC.
+##### Extract the SDK
+Installing the SDK is simple. Just extract the *winobjc.zip* file to an appropriate location on your PC. **Note:** The path of your installation location must not contain any spaces.
 
-**Note:** The path of your installation location must not contain any spaces.
-
+##### Install the syntax highlighting extension (optional)
 To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.
 
 ## Virtual machines

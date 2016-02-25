@@ -1,6 +1,23 @@
 # FAQ
 Here are answers to some of the most common questions we receive. This FAQ is a work in progress and will continue to be updated and expanded.
 
+### What kind of telemetry does the iOS bridge collect?
+Beginning with the 160225 release, we are capturing some data from Visual Studio users who have opted in to sharing telemetry with Microsoft in order to gain insight into the issues our developers are facing.
+
+##### Why is this being added to the bridge?
+Capturing build issues directly from Visual Studio allows our team to identify, understand, prioritize and fix the top issues facing our developer community.
+
+##### Can I opt out from data collection?
+Yes. Data will only be collected if you chose to share telemetry with Microsoft when you installed Visual Studio.
+
+##### What types of data does the bridge collect?
+Using regular expressions, we carefully filter out all personally-identifiable information, including:
+- User IDs
+- Local and network paths and filenames
+- Protocol handlers with paths
+- Any messages that *do not* match WinObjC types AND contain one of the following strings:  "method", "class", "property", "interface", or "namespace"
+In other words, *the only* data we collect are specifically related to bridge features or unimplemented APIs and have been stripped of personal identifiers.
+
 ### Does the bridge support ARM?
 As of the 160218 release, the bridge offers preliminary support for ARM devices, so you can test and run your apps on Windows Phone. The ARM compiler is currently in the Community Technical Preview (CTP) stage and we are actively seeking feedback. If you encounter problems building and running your app using the CTP ARM compiler, please [file an issue](https://github.com/Microsoft/WinObjC/issues/new).
 
@@ -52,25 +69,3 @@ The easiest way to do this is to override the project's output directory. Right 
 
 ### What about accessibility?
 At present, the Windows Bridge for iOS is still in development and does not yet support all the accessibility features your app might use in iOS. Accessibility is extremely important and we are working hard to ensure that future releases include this vital support. We appreciate your patience.
-
-
-### Why is automatic layout magnification disabled by default?
-When you create a Project Islandwood application, it sets your default display resolution to match commonly used phone devices. Your application uses a display resolution of 320x480 px (points) with a scale factor of 1.0.
-
-##### What has changed?
-Beginning with the 160218 release, the bridge will no longer automatically magnify the scale factor to make the application fit in the window. As a result, your application may appear smaller on screen or be displayed in a variable-sized graphical frame. We have made this change to increase compatibility with applications that aren’t written to work with arbitrary scale factors.
-
-##### Can I re-enable automatic magnification?
-Project Islandwood is designed to be configurable. If you prefer, you can re-enable automatic magnification as the default. Simply place the following code in your app delegate file.
-
-```
-#ifdef WINOBJC @implementation UIApplication (UIApplicationInitialStartupMode)
-
-//  WinObjC will call this method very early on during startup to
-//  configure the application display resolution
-+ (void)setStartupDisplayMode:(WOCDisplayMode*)mode {
-    mode.autoMagnification = YES;
-}
-@end
-#endif
-```

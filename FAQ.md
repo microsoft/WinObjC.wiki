@@ -16,6 +16,7 @@ Using regular expressions, we carefully filter out all personally-identifiable i
 - Local and network paths and filenames
 - Protocol handlers with paths
 - Any messages that *do not* match WinObjC types AND contain one of the following strings:  "method", "class", "property", "interface", or "namespace"
+
 In other words, *the only* data we collect are specifically related to bridge features or unimplemented APIs and have been stripped of personal identifiers.
 
 ### Does the bridge support ARM?

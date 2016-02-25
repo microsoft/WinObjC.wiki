@@ -65,14 +65,10 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [ ] Improved documentation, samples and tutorials
 
 ## Improving our tooling and developer experience
-- [x] Preliminary Storyboard support
-- [x] Preliminary XIB support
-- [x] AutoLayout support
-- [x] Syntax highlighting
 - [ ] Improved Storyboard/XIB support
-  - [ ] Handle Storyboards in Xib2Nib
   - [ ] Enhanced error reporting
 - [ ] Objective-C annotations in Visual Studio
+- [ ] Improved debugging/logging
 
 ## Improving our Objective-C compiler and runtime
 - [x] Adding support for GNUStep libobjc2 to replace current Objective-C runtime

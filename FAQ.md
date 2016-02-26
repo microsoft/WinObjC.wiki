@@ -52,10 +52,12 @@ Define NO_WARN_STUBS in your project file.
 Define NO_STUBS in your project file.
 
 ##### Known issues
-Frameworks foundation and UIKit have some incorrect STUB_* macros in them.  We are working on cleaning them up.
+The Foundation and UIKit frameworks have some incorrect STUB_* macros in them.  We are working on cleaning them up.
 
 ### How do I enable syntax highlighting for Objective-C in Visual Studio?
 To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.
+
+**Note:** If you chose to share telemetry with Microsoft when you installed Visual Studio, enabling syntax highlighting will also turn on telemetry sharing with the Windows Bridge for iOS team. Capturing build issues directly from Visual Studio allows our team to identify, understand, prioritize and fix the top issues facing our developer community. For more information, see ["What kind of telemetry does the iOS bridge collect"](https://github.com/Microsoft/WinObjC/wiki/FAQ#what-kind-of-telemetry-does-the-ios-bridge-collect) above.
 
 ### How can I use a VM on a Mac to develop a single codebase simultaneously in Visual Studio and Xcode?
 If you're using the iOS bridge on a Virtual Machine on a Mac, you can easily set up a cross-platform development environment by storing your codebase in a shared folder that is accessible from both the Windows 10 and OS X side. With this approach, you can run Xcode and Visual Studio side by side. To get started, download an evaluation virtual machine for your preferred virtualization environment [from our website](https://dev.windows.com/en-us/bridges/ios#vms).

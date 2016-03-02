@@ -12,6 +12,8 @@
 
 **Samples and Tutorials**
 * [[Quick Start Tutorial]]
+* [Building a To-Do List App](https://blogs.windows.com/buildingapps/2016/01/20/building-a-simple-app-with-the-windows-bridge-for-ios/)
+* [Building a Calculator App](https://blogs.windows.com/buildingapps/2016/02/18/using-the-ios-bridge-to-bring-storyboards-and-auto-layout-to-windows-10/)
 
 **Contributing**
 * [[How to Contribute]]

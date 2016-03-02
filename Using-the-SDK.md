@@ -9,7 +9,7 @@ To run the sample:
 4. Select "Set as start up project"
 5. Use Ctrl-F5 to build and run the app
 
-Looking beyond the samples, there are two ways to use the SDK. The first is to [[use the **vsimporter** tool|Using-vsimporter]] to import your existing Xcode project into a Visual Studio solution and the second is to instead [[add Objective-C functionality to a new or existing Visual Studio project|Adding-Objective-C-to-an-Existing-Project]].
+Looking beyond the samples, there are two ways to use the SDK. The first is to [[use the vsimporter tool|Using-vsimporter]] to import your existing Xcode project into a Visual Studio solution and the second is to instead [[add Objective-C functionality to a new or existing Visual Studio project|Adding-Objective-C-to-an-Existing-Project]].
 
 ## Visual Studio project properties
 With the correct *.targets* file loaded, the **Properties** panel for your project (in Visual Studio) presents you with several new categories of options. Some key options are listed below.
@@ -70,9 +70,9 @@ In c++ the *Uri* class has a normal constructor of `Uri(String^ uri)`. However, 
 ### Type interoperability
 Looking again at the *createUri* constructor, notice that it takes an *NSString* as a parameter. This usage is possible, because the interop layer allows you treat *HSTRINGs* as *NSStrings* and vice versa.
 
-Similarly, looking at the `Windows::Networking::Connectivity::ProxyConfiguration` class in c++, you can see the ProxyUris property:
+Similarly, looking at the `Windows::Networking::Connectivity::ProxyConfiguration` class in C++, you can see the ProxyUris property:
 
-```
+```C++
 property IVectorView<Uri^>^ ProxyUris {
     IVectorView<Uri^>^ get();}
 ```
@@ -87,7 +87,7 @@ Interoperability for other types (enumerators, maps, etc.) is still under develo
 ### Event registration
 Similarly to async functionality, event handlers can be provided using Objective-C blocks. For an example of this, see **winobjc/samples/WOCCatalog**:
 
-```
+```Objective-C
 [xamlWebView addLoadCompletedEvent: ^void(RTObject * sender, WUXNNavigationEventArgs * e)
 {
     _welcomeLabel.text = e.uri.rawUri;
@@ -98,7 +98,7 @@ Even though your app might be using UIKit, WinObjC uses the XAML compositor to m
 
 However, when combined with Windows API interoperability, this approach makes certain use cases, such as mixing-and-matching UIKit and XAML components, simple and straight forward. You can, for example, create a XAML webview and place it in your UIKit based application:
 
-```
+```Objective-C
 // Create the Windows::Xaml::Control::WebView and set the destination URL
 WXCWebView *xamlWebView = [WXCWebView create];
 [xamlWebView navigate: [WFUri createUri: @"http://www.bing.ca"]];
@@ -129,7 +129,7 @@ We want app developers to be able to compile, link and run their iOS apps on Win
 **How it works**
 The methods and properties that are stubs have the STUB_METHOD and STUB_PROERTY macros respectively after them.  For example:
 
-```
+```Objective-C
 GAMEPLAYKIT_EXPORT_CLASS
 @interface GKNSPredicateRule : GKRule
 - (instancetype)initWithPredicate:(NSPredicate*)predicate STUB_METHOD;

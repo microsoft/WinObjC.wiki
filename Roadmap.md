@@ -5,9 +5,9 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [ ] Improved UIKit support
   - [x] Add support for NSTextStorage
   - [x] Update iOS controls to match Windows 10 designs
+  - [x] UIPageViewController
   - [ ] NSParagraphStyle
   - [ ] UIViewControllerContextTransitioning
-  - [ ] UIPageViewController
   - [ ] Improved NSString
   - [ ] Improved accessibility support
 - [ ] Improved Foundation/CoreFoundation support
@@ -66,6 +66,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 
 ## Improving our tooling and developer experience
 - [ ] Improved Storyboard/XIB support
+  - [x] Xib2Nib instrumentation
   - [ ] Enhanced error reporting
 - [ ] Objective-C annotations in Visual Studio
 - [ ] Improved debugging/logging

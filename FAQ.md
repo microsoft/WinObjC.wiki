@@ -1,13 +1,26 @@
 # FAQ
 Here are answers to some of the most common questions we receive. This FAQ is a work in progress and will continue to be updated and expanded.
 
-##### Table of Contents  
+##### Table of Contents
+- [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
+- [How does the bridge handle automatic magnification?](#how-does-the-bridge-handle-automatic-magnification)
 - [Does the bridge support ARM?](#does-the-bridge-support-arm)
 - [What's the deal with all of these stubs?](#whats-the-deal-with-all-of-these-stubs)
 - [How do I enable syntax highlighting for Objective-C in Visual Studio?](#how-do-i-enable-syntax-highlighting-for-objective-c-in-visual-studio)
 - [How can I use a VM on a Mac to develop a single codebase simultaneously in Visual Studio and Xcode?](#how-can-i-use-a-vm-on-a-mac-to-develop-a-single-codebase-simultaneously-in-visual-studio-and-xcode)
 - [What about accessibility?](#what-about-accessibility)
+
+***
+
+### I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?
+There are two ways to install the bridge:
+- Download one of the precompiled release .zip packages from the [releases page](https://github.com/Microsoft/WinObjC/releases).
+- Download the complete source either via *git* or by clicking the "Download ZIP" button on the main [Github repo](https://github.com/Microsoft/WinObjC) page.
+
+Installing the bridge using one of the precompiled releases is simple; just follow the instructions on our [Getting Started](https://github.com/Microsoft/WinObjC/wiki/Getting-Started) page.
+
+If you would like to build the bridge from source – *meaning you downloaded the complete repo either using* git *or via the "Download ZIP" button* – you **must** install Git LFS. We use Git LFS to manage the storage of large binaries that are part of the source code repo. For instructions on how to install Git LFS, please see our [Building From Source](https://github.com/Microsoft/WinObjC/wiki/Building-From-Source) wiki page.
 
 ***
 
@@ -38,6 +51,21 @@ In other words, *the only* data we collect are specifically related to bridge fe
 
 ##### What types of data does the Xib2Nib instrumentation collect?
 Xib2Nib uses ApplicationInsights to log start/stop events as well as any unrecognized tags and unsupported classes encountered.
+
+***
+
+### How does the bridge handle automatic magnification?
+
+##### What has changed?
+As part of our development of Project Islandwood, we have reversed some recent changes to automatic magnification. By default, Project Islandwood enables auto magnification which will automatically size your screen content to the size of the window.
+
+##### How application layout works
+To preserve the best layout experience for iOS developers porting their applications to Windows, the Windows Bridge for iOS uses the native scale of your device to render the layout of your application. The scale reported back to your application is automatically scoped (or clamped) to a value of 1 or 2. In this way you get the best possible layout being displayed without any additional efforts. You can enable or disable this feature if desired.
+
+This capability is determined by the following WOCDisplayMode properties set in the +setStartupDisplayMode category of UIApplication (UIApplicationInitialStartupMode):
+
+`useHostScaleFactor`: Enables/disables the use of? the native scale.
+`clampScaletoClosestExpected`: Clamps the magnification to the closest value for native scale - 1 or 2.
 
 ***
 

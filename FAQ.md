@@ -2,7 +2,7 @@
 Here are answers to some of the most common questions we receive. This FAQ is a work in progress and will continue to be updated and expanded.
 
 ##### Table of Contents
-- [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
+- [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](#im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
 - [How does the bridge handle automatic magnification?](#how-does-the-bridge-handle-automatic-magnification)
 - [Does the bridge support ARM?](#does-the-bridge-support-arm)

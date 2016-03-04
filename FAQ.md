@@ -25,7 +25,7 @@ If you would like to build the bridge from source – *meaning you downloaded th
 ***
 
 ### What kind of telemetry does the iOS bridge collect?
-Beginning with the 160303 release, we are capturing some data from Visual Studio users who have opted in to sharing telemetry with Microsoft in order to gain insight into the issues our developers are facing. We are doing this in two ways: first, through the Objective-C syntax-highlighting VSIX Visual Studio extension, and second by instrumenting Xib2Nib and vsimporter using [ApplicationInsights](https://github.com/Microsoft/ApplicationInsights-CPP).
+Beginning with the 160304 release, we are capturing some data from Visual Studio users who have opted in to sharing telemetry with Microsoft in order to gain insight into the issues our developers are facing. We are doing this in two ways: first, through the Objective-C syntax-highlighting VSIX Visual Studio extension, and second by instrumenting Xib2Nib and vsimporter using [ApplicationInsights](https://github.com/Microsoft/ApplicationInsights-CPP).
 
 ##### Why is this being added to the bridge?
 Capturing build issues directly from Visual Studio allows our team to identify, understand, prioritize and fix the top issues facing our developer community.

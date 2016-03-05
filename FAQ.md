@@ -16,11 +16,13 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 ### I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?
 There are two ways to install the bridge:
 - Download one of the precompiled release .zip packages from the [releases page](https://github.com/Microsoft/WinObjC/releases).
-- Download the complete source either via *git* or by clicking the "Download ZIP" button on the main [Github repo](https://github.com/Microsoft/WinObjC) page.
+- Download the complete source via `git clone https://github.com/Microsoft/WinObjC.git`.
 
 Installing the bridge using one of the precompiled releases is simple; just follow the instructions on our [Getting Started](https://github.com/Microsoft/WinObjC/wiki/Getting-Started) page.
 
-If you would like to build the bridge from source – *meaning you downloaded the complete repo either using* git *or via the "Download ZIP" button* – you **must** install Git LFS. We use Git LFS to manage the storage of large binaries that are part of the source code repo. For instructions on how to install Git LFS, please see our [Building From Source](https://github.com/Microsoft/WinObjC/wiki/Building-From-Source) wiki page.
+If you would like to build the bridge from source – *meaning you downloaded the complete repo using `git`* – you **must** install Git LFS. We use Git LFS to manage the storage of large binaries that are part of the source code repo. For instructions on how to install Git LFS, please see our [Building From Source](https://github.com/Microsoft/WinObjC/wiki/Building-From-Source) wiki page.
+
+**NOTE:** If you download the repo using the "Download ZIP" button on the main repo page, you will get errors building the project. Please use either one of the precompiled release builds or build from source using `git`.
 
 ***
 

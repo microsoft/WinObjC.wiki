@@ -8,8 +8,6 @@ The WinObjC engineering team values consistency and clarity as a way to promote 
 
 The Objective C guidance in this document is meant to augment existing industry guidance, so please read through [Apple's Coding Guidelines for Cocoa](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html#//apple_ref/doc/uid/10000146-SW1) before digesting the rest of the standards outlined below.
 
-Not everyone will agree with all the conventions described herein, but the existence of this standard settles religious arguments before they begin. Failing to cater to everyone's favorite style may seem freedom-limiting, but is on the contrary a path to a robust codebase that we are all proud of.
-
 This document is organized with a set of "best practices" bullet points in each top-level section, followed by subsections containing additional details, examples, and guidance.
 
 **If you read only this overview, plus the top-level sections, you will have a pretty good idea of how to write code that follows WinObjC team conventions.**
@@ -36,11 +34,11 @@ These conventions apply to non-production code (i.e., unit tests, tools) just as
 
 ### 1.3    Enforcement
 
-Adherence to the conventions in this document is currently only enforceable via code review. Please take active part in code reviews in order to help encourage and maintain a consistent codebase.
-
-**Note:** Efforts will likely be made to enforce as many style standards as possible at commit or build time (by leveraging tools such as clang-format, clang-tidy, etc.), but all WinObjC contributors should be aware of the expectations around code quality and consistency.
+Adherence to the conventions in this document is enforceable via code review, and by the use of our [ClangFormat](https://github.com/Microsoft/WinObjC/wiki/ClangFormat) scripts. Please take active part in code reviews in order to help encourage and maintain a consistent codebase.
 
 ## 2 Code Format
+
+In addition to the below coding format rules, code should always be formatted using [ClangFormat](https://github.com/Microsoft/WinObjC/wiki/ClangFormat) before sending it out for review.
 
 This section describes code layout and formatting requirements.
 
@@ -51,16 +49,12 @@ This section describes code layout and formatting requirements.
 -   All code files must contain the Microsoft copyright/MIT license banner.
 
 -   [Bracing style](#2.2.6-bracing-style) is most similar to the [Stroustrup variant of the K&R style](https://en.wikipedia.org/wiki/Indent_style#Variant:_Stroustrup).
-    
--   Each variable declaration should go on its own line (**no comma-delineated variable declarations**).
 
 -   Braces are mandatory even when the compiler would not require them (**no single-line conditionals**).
 
 -   Parenthesis are highly encouraged to group conditionals even where the compiler would not require them.
 
 -   Use "" and &lt;&gt; correctly in \#include and \#import directives.
-
--   Each class, interface, struct, and function must be commented with adequate descriptions.
 
 -   The 'auto' keyword is encouraged [under specific conditions](#2.2.9-auto-keyword).
 
@@ -78,7 +72,7 @@ This section describes code layout and formatting requirements.
 
 -   Leverage namespaces (for C++) and standard namespace-style prefixes (for Objective C) to group portions of related code.
 
--   Use C++ casts rather than C casts for better type safety.
+-   Prefer C++ casts rather than C casts for better type safety.
 
 -   Prefer const values over \#define constants for better type safety.
 
@@ -86,230 +80,9 @@ This section describes code layout and formatting requirements.
 
 Beyond the above, certain additional formatting requirements are described by example in the sections that below. There are also examples with additional discussion and clarification for some of the above requirements.
 
-### 2.1 ClangFormat
-
-In addition to the above coding format rules, code should be formatted using [ClangFormat](https://github.com/Microsoft/WinObjC/wiki/ClangFormat).
-
 ### 2.2    Additional Examples and Requirements
 
-#### 2.2.1 Breaking Parameters for Function Calls
-
-When calling a function with many parameters that won't all fit on a single line, split up the parameters one per line.
-
-This makes the code more legible, and also provides the author a rare opportunity to comment on the individual parameters (if needed) to make the function call even easier to decipher. Note: If choosing to comment on such parameters, be concise.
-
-```Objective-C++
-// Correct
-// Note: closing paren is on same line
-HRESULT magicFunction(unsigned long parameter1,
-                      unsigned long parameter2,
-                      void* buffer,
-                      BOOL* weirdOutParam);
-
-// Correct - if any params are on a separate line, all must be
-retValue = createFile("file.txt",
-                      GENERIC_READ,
-                      FILE_SHARE_READ,
-                      nullptr, // Security Descriptor
-                      OPEN_EXISTING,
-                      FILE_FLAG_OVERLAPPED,
-                      nullptr); // Open template
-
-// Incorrect - too many params on one line (if exceeds our per-line character limit)
-HRESULT magicFunction(unsigned long parameter, unsigned long parameter2, void* buffer, BOOL* weirdOutParam);
-
-// Incorrect - all params are not on separate lines
-retVal = createFile("file.txt", GENERIC_READ, FILE_SHARE_READ, nullptr, 
-    OPEN_EXISTING, FILE_FLAG_OVERLAPPED, nullptr);
-```
-
-#### 2.2.2    Line Folding
-
-If a statement fits in a single line, then it should use a single line. For example,
-
-```Objective-C++
-result = Function(param1, param2, param3);
-result = a + b + c;
-if ((a > b) && (c != d)) {
-}
-```
-
-If a statement doesn't fit in a single line, the statement should be folded as follows.
-
-```Objective-C++
-result = Function(
-    param1,
-    param2,
-    param3);
-
-// Note how the operator remains on the previous line to set up the "there's more" expectation
-result =
-    a +
-    b +
-    c;
-
-if ((a > c) &&
-    (c != d)) {
-}
-
-// Also acceptable
-result = a
-    + b
-    + c;
-
-if ((a > c) &&
-    (c != d)) {
-}
-```
-
-#### 2.2.3    Spacing
-
-When splitting up parameters for function calls, expressions within a for-loop, or similar patterns, you must use spaces between the expressions/parameters.
-
-Spaces improve readability by decreasing code density. Here are some guidelines for the use of spaces within code:
-
--   ***Do not*** use spaces between a function name and its parenthesis.
-
-```Objective-C++
-createFoo() // Correct
-
-createFoo () // Incorrect
-```
-
--   ***Do*** use a single space after a comma between function and control flow statement arguments.
-
-```Objective-C++
-method(myChar, 0, 1) // Correct
-
-for (int i = 0; i &lt; 10; i++) { // Correct
-
-}
-
-method(myChar,0,1) // Incorrect
-
-for (int i=0;i&lt;10;i++) { // Incorrect - needs spaces around "=", "&lt;", and after ";"
-}
-```
-
--   ***Do not*** use a space after the open parenthesis of a function, or before its closing parenthesis.
-
-```Objective-C++
-createFoo(myChar, 0, 1) // Correct
-
-createFoo( myChar, 0, 1 ) // Incorrect
-```
-
--   ***Do not*** use spaces inside of brackets.
-
-```Objective-C++
-x = dataArray\[index\]; // Correct
-
-x = dataArray\[ index \]; // Incorrect
-```
-
--   ***Do*** use a single space before flow control statements
-
-```Objective-C++
-while (x == y) { // Correct
-
-while(x == y) { // Incorrect
-```
-
--   ***Do*** use a single space before and after comparison operators
-
-```Objective-C++
-if (x == y) { // Correct
-
-if (x==y) { // Incorrect
-
-for (int i=0; i&lt;10; i++) { // Incorrect - needs space around "=" and "&lt;"
-}
-
-for (int i = 0; i &lt; 10; i ++) { // Incorrect - no space between 'i' and '++'
-}
-```
-
-#### 2.2.4    Use Plenty of Empty Lines to Improve Code Readability
-
-Make liberal use of empty lines to separate code, member variables, etc. to aid in readability.
-
-Beyond this general guideline, **certain specifics are preferred**:
-
--   A closing brace should be followed by a blank line, unless the next line itself is a right curly brace.
-
--   A single-line C comment (or block of such comments) should be preceded by a blank line, a line with an opening brace, or class access modifier.
-
--   Class access modifiers should be preceded by a new line, or an opening brace.
-
-Without the use of empty lines, it is often harder to glance at code and see its useful elements. Some examples hopefully will demonstrate:
-
-```Objective-C++
-// Incorrect - missing empty lines before single-line comments; code "too dense" in general
-class Template {
-    // This is a comment
-    unsigned long _member1;
-    // This is another comment...
-    // ...and the second line of the comment
-    unsigned long _member2;
-    // Static members
-    static unsigned long s_static;
-public:
-    // Methods
-    void function(int param);
-};
-
-// Correct
-class Template {
-    // This is a comment
-    unsigned long _member1;
-
-    // This is another comment...
-    // ...and the second line of the comment
-    unsigned long _member2;
-
-    // Static members
-    static unsigned long s_static;
-
-public: 
-    // Methods
-    void function(int param);
-};
-
-// Incorrect - missing empty lines after braces
-HRESULT myFunc(int i, int j) {
-    switch (i) {
-    case 0:
-        if (j == 0) {
-            doSomethingElse(i, j);
-        }                // Empty line required following this one.
-        break;
-    }
-
-    if (i == 5) {
-    }                    // Empty line required following this one.
-    return S_OK;
-}
-
-// Correct
-HRESULT myFunc(int i, int j) {
-    switch (i) {
-    case 0:
-        if (j == 0) {
-            doSomethingElse(i, j);
-        }
-
-        break;
-    }
-
-    if (i == 5) {
-    }
-
-    return S_OK;
-}
-```
-
-#### 2.2.5    Copyright/Licensing Banner
-
+#### 2.2.1    Copyright/Licensing Banner
 
 All first-party and modified third-party code files must contain *at least* the below Microsoft copyright/MIT license banner. If *additional* attribution is applicable, be sure to include that as well.
 
@@ -333,7 +106,7 @@ All first-party and modified third-party code files must contain *at least* the 
 //******************************************************************************
 ```
 
-#### 2.2.6 Bracing Style
+#### 2.2.2 Bracing Style
 
 Our bracing style is most similar to the [Stroustrup variant of the K&R style](https://en.wikipedia.org/wiki/Indent_style#Variant:_Stroustrup). Open-braces go on the same line as the statement control statement, class name, function name, etc. However, the closing brace always goes on its own line, unless it's 'cuddled' against an else statement.
 
@@ -365,7 +138,7 @@ else if (b < a) { // Incorrect - else should be 'cuddled' on the previous line
 
 ```
 
-#### 2.2.7    Always Use Braces Around Bodies
+#### 2.2.3    Always Use Braces Around Bodies
 
 ***Always uses braces to indicate the scope of a given body of code***. This prevents easily avoidable bugs such as the infamous "goto fail" SSL security flaw.
 
@@ -382,58 +155,9 @@ if (a == b) C(); // Incorrect - missing braces
 
 Also, ***always brace around case clauses that introduce variables***. This prevents confusing scenarios where variables may not be initialized while looking like they are.
 
-```Objective-C++
-switch (val) {
-    case c_abc:
-        handleAnAbc(); // Correct, no variables introduced
-        break;
+#### 2.2.4 auto Keyword
 
-    case c_def: {
-        int someState = doComplicatedTechnology(); // Correct, introduced variables are brace-enclosed
-        break;
-    }
-}
-
-switch (val) {
-    case c_def:
-        int someState = doComplicatedTechnology(); // Incorrect, introduced variables are brace-enclosed
-        break;
-
-    case c_abc:
-        return someState; // Incorrect, jumping over initialization!
-}
-```
-
-#### 2.2.8    Add Parenthesis around Binary Expressions
-
-Parenthesis **should be** used where ambiguity may otherwise exist for the reader, and to also make complex statements easier to visually parse.
-
-```Objective-C++
-int foo;
-IBar* bar;
-ULONG zot;
-BOOL moop;
-std::string message;
-
-// Correct
-if ((foo > 10) && moop && !bar && ((zot & 0x8) == 0x8) && (message == "ponies")) {
-    // ...
-}
-
-bool isValid = ((foo > 10) && moop && !bar && ((zot & 0x8) == 0x8) && (message == "ponies"));
-
-// Incorrect (well, correct code, but incorrect style)
-// Surround "foo > 10", "message == ponies", etc.
-if (foo > 10 && !bar && (zot & 0x8) == 0x8 && message == "ponies") {
-    // ...
-}
-
-bool isValid = foo > 10 && !bar && (zot & 0x8) == 0x8 && message == "ponies";
-```
-
-#### 2.2.9 auto Keyword
-
-Use the auto keyword when the type on the lefthand side of an assignment is redundant, because the type is *also* clearly specified on the righthand side.
+Prefer the use of the auto keyword when the type on the lefthand side of an assignment is redundant, because the type is *also* clearly specified on the righthand side.
 
 Use of auto is also encouraged where it genuinely improves code readability (for STL iterators, etc.), or where absolutely required because code would not compile without it (if a type is not explicitly expressible by the programmer, for example).
 
@@ -467,7 +191,7 @@ for (auto& mapEntry : map) {
 auto lambda = []() -> void {};
 ```
 
-#### 2.2.10    init and dealloc
+#### 2.2.5    init and dealloc
 
 **init** methods should be placed at the top of the implementation, directly after the @synthesize and @dynamic statements. **dealloc** should be placed directly below the init methods of any class. In files with ARC disabled, **dealloc** *must* call **super**'s dealloc at the end of its implementation.
 
@@ -486,7 +210,7 @@ Init methods should be structured as follows:
 See [Apple's initialization documentation](https://developer.apple.com/library/ios/documentation/General/Conceptual/CocoaEncyclopedia/Initialization/Initialization.html) for more info.
 
 
-#### 2.2.11    Objective C ARC Variable Qualifiers
+#### 2.2.6    Objective C ARC Variable Qualifiers
 
 ARC variable qualifiers (__strong, __weak, __unsafe_unretained, __autoreleasing) should be placed before the variable name.
 
@@ -494,24 +218,11 @@ ARC variable qualifiers (__strong, __weak, __unsafe_unretained, __autoreleasing)
 NSString* __weak name;
 ```
 
-#### 2.2.12    Use "" and &lt;&gt; correctly in #include and #import directives
+#### 2.2.7    Use "" and &lt;&gt; correctly in #include and #import directives
 
 For readability purposes, use "header.h" when referring to a header which is local to the project of the includer. Use &lt;header.h&gt; when referring to a header which is not local to project of the includer. 
 
-#### 2.2.13    Avoid Comma Delimited Variable Declarations
-
-Avoid declaring more than one variable name after a given type, as that conflicts with our [variable initialization guidance](#4.1.3-variable-declarations-and-assignment).
-
-```Objective-C++
-// Incorrect
-MyType* type1, type2;
-
-// Correct
-MyType* type1;
-MyType type2;
-```
-
-#### 2.2.14    Grouped Declarations
+#### 2.2.8    Grouped Declarations
 
 When declaring a set of variables, the members of a class, or any other sequence of defined objects, **avoid vertically aligning the *names* of the variables**. The quick reader should not need to scan horizontally to find the name of the local whose type is "int":
 
@@ -521,8 +232,7 @@ int                    local1;
 HANDLE                 localHandle2;
 ReallyLongTypeNameHere local3;
 
-struct Zoom
-{
+struct Zoom {
     int                 size;
     HANDLE              fileTarget;
 };
@@ -532,55 +242,19 @@ int local1;
 HANDLE localHandle2;
 ReallyLongTypeNameHere local3;
 
-struct Zoom
-{
+struct Zoom {
     int size;
     HANDLE fileTarget;
 };
 ```
 
-#### 2.2.15    Comments Format
+#### 2.2.9    Comments Format
 
-Every class, struct, interface, method, and function declaration **should be** commented - including private and protected ones.
+Add overall method/function comments to their *declarations*, but additional commenting can be added to their *definitions* as needed. 
 
-**Exemptions:** Constructors, destructors, initializers, uninitializers (dealloc, etc.), and any descriptively-named methods which wouldn't benefit from additional commenting are all exempt from this guidance.
+Adequately comment implementation details as-needed via regular C++ style comments.
 
-At a minimum, add method/function comments to their *declarations*, but additional commenting can be added to their *definitions* as needed (comments on method implementations are not mandatory, but can be provided). Do not replicate method comments on overrides; for example comment the method declaration in an interface, but avoid re-commenting the same methods again in method override declarations in classes which implement the interface.
-
-Class comment example:
-
-```Objective-C++
-// Include class description here. It should briefly describe the purpose of this class
-// over one or more lines.
-```
-
-Method comment example:
-
-```Objective-C++
-// Include method description here. It should briefly describe the purpose of this method
-// and optionally mention the return value an any interesting error handling characteristics.
-```
-
-Avoid duplicating comments from interfaces or base classes in the implementation of child classes:
-
-```Objective-C++
-struct IFoo {
-   // Call to create and cook a waffle.
-   virtual std::unique_ptr<Waffle> generateWaffle() = 0;
-};
-
-class Foo : public IFoo {
-   // Call to create and cook a waffle. ? Incorrect, this duplicative comment is a maintanance liability
-   std::unique_ptr<Waffle> generateWaffle() override;
-
-   // IFoo::generateWaffle
-   std::unique_ptr<Waffle> generateWaffle() override; // Correct - dedicated section for the IFoo implementation
-};
-```
-
-Implementation details are commented inside the actual implementation using regular C++ style comments.
-
-**Avoid** adding comments *next to* code on the same line - instead, prefer to place comments on the previous line (with the exception of [documenting large function calls](#2.2.1-breaking-parameters-for-function-calls)).
+**Avoid** adding comments *next to* code on the same line - instead, prefer to place comments on the previous line (with the exception of documenting large function call arguments).
 
 If there are general comments that apply to a method implementation, they can go above the implementation:
 
@@ -604,7 +278,7 @@ void initialize() {
 }
 ```
 
-#### 2.2.16    Prefer standard C++ types over Win32 typedefs
+#### 2.2.10    Prefer standard C++ types over Win32 typedefs
 Use C++ types; avoid using 'shouty' Win32 types. Interop concerns, however, can override this guideline.
 
 ```Objective-C++
@@ -624,7 +298,7 @@ TCHAR character;
 LPWSTR wideStr;
 ```
 
-#### 2.2.17    No space between a type name and any associated pointer, hat, or reference symbols
+#### 2.2.11    No space between a type name and any associated pointer, hat, or reference symbols
 
 ```Objective-C++
 // Correct
@@ -645,18 +319,15 @@ MyStruct &doSomething(Foo ^foo);
 std::vector<Foo ^> m_vector;
 ```
 
-#### 2.2.18    Namespace declarations
+#### 2.2.12    Namespace declarations
 
 Nested namespace declarations should each get their own line, and should not create additional levels of indentation.
 
 ```Objective-C++
 // Correct
-namespace A
-{
-namespace B
-{
-namespace C
-{
+namespace A {
+namespace B {
+namespace C {
 
 class Foo {
     ...
@@ -687,9 +358,9 @@ class Foo {
 }}}
 ```
 
-#### 2.2.19    Casting
+#### 2.2.13    Casting
 
-Use C++ casts rather than C casts in all cases. C++ casts are more explicit, give finer-grained control, and express the intent of the code more clearly. There are three types of C++ casts we should be using:
+Prefer C++ casts rather than C casts in all cases. C++ casts are more explicit, give finer-grained control, and express the intent of the code more clearly. There are three types of C++ casts we should be using:
 
 1.  static\_cast handles related types such as one pointer to another in the same hierarchy.
 
@@ -707,7 +378,7 @@ Use C++ casts rather than C casts in all cases. C++ casts are more explicit, giv
 
 -   *Sutter, H. (2005). - C++ Coding Standards* - "Item 95: Don't use C-style casts."
 
-#### 2.2.20    Prefer const values over #define constants for better type safety
+#### 2.2.14    Prefer const values over #define constants for better type safety
 
 Define named constant values as 'const' values rather than via macros when possible, to provide the added benefit of type safety.
 
@@ -725,7 +396,7 @@ const int c_defaultIndex = 3;
 
 -   *Sutter, H. (2005). - C++ Coding Standards* - "Item 15: Use const proactively."
 
-#### 2.2.21    Use macros with discretion
+#### 2.2.15    Use macros with discretion
 Use macros only when they are absolutely necessary. Most functionality that is typically achieved through macros can be implemented through other C++ constructs (using constants, enums, inline functions, or templates) which will yield clearer, more resilient, more debuggable code.
 
 ## 3 Naming Conventions

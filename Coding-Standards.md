@@ -755,6 +755,10 @@ COM usage isn't common in our code, but if you must call into a COM API, all COM
 ### 4.3 Objective C Memory Management
 *__TODO: Write up guidance; ARC, usage of variable qualifiers (__unsafe_unretained, etc.).__*
 
+#### 4.3.1    Ensure ARC is not accidentally turned off
+Each file which enables ARC, must #include/import the header "AssertARCEnabled.h".
+This will generate a compile time error if ARC is ever turned OFF for that file and prevent this feature from being accidentally turned OFF.
+
 ### 4.4    Method Parameters
 
 #### 4.4.1    Pass smart pointers into methods by const reference, return smart pointers by value when possible

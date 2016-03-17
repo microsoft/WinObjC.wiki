@@ -206,4 +206,19 @@ If you'd like to instead manually configure properties of the **WOCDisplayMode**
 
 - **magnification**: If this property is set to 0 then the application may zoom in/out as the window is resized. However, if set to a non-zero value then the magnification is fixed and this may be used to increase app size on high resolution displays.
 
+For example, add the following code to AppDelegate.m to create an app with a window of a fixed size:
+
+`#ifdef WINOBJC
+// Tell the WinObjC runtime how large to render the application
+@implementation UIApplication(UIApplicationInitialStartupMode)
++(void) setStartupDisplayMode: (WOCDisplayMode *) mode {
+    mode.autoMagnification = FALSE;
+    mode.sizeUIWindowToFit = TRUE;
+    mode.fixedWidth = 1024;
+    mode.fixedHeight = 768;
+    mode.magnification = 1.0;
+}
+@end
+#endif`
+
 For a detailed walkthrough of handling screen resolution, take a look at DisplayModeViewController.m and AppDelegate.m in the **WOCCatalog** sample. To see the complete interface, you can view *include/UIKit/UIApplication.h*.

@@ -208,8 +208,8 @@ If you'd like to instead manually configure properties of the **WOCDisplayMode**
 
 For example, add the following code to AppDelegate.m to create an app with a window of a fixed size:
 
-`#ifdef WINOBJC
-// Tell the WinObjC runtime how large to render the application
+```Objective-C
+#ifdef WINOBJC
 @implementation UIApplication(UIApplicationInitialStartupMode)
 +(void) setStartupDisplayMode: (WOCDisplayMode *) mode {
     mode.autoMagnification = FALSE;
@@ -219,6 +219,7 @@ For example, add the following code to AppDelegate.m to create an app with a win
     mode.magnification = 1.0;
 }
 @end
-#endif`
+#endif
+```
 
 For a detailed walkthrough of handling screen resolution, take a look at DisplayModeViewController.m and AppDelegate.m in the **WOCCatalog** sample. To see the complete interface, you can view *include/UIKit/UIApplication.h*.

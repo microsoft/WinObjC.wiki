@@ -11,9 +11,11 @@ You can also follow [@WindowsDev on Twitter](https://twitter.com/windowsdev) and
 
 ##### Blog posts
 * [Building a Simple App with the Windows Bridge for iOS](https://blogs.windows.com/buildingapps/2016/01/20/building-a-simple-app-with-the-windows-bridge-for-ios/)
-* [Windows Bridge for iOS: Let's open this up](https://blogs.windows.com/buildingapps/2015/08/06/windows-bridge-for-ios-lets-open-this-up/)
+* [Mixing and Matching UIKit and XAML](https://blogs.windows.com/buildingapps/2016/03/10/mixing-and-matching-uikit-with-xaml-and-the-windows-bridge-for-ios/)
+* [Using the iOS Bridge to Bring Storyboards and AutoLayout to Windows 10](https://blogs.windows.com/buildingapps/2016/02/18/using-the-ios-bridge-to-bring-storyboards-and-auto-layout-to-windows-10/)
+* [UWP Porting Guidance for iOS Developers](https://blogs.windows.com/buildingapps/2016/03/10/uwp-porting-guidance-for-android-and-ios-developers/)
 * [Visual Studio Walkthrough for iOS Developers](https://blogs.windows.com/buildingapps/2016/01/27/visual-studio-walkthrough-for-ios-developers/)
-* [Using the iOS Bridge to Bring Storyboards and Auto Layout to Windows 10](https://blogs.windows.com/buildingapps/2016/02/18/using-the-ios-bridge-to-bring-storyboards-and-auto-layout-to-windows-10/)
+* [Windows Bridge for iOS: Let's open this up](https://blogs.windows.com/buildingapps/2015/08/06/windows-bridge-for-ios-lets-open-this-up/)
 
 ##### Videos
 * [Building a Simple App with the Windows Bridge for iOS](https://channel9.msdn.com/Blogs/One-Dev-Minute/How-to-Convert-your-iOS-app-to-Windows)

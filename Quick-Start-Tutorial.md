@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Quick Start provides you with a hands-on introduction to the Windows Bridge for iOS. It covers how the SDK is laid out, shows you how to import the code from a simple (but compelling) Xcode project into Visual Studio, and shows you how to call Windows APIs using Objective-C.
+The Quick Start provides you with a hands-on introduction to the Windows Bridge for iOS. It covers the layout of the SDK, shows you how to import the code from a simple (but compelling) Xcode project into Visual Studio, and demonstrates how to call Windows APIs using Objective-C.
 
 ## Objectives
 
@@ -15,7 +15,7 @@ In this Quick Start, you will learn how to:
 
 ## Tools you’ll use
 * A computer or virtual machine running Windows 10
-* Visual Studio  2015 and the Windows developer tools
+* Visual Studio 2015 and the Windows developer tools
 * The Windows Bridge for iOS SDK and its vsimporter tool
 
 If you’re not using a pre-configured VM and need to install the tools, check the "Using the Bridge" section of the [Windows Bridge for iOS website](https://dev.windows.com/en-us/bridges/ios) for the installation instructions.
@@ -23,7 +23,7 @@ If you’re not using a pre-configured VM and need to install the tools, check t
 ## The Challenge
 ### Sub-challenge 1: Building and running Objective-C on Windows
 
-Are you ready to get started? This section walks you through the basics of developing with the Windows Bridge for iOS. First, it shows you how to enable Objective-C syntax highlighting for Visual Studio so that you can have a great development experience. Then, it shows you how to use the vsimporter tool to import an Xcode project into Visual Studio, build the project for Windows, and run the resulting UWP app.
+Are you ready to get started? This section walks you through the basics of developing with the Windows Bridge for iOS. First, it shows you how to enable Objective-C syntax highlighting for Visual Studio so that you can have a great development experience. Next, it shows you how to use the vsimporter tool to import an Xcode project into Visual Studio, build the project for Windows, and run the resulting UWP app.
 
 1. The files required to enable Objective-C syntax highlighting in Visual Studio are provided with the SDK, but need to be manually installed. To locate the files:
 	* Double-click the **WinObjC shortcut** (1) on the Desktop. If you downloaded the SDK, just go to your download location and unzip the file.
@@ -88,7 +88,7 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image015.png)
 
-13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by opening a source file in Visual Studio by double-clicking **MenuTableViewController.m** (1) in the **Solution Explorer** window.
+13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by opening a source file in Visual Studio by double-clicking **MenuTableViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image016.png)
 
@@ -104,7 +104,7 @@ That’s it! You now have a UWP app written in Objective-C running on Windows an
 
 ### Sub-challenge 2: Using Windows APIs and XAML Controls from Objective-C
 
-Now that you know the basic development flow, let’s explore the possibilities of Objective-C development on Windows. In this section, you will learn how the Windows Bridge for iOS allows you to not just bring your existing code to another platform, but to also extend your app to add XAML controls to a UIKit based application with its corresponding callback. 
+Now that you know the basic development flow to bring your existing code to another platform, let’s explore the possibilities of Objective-C development on Windows. In this section, you will learn how the Windows Bridge for iOS allows you to extend your app by adding XAML controls to a UIKit-based application. 
 
 1. Begin by locating and opening the file **XamlViewController.m** (1) in the **Solution Explorer** window. Similar to before, you can find it under Solution **WOCCatalog-WinStore10\WOCCatalog\WOCCatalog (Universal Windows)\WOCCatalog**. 
 
@@ -167,7 +167,7 @@ Now that you know the basic development flow, let’s explore the possibilities 
 
 13. To use other Windows APIs from Objective-C, you can use the WOCCatalog sample code as an example and/or search the Microsoft documentation for the desired API, and then locate the corresponding bindings on the header files of **C:\winobjc\include\Platform\Universal Windows\UWP**, as you did in the previous steps.
 
-14. Now you’ve learned how to leverage XAML controls from Objective-C and add your own callback. You have also learned that to support Windows APIs, the directory **include\Platform\Universal Windows\UWP** of the SDK contains a set of header files, each mapping to a Windows namespace. If you’re feeling adventurous, try out the next sub-challenge where you will make the callback to do something more useful.
+Now you’ve learned how to leverage XAML controls from Objective-C and add your own callback. You have also learned that to support Windows APIs, the directory **include\Platform\Universal Windows\UWP** of the SDK contains a set of header files, each mapping to a Windows namespace. If you’re feeling adventurous, try out the next sub-challenge where you will make the callback to do something more useful.
 
 
 ### Sub-challenge 3: Make the slider adjust the video’s volume
@@ -188,7 +188,7 @@ Now that you’re comfortable extending the app, this section will focus on maki
 		
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image036.png)
 
-4. To get the current value of the slider in the callback, you can use the **e.newValue** property in the event args, as explained by the **RangeBaseValueChangedEventArgs** class documentation on MSDN. Note that the slider value will be between 0 and 100; the minimum and maximum values of the slider set on its instantiation (1). That means that some minor conversion will be necessary since the volume control is expecting a value between 0 and 1.
+4. To get the current value of the slider in the callback, you can use the **e.newValue** property in the event args, as explained by the **RangeBaseValueChangedEventArgs** class [documentation on MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/xaml/windows.ui.xaml.controls.primitives.rangebasevaluechangedeventargs.aspx). Note that the slider value will be between 0 and 100; the minimum and maximum values of the slider set on its instantiation (1). That means that some minor conversion will be necessary since the volume control is expecting a value between 0 and 1.
 
 5. Given the information in Steps 3 and 4, it is straight forward to determine that the slider callback code should be the following:
 

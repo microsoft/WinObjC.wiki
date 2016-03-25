@@ -53,11 +53,11 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image006.png)
 
-7. Notice that the WOCCatalog folder contains the Xcode project **WOCCatalog.xcodeproj** (1), the **Visual Studio solutions** (2) for that project created by the **vsimporter** tool, and a folder that contains **headers** (3) necessary for the Visual Studio solutions.
+7. Notice that the WOCCatalog folder contains the Xcode project **WOCCatalog.xcodeproj** (1), the **Visual Studio solution** (2) for that project created by the **vsimporter** tool, and a folder that contains **headers** (3) necessary for the Visual Studio solutions.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image007.png)
 
-	* Delete the **Visual Studio solutions** (1) and the **folder that contains the headers** (2), so that you can re-generate them with the **vsimporter** tool and get familiar with the Xcode project import process. 
+	* Delete the **Visual Studio solution** (1) and the **folder that contains the headers** (2), so that you can re-generate them with the **vsimporter** tool and get familiar with the Xcode project import process. 
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image008.png)
 
@@ -88,11 +88,11 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image015.png)
 
-13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by opening a source file in Visual Studio by double-clicking **MenuTableViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
+13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by opening a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image016.png)
 
-14. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method (line 62), which is executed as soon as the main menu of the app loads. 
+14. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method (line 54), which is executed as soon as the main menu of the app loads. 
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image017.png)
 

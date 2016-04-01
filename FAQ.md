@@ -3,6 +3,7 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 
 ##### Table of Contents
 - [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](#im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
+- [I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?](#intelliSenseErrorAnchor)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
 - [How does the bridge handle automatic magnification?](#how-does-the-bridge-handle-automatic-magnification)
 - [Does the bridge support ARM?](#does-the-bridge-support-arm)
@@ -23,6 +24,14 @@ Installing the bridge using one of the precompiled releases is simple; just foll
 If you would like to build the bridge from source – *meaning you downloaded the complete repo using `git`* – you **must** install Git LFS. We use Git LFS to manage the storage of large binaries that are part of the source code repo. For instructions on how to install Git LFS, please see our [Building From Source](https://github.com/Microsoft/WinObjC/wiki/Building-From-Source) wiki page.
 
 **NOTE:** If you download the repo using the "Download ZIP" button on the main repo page, you will get errors building the project. Please use either one of the precompiled release builds or build from source using `git`.
+
+***
+
+<a name="intelliSenseErrorAnchor"></a>
+### I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?
+As you can see on the image below, Visual Studio IntelliSense wrongly flags these errors since it doesn’t yet have support for Objective-C projects. However, those errors **do not** prevent the compilation of your project, so you should ignore them at present.
+
+![](https://github.com/Microsoft/WinObjC/wiki/images/IntelliSense Errors.PNG)
 
 ***
 

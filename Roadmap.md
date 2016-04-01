@@ -6,19 +6,19 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [x] Add support for NSTextStorage
   - [x] Update iOS controls to match Windows 10 designs
   - [x] UIPageViewController
-  - [ ] NSParagraphStyle
+  - [x] NSParagraphStyle
   - [ ] UIViewControllerContextTransitioning
-  - [ ] Improved NSString
+  - [x] Improved NSString
   - [ ] Improved accessibility support
 - [ ] Improved Foundation/CoreFoundation support
   - [ ] Apple CF
   - [ ] Improved NSValue
   - [ ] NSProgress
-  - [ ] NSDataDetector
+  - [x] NSDataDetector
   - [ ] NSTextCheckingResult
   - [ ] NSComparisonPredicate
   - [ ] NSTextCheckingResult
-  - [ ] NSPredicate
+  - [x] NSPredicate
   - [ ] NSExpression
   - [ ] NSUserDefaults
   - [ ] CFURLCreateStringByReplacingPercentEscapes
@@ -49,7 +49,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [ ] Cocos2D
   - [ ] AFNetworking
   - [ ] Facebook SDK
-  - [ ] OpenAL
+  - [x] OpenAL
 - [ ] Improved support for system frameworks
   - [ ] StoreKit
   - [ ] EventKit
@@ -69,7 +69,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [x] Xib2Nib instrumentation
   - [ ] Enhanced error reporting
 - [ ] Objective-C annotations in Visual Studio
-- [ ] Improved debugging/logging
+- [x] Improved debugging/logging
 
 ## Improving our Objective-C compiler and runtime
 - [x] Adding support for GNUStep libobjc2 to replace current Objective-C runtime

@@ -7,6 +7,7 @@
 * [[Getting Started]]
 * [[Building From Source]]
 * [[Using vsimporter]]
+* [[Debugging]]
 * [[Adding Objective C to an Existing Project]]
 * [[Using the SDK]]
 

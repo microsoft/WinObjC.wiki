@@ -42,14 +42,7 @@ Beginning with the 160304 release, we are capturing some data from Visual Studio
 Capturing build issues directly from Visual Studio allows our team to identify, understand, prioritize and fix the top issues facing our developer community.
 
 ##### Can I opt out from data collection?
-Yes. Data will only be collected via the VSIX if you chose to share telemetry with Microsoft when you installed Visual Studio.
-
-To disable ApplicationInsights telemetry logging for Xib2Nib, add the *DisableTracking* value to the AppInsights registry key for a given app:
-```
-[HKEY_CURRENT_USER\SOFTWARE\AppInsights\AIF-47606e3a-4264-4368-8f7f-ed6ec3366dca]
-"DisableTracking"=dword:00000000; actual value is ignored.
-```
-To reenable, simply delete the *DisableTracking* value.
+Yes. Data will only be collected if you chose to share telemetry with Microsoft when you installed Visual Studio.
 
 ##### What types of data does the VSIX collect?
 Using regular expressions, we carefully filter out all personally-identifiable information, including:

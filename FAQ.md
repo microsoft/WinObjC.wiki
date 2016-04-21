@@ -5,6 +5,7 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 - [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](#im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
 - [I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?](#intelliSenseErrorAnchor)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
+- [How do I get my project log file to help determining the cause of an issue?](#how-do-i-get-my-project-log-file-to-help-determining-the-cause-of-an-issue)
 - [How does the bridge handle automatic magnification?](#how-does-the-bridge-handle-automatic-magnification)
 - [Does the bridge support ARM?](#does-the-bridge-support-arm)
 - [What's the deal with all of these stubs?](#whats-the-deal-with-all-of-these-stubs)
@@ -58,6 +59,33 @@ Xib2Nib uses ApplicationInsights to log start/stop events as well as any unrecog
 
 ##### What types of data does the vsimporter instrumentation collect?
 vsimporter uses ApplicationInsights to log start and stop events while your Xcode project is converted to a Visual Studio solution. The instrumentation also logs information about your build target and build phases to determine their levels of support in the bridge.
+
+***
+
+### How do I get my project log file to help determining the cause of an issue?
+When posting an issue, adding the contents of your project log file is extremely helpful pin down the cause of the problem. To do that, follow the steps below:
+
+1. Open your project in Visual Studio and go to **Tools** (1) -> **Options** (2).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/options_menu.png)
+
+2. In the left panel of the Options window, select **Build and Run** (2) under **Project and Solutions** (1).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/buil_and_run_menu.png)
+
+3. Under **MSBuild project build log file verbosity** (1), select **Diagnostic** (2).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/msbuild_verbosity.png)
+
+4. Click **OK** to close the Options window.
+5. Rebuild your project solution.
+6. Go to the following path in the File Explorer: **<SolutionFolder>/<ProjectName>.vsimporter/<ProjectName>-WinStore10/<Release/Debug>** (1), where <SolutionFolder> is the path to your project solution, <Project name> is the name of your project and <Release/Debug> is the configuration you built in the previous step.
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/project_log_file_path.png)
+
+7. Locate your project log file **\<ProjectName>.log** (1), and copy and paste its contents as a comment to your issue.
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/project_log_file.png)
 
 ***
 

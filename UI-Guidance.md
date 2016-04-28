@@ -24,7 +24,7 @@ Orientation of landscape or portrait.
 ### Aspect Ratio
 This parameter has no effect unless at least one of the FixedWidth or FixedHeight parameters is set to 0.
 
-## Using device native scale for displaying you application
+## Using device native scale for displaying your application
 Native scale is how many pixels per point on the screen. For example, the native scale on a Microsoft Lumia 950 Windows Phone is 4 (or 4x4 pixels). Native scale is predetermined, we only decide on whether or not to use it.
 
 To preserve the best layout experience for iOS developers porting their applications to Windows, the Windows Bridge for iOS uses the native scale of your device to render the layout of your application. The scale reported back to your application is automatically scoped (or clamped) to a value of 1 or 2. In this way you get the best possible layout being displayed without any additional efforts. You can enable or disable this feature if desired.

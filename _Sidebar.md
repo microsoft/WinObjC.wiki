@@ -10,6 +10,7 @@
 * [[Debugging]]
 * [[Adding Objective C to an Existing Project]]
 * [[Using the SDK]]
+* [[UI Guidance]]
 
 **Samples and Tutorials**
 * [[Quick Start Tutorial]]

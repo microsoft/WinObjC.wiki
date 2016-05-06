@@ -73,6 +73,7 @@ You *do not* need to sign a Contribution License Agreement if you are just contr
 - tools/ : Source code to tools
 
 ## Pull Request Flow
+Please ensure that you fork the winobjc repository and work there before submitting a pull request.  This way, your updates based on codereview or other feedback show up as updates in the same pull request.  
 
 ### Pre-request checklist
 

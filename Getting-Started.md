@@ -17,6 +17,9 @@ Installing the SDK is simple. Just extract the *winobjc.zip* file to an appropri
 ##### Install the syntax highlighting extension (optional)
 To enable Objective-C syntax highlighting in Visual Studio, navigate to *bin/* and double click *objc-syntax-highlighting*.
 
+##### Setup Objective-C debugging (optional)
+To setup Objective-C debugging in Visual Studio, follow the instructions on the [Debugging](https://github.com/Microsoft/WinObjC/wiki/Debugging) section of the wiki.
+
 ## Virtual machines
 
 You don't even need a PC to get started: Use a virtual machine on your existing Mac to run a version of Windows 10, pre-loaded with the Bridge tools. Images for leading virtualization tools are available on the [Windows Dev Center](https://dev.windows.com/bridges/ios).

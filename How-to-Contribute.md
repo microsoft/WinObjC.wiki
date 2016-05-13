@@ -46,10 +46,6 @@ Defaults are in **bold**.
 
   Change the directory to place output XML files. *args* should be a valid directory path. If not specified, no output files will be saved.
 
-- `-Device `*`args`*
-
-  Change the device to run tests on. *args* should be a valid IP or MAC address of a remote device.
-
 - `-ModuleFilter `*`args`*
   
   Run only the specified set of modules. *args* should be valid regex of test modules to look for.

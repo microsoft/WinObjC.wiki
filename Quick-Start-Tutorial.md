@@ -65,7 +65,7 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image009.png)
 
-8. Now that the project directory is ready, go to the previously opened command line window, type the command *..\..\bin\vsimporter.exe* (1), and press **Enter**. This command runs the vsimporter tool, which creates a Visual Studio solution for the Xcode project. 
+8. Now that the project directory is ready, go to the previously opened command line window, type the command *..\\..\bin\vsimporter.exe* (1), and press **Enter**. This command runs the vsimporter tool, which creates a Visual Studio solution for the Xcode project. 
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image010.png)
 

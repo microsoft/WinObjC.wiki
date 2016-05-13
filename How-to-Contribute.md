@@ -24,7 +24,7 @@ In addition to the above coding standards, code should be formatted using [Clang
 
 1. Build the entire solution (<root>\build\build.sln)
 
-2. Run runall.bat under <Root>\WinObjC\tests\unittests
+2. Run `.\tests\Run-UnitTests.ps1`. Please note that this defaults to debug builds; for release, use `-config release` on the command line.
 
 ### Authoring UnitTests
 1. The UnitTest project is in under build\UnitTests

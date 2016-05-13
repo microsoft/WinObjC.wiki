@@ -30,27 +30,35 @@ In addition to the above coding standards, code should be formatted using [Clang
 
 ##### Parameters
 Defaults are in **bold**.
-- `-Verbosity <`**`Verbose`**`| Minimal >`
+- `-Verbosity {`**`Verbose`**`| Minimal }`
 
   Output verbosity.
 
-- `-Config <`**`Debug`**`| Release >`
+- `-Config {`**`Debug`**`| Release }`
   
-  By default, Run-UnitTests defaults to Debug. Use the -Config parameter to switch to Release.
+  Switch between testing debug and release builds.
 
-- `-Platform <`**`Win32`**`| ARM >` 
+- `-Platform {`**`Win32`**`| ARM }` 
   
   Use `ARM` to run tests on ARM devices. This will attempt to connect to TShell; if TShell isn't installed, the tests won't run. If no TShell connection exists, the script will attempt to establish one. By default, it will try to connect to 127.0.0.1, but you can specify an alternate IP address with the `-Device` parameter.
 
-- `-Device <`*`args`*`>`
+- `-TestDirectory `*`args`*
+
+  Change the directory of tests to run. *args* should be a valid directory path.
+
+- `-XMLOutputDirectory `*`args`*
+
+  Change the directory to place output XML files. *args* should be a valid directory path. If not specified, no output files will be saved.
+
+- `-Device `*`args`*
 
   Change the device to run tests on. *args* should be a valid IP or MAC address of a remote device.
 
-- `-ModuleFilter <`*`args`*`>`
+- `-ModuleFilter `*`args`*
   
   Run only the specified set of modules. *args* should be valid regex of test modules to look for.
 
-- `-TestFilter <`*`args`*`>`
+- `-TestFilter `*`args`*
   
   Run only the specified set of tests. *args* should be valid regex of tests to run.
 

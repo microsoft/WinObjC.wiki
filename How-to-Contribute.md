@@ -44,7 +44,7 @@ Defaults are in **bold**.
 
 - `-Device <`*`args`*`>`
 
-  IP of MAC address of remote device to run tests on.
+  Change the device to run tests on. *args* should be a valid IP or MAC address of a remote device.
 
 - `-ModuleFilter <`*`args`*`>`
   

@@ -30,17 +30,13 @@ In addition to the above coding standards, code should be formatted using [Clang
 
 ##### Parameters
 Defaults are in **bold**.
-- `-Verbosity {`**`Verbose`**`| Minimal }`
+- `-Verbosity [`**`Verbose`**`| Minimal ]`
 
   Output verbosity.
 
-- `-Config {`**`Debug`**`| Release }`
+- `-Config [`**`Debug`**`| Release ]`
   
   Switch between testing debug and release builds.
-
-- `-Platform {`**`Win32`**`| ARM }` 
-  
-  Use `ARM` to run tests on ARM devices. This will attempt to connect to TShell; if TShell isn't installed, the tests won't run. If no TShell connection exists, the script will attempt to establish one. By default, it will try to connect to 127.0.0.1, but you can specify an alternate IP address with the `-Device` parameter.
 
 - `-TestDirectory `*`args`*
 

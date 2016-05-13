@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Quick Start provides you with a hands-on introduction to the Windows Bridge for iOS. It covers the layout of the SDK, shows you how to import the code from a simple (but compelling) Xcode project into Visual Studio, and demonstrates how to call Windows APIs using Objective-C.
+The Quick Start provides you with a hands-on introduction to the Windows Bridge for iOS. It covers the layout of the SDK, shows you how to import the code from a simple Xcode project into Visual Studio, and demonstrates how to call Windows APIs using Objective-C.
 
 ## Objectives
 
@@ -45,7 +45,7 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image004.png)
 
-5. In the command line window, navigate to the directory of the project. For this challenge, you’ll use the WOCCatalog Xcode project, so type the command *cd C:\winobjc\samples\WOCCatalog* (1) and press Enter.
+5. In the command line window, navigate to the directory of the project. For this challenge, you’ll use the WOCCatalog Xcode project, so type the command *cd C:\winobjc\samples\WOCCatalog* (1) and press **Enter** (if you downloaded the SDK to another location, adjust the command path accordingly).
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image005.png)
 
@@ -144,7 +144,7 @@ Now that you know the basic development flow to bring your existing code to anot
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image027.png)
 
-9. If a pop-up window that reads “How do you want to open this file?” appears, select Visual Studio1 and click OK (2). 
+9. If a pop-up window that reads “How do you want to open this file?” appears, select Visual Studio (1) and click OK (2). 
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image028.png)
 

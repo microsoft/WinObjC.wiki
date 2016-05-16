@@ -4,6 +4,7 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 ##### Table of Contents
 - [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](#im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
 - [I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?](#intelliSenseErrorAnchor)
+- [I'm getting “cannot open input file 'libsqlite3.lib'” error. What should I do?](#sqlliteErrorAnchor)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
 - [How do I get my project log file to help determining the cause of an issue?](#how-do-i-get-my-project-log-file-to-help-determining-the-cause-of-an-issue)
 - [How does the bridge handle automatic magnification?](#how-does-the-bridge-handle-automatic-magnification)
@@ -33,6 +34,22 @@ If you would like to build the bridge from source – *meaning you downloaded th
 As you can see on the image below, Visual Studio IntelliSense wrongly flags these errors since it doesn’t yet have support for Objective-C projects. However, those errors **do not** prevent the compilation of your project, so you should ignore them at present.
 
 ![](https://github.com/Microsoft/WinObjC/wiki/images/IntelliSense Errors.PNG)
+
+***
+
+<a name="sqlliteErrorAnchor"></a>
+### I'm getting “cannot open input file 'libsqlite3.lib'” error. What should I do?
+The Windows Bridge for IOS supports SQLLite for UWPs through the installation of the SQL-lite.vsix directly from [sql-lite website download page](https://www.sqlite.org/download.html), under Universal Windows Platform. To add it to your project, follow the steps below:
+
+1. Download the [SQL VSIX for UWP]( https://www.sqlite.org/2016/sqlite-uwp-3120200.vsix) on your machine, found under the Universal Windows Platform section of the [sql-lite website download page]( https://www.sqlite.org/download.html).
+2. Install the VSIX.
+3. In Visual Studio’s Solution Explorer, **right-click on your project** (1) and select **Add** (2) -> **Reference…** (3)
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/add_reference_menu.png)
+
+4. Under **Universal Windows** (1) -> **Extensions** (2), select **SQLite for Universal App Platform** and click **OK** (4) to finish.
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/sqllite_extension.png)
 
 ***
 

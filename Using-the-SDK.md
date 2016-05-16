@@ -156,7 +156,7 @@ Frameworks foundation and UIKit have some incorrect STUB_* macros in them.  We a
 Even without a Windows Phone, you can test the look and feel of your application with the Microsoft Emulator for Windows 10 Mobile.
 
 ### Installing the Microsoft Emulator for Windows 10 Mobile
-First, make sure you have downloaded and installed the emulator. If you have already installed Visual Studio 2015 Update 1, the emulator should also have been installed as part of the Windows Software Development Kit (SDK) for Windows 10. If that’s not the case, get the standalone SDK [here](https://dev.windows.com/en-US/downloads/windows-10-sdk). Once the download is complete, double click the SDK setup executable and follow the installation wizard.
+First, make sure you have downloaded and installed the emulator. If you have already installed Visual Studio 2015 Update 2, the emulator should also have been installed as part of the Windows Software Development Kit (SDK) for Windows 10. If that’s not the case, get the standalone SDK [here](https://dev.windows.com/en-US/downloads/windows-10-sdk). Once the download is complete, double click the SDK setup executable and follow the installation wizard.
 
 ### Using the Microsoft Emulator for Windows 10 Mobile
 Once the emulator is installed, open the application project you want to test in Visual Studio. Then, select x86 or Win32 as the solution platform and choose the desired emulator as the target from the drop-down list next to the **Start Debugging** button.

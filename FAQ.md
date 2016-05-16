@@ -97,7 +97,7 @@ vsimporter uses ApplicationInsights to log start and stop events while your Xcod
 ***
 
 ### How do I get my project log file to help determining the cause of an issue?
-When posting an issue, adding the contents of your project log file is extremely helpful pin down the cause of the problem. To do that, follow the steps below:
+When posting an issue, adding the contents of your project log file is extremely helpful to pin down the cause of the problem. To do that, follow the steps below:
 
 1. Open your project in Visual Studio and go to **Tools** (1) -> **Options** (2).
 

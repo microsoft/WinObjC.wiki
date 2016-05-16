@@ -6,6 +6,7 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 - [I’m getting “Unsupported 16-Bit Application” error when running vsimporter or “error MSB3073: The command ""C:\WinObjC-master\WinObjC-master\msvc\..\bin\hmapmaker.exe" "Debug\HelloUI.txt" "Debug\HelloUI-project.hmap"" exited with code 216” when building a solution. What should I do?](#unsupported16BitApplicationAndErrorMSB3073Anchor)
 - [I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?](#intelliSenseErrorAnchor)
 - [I'm getting “cannot open input file 'libsqlite3.lib'” error. What should I do?](#sqlliteErrorAnchor)
+- [I'm getting an error of the form "Unhandled exception at 0x7730F72B (ntdll.dll) in myApp.exe: 0xC00000FD: Stack overflow (parameters: 0x00000001, 0x00402FF4)". What should I do?](#swiftErrorAnchor)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
 - [How do I get my project log file to help determining the cause of an issue?](#how-do-i-get-my-project-log-file-to-help-determining-the-cause-of-an-issue)
 - [How does the bridge handle automatic magnification?](#how-does-the-bridge-handle-automatic-magnification)
@@ -67,6 +68,17 @@ The Windows Bridge for IOS supports SQLLite for UWPs through the installation of
 4. Under **Universal Windows** (1) -> **Extensions** (2), select **SQLite for Universal App Platform** and click **OK** (4) to finish.
 
    ![](https://github.com/Microsoft/WinObjC/wiki/images/sqllite_extension.png)
+
+***
+
+<a name="swiftErrorAnchor"></a>
+### I'm getting an error of the form "Unhandled exception at 0x7730F72B (ntdll.dll) in myApp.exe: 0xC00000FD: Stack overflow (parameters: 0x00000001, 0x00402FF4)". What should I do?
+
+When trying to run an app, you might get the error below:
+
+![](https://github.com/Microsoft/WinObjC/wiki/images/swift_error.png)
+
+This is because your app is written in Swift, and the Windows bridge for IOS only supports Objective-C. 
 
 ***
 

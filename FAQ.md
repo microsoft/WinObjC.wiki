@@ -3,6 +3,7 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 
 ##### Table of Contents
 - [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](#im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
+- [I’m getting “Unsupported 16-Bit Application” error when running vsimporter or “error MSB3073: The command ""C:\WinObjC-master\WinObjC-master\msvc\..\bin\hmapmaker.exe" "Debug\HelloUI.txt" "Debug\HelloUI-project.hmap"" exited with code 216” when building a solution. What should I do?](#unsupported16BitApplicationAndErrorMSB3073Anchor)
 - [I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?](#intelliSenseErrorAnchor)
 - [I'm getting “cannot open input file 'libsqlite3.lib'” error. What should I do?](#sqlliteErrorAnchor)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
@@ -26,6 +27,22 @@ Installing the bridge using one of the precompiled releases is simple; just foll
 If you would like to build the bridge from source – *meaning you downloaded the complete repo using `git`* – you **must** install Git LFS. We use Git LFS to manage the storage of large binaries that are part of the source code repo. For instructions on how to install Git LFS, please see our [Building From Source](https://github.com/Microsoft/WinObjC/wiki/Building-From-Source) wiki page.
 
 **NOTE:** If you download the repo using the "Download ZIP" button on the main repo page, you will get errors building the project. Please use either one of the precompiled release builds or build from source using `git`.
+
+***
+
+<a name="unsupported16BitApplicationAndErrorMSB3073Anchor"></a>
+### I’m getting “Unsupported 16-Bit Application” error when running vsimporter or “error MSB3073: The command ""C:\WinObjC-master\WinObjC-master\msvc\..\bin\hmapmaker.exe" "Debug\HelloUI.txt" "Debug\HelloUI-project.hmap"" exited with code 216” when building a solution. What should I do?
+When running vsimporter or trying to build your Visual Studio solution, you might get the errors below:
+
+![](https://github.com/Microsoft/WinObjC/wiki/images/unsupported_16_bit_application_error.bmp)
+
+![](https://github.com/Microsoft/WinObjC/wiki/images/error_msb_3073.bmp)
+
+This is because you downloaded the source code of the Windows Bridge for IOS SDK as opposed to the prebuilt SDK, and you’re trying to use the SDK before building it.
+
+If you only want to use the prebuilt SDK, download the latest prebuilt release .zip package from the [releases page](https://github.com/Microsoft/WinObjC/releases).
+
+If you want to build the SDK from source, follow the steps on the [Building From Source](https://github.com/Microsoft/WinObjC/wiki/Building-From-Source) wiki page.
 
 ***
 

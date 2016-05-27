@@ -86,19 +86,19 @@ Are you ready to get started? This section walks you through the basics of devel
 
 12. After Visual Studio finishes building the sample app, it will launch in a new window. Take some time to play around with the app and explore the associated source code.
 
- ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image015.png)
+ ![](https://github.com/Microsoft/WinObjC/wiki/images/woccatalog_main_view.png)
 
 13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by opening a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image016.png)
 
-14. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method (line 54), which is executed as soon as the main menu of the app loads. 
+14. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method (line 58), which is executed as soon as the main menu of the app loads. 
 
- ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image017.png)
+ ![](https://github.com/Microsoft/WinObjC/wiki/images/viewdidload_breakpoint.png)
 
 15. After the app launches, execution pauses and you can explore the value of variables in the **Locals debugger window** (1). When you’re ready to resume execution, click **Continue** (2) or, if you’d like to continue debugging, use the **Step Into** (3), **Step Over** (4) and **Step Out** (5) options. Keep exploring the source files and setting breakpoints to get familiar with the sample application.
 
- ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image018.png)
+ ![](https://github.com/Microsoft/WinObjC/wiki/images/woccatalog_debugging.png)
 
 That’s it! You now have a UWP app written in Objective-C running on Windows and built using Visual Studio. After you’re done exploring the application, continue with the next sub-challenge!
 
@@ -112,7 +112,7 @@ Now that you know the basic development flow to bring your existing code to anot
 
 2. This file is the controller for the XamlControls view of the app. Run the app (**Ctrl+F5**) and open that view by clicking the **XamlControls** (1) item.
 
- ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image020.png)
+ ![](https://github.com/Microsoft/WinObjC/wiki/images/woccatalog_xaml_controls.png)
 
 3. Now, in the **XamlViewController.m** file in Visual Studio, scroll down to locate the **cellForRowAtIndexPath** (1) method. Take a moment to understand this function and note that essentially it’s creating XAML controls in Objective-C, wrapping them into CALayers, placing those CALayers into UIViews, and then adding the Views to cells in a table. 
 
@@ -120,7 +120,7 @@ Now that you know the basic development flow to bring your existing code to anot
 	 
 4. Next, you’ll see that the bottom of the **XamlControls** view has a slider control (1). Locate it in the application and the associated code in the **XamlViewController.m** file. 
 
- ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image022.png)
+ ![](https://github.com/Microsoft/WinObjC/wiki/images/xaml_controls_slider.png)
  
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image023.png)
 
@@ -176,7 +176,7 @@ Now that you’re comfortable extending the app, this section will focus on maki
 
 1. If you run the sample app again and navigate to the **XamlControls** view, you’ll notice that there’s a XAML video player (1).
 
- ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image034.png)
+ ![](https://github.com/Microsoft/WinObjC/wiki/images/xaml_video_player.png)
 
 2. In the source code for this view in the **XamlViewController.m** file, locate where the **mediaElement** (1) control that corresponds to the video is created and placed.
 

@@ -14,9 +14,11 @@ In this Quick Start, you will learn how to:
 * Customize the imported project to call Windows APIs from Objective-C
 
 ## Tools you’ll use
-* A computer or virtual machine running Windows 10
-* Visual Studio 2015 and the Windows developer tools
-* The Windows Bridge for iOS SDK and its vsimporter tool
+* A computer or virtual machine running Windows 10, build 10586 or higher. (Validate your version number [here](http://windows.microsoft.com/en-US/windows/which-operating-system)).
+* Visual Studio 2015 Update 2. Visual Studio 2015 Community is available for free [here](https://dev.windows.com/downloads). Select (at least) the following components during installation:
+  * Programming Languages -> Visual C++
+  * Universal Windows App Development Tools (all)
+* The latest release of the Windows Bridge for iOS SDK, which you can download [here](https://github.com/Microsoft/WinObjC/releases/latest).
 
 If you’re not using a pre-configured VM and need to install the tools, check the "Using the Bridge" section of the [Windows Bridge for iOS website](https://dev.windows.com/en-us/bridges/ios) for the installation instructions.
 

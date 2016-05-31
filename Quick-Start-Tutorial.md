@@ -90,15 +90,17 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/woccatalog_main_view.png)
 
-13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by opening a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
+13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by configuring Visual Studio according to the **Setup Required** section of the [debugging section of the wiki](https://github.com/Microsoft/WinObjC/wiki/Debugging). 
+
+14. Once the debugging setup is complete, open a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image016.png)
 
-14. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method (line 58), which is executed as soon as the main menu of the app loads. 
+15. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method (line 58), which is executed as soon as the main menu of the app loads. 
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/viewdidload_breakpoint.png)
 
-15. After the app launches, execution pauses and you can explore the value of variables in the **Locals debugger window** (1). When you’re ready to resume execution, click **Continue** (2) or, if you’d like to continue debugging, use the **Step Into** (3), **Step Over** (4) and **Step Out** (5) options. Keep exploring the source files and setting breakpoints to get familiar with the sample application.
+16. After the app launches, execution pauses and you can explore the value of variables in the **Locals debugger window** (1). When you’re ready to resume execution, click **Continue** (2) or, if you’d like to continue debugging, use the **Step Into** (3), **Step Over** (4) and **Step Out** (5) options. Keep exploring the source files and setting breakpoints to get familiar with the sample application.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/woccatalog_debugging.png)
 

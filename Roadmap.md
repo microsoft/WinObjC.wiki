@@ -7,49 +7,49 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [x] Update iOS controls to match Windows 10 designs
   - [x] UIPageViewController
   - [x] NSParagraphStyle
-  - [ ] UIViewControllerContextTransitioning
+  - [x] UIViewControllerContextTransitioning
   - [x] Improved NSString
   - [ ] Improved accessibility support
-- [ ] Improved Foundation/CoreFoundation support
-  - [ ] Apple CF
-  - [ ] Improved NSValue
-  - [ ] NSProgress
+- [x] Improved Foundation/CoreFoundation support
+  - [x] Apple CF
+  - [x] Improved NSValue
+  - [x] NSProgress
   - [x] NSDataDetector
-  - [ ] NSTextCheckingResult
-  - [ ] NSComparisonPredicate
-  - [ ] NSTextCheckingResult
+  - [x] NSTextCheckingResult
+  - [x] NSComparisonPredicate
+  - [x] NSTextCheckingResult
   - [x] NSPredicate
-  - [ ] NSExpression
-  - [ ] NSUserDefaults
-  - [ ] CFURLCreateStringByReplacingPercentEscapes
-  - [ ] CFURLCopyPath
-  - [ ] CFStringGetFastestEncoding
-  - [ ] CFURLCreateStringByReplacingPercentEscapesUsingEncoding
-  - [ ] CFAllocator
+  - [x] NSExpression
+  - [x] NSUserDefaults
+  - [x] CFURLCreateStringByReplacingPercentEscapes
+  - [x] CFURLCopyPath
+  - [x] CFStringGetFastestEncoding
+  - [x] CFURLCreateStringByReplacingPercentEscapesUsingEncoding
+  - [x] CFAllocator
 - [ ] Improved CoreText support
-  - [ ] CTFontCopyName
+  - [x] CTFontCopyName
+  - [x] CTLineGetOffsetForStringIndex
+  - [x] CTRunGetTypographicBounds
+  - [x] CTRunGetStringRange
   - [ ] CTFontGetUnderlineThickness
-  - [ ] CTLineGetOffsetForStringIndex
-  - [ ] CTRunGetTypographicBounds
-  - [ ] CTRunGetStringRange
 - [ ] Improved OpenGL/OpenGLES support
-  - [ ] glDeleteVertexArraysOES
-  - [ ] glGenVertexArraysOES
-  - [ ] glBindVertexArrayOES
+  - [x] glDeleteVertexArraysOES
+  - [x] glGenVertexArraysOES
+  - [x] glBindVertexArrayOES
   - [ ] Add support for EAGLContext multiThreaded property
-- [ ] Improved Security support
+- [x] Improved Security support
   - [x] Add support for SecRandomCopyBytes
-  - [ ] Randomization APIs
-  - [ ] Certificate, key and trust services APIs
+  - [x] Randomization APIs
+  - [x] Certificate, key and trust services APIs
 - [ ] Improved CoreAnimation support
-  - [ ] CAEmitterCell
-  - [ ] CAAnimationGroup
+  - [x] CAEmitterCell
+  - [x] CAAnimationGroup
   - [ ] CAKeyframeAnimation
 - [ ] Support for popular iOS third-party frameworks
+  - [x] OpenAL
   - [ ] Cocos2D
   - [ ] AFNetworking
   - [ ] Facebook SDK
-  - [x] OpenAL
 - [ ] Improved support for system frameworks
   - [ ] StoreKit
   - [ ] EventKit
@@ -60,14 +60,14 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [x] New [project website](https://dev.windows.com/bridges/ios)
 - [x] Publish [coding conventions and standards](https://github.com/Microsoft/WinObjC/wiki/How-to-Contribute)
 - [x] [Downloadable evaluation virtual machines](https://dev.windows.com/en-us/bridges/ios#vms), so you can try out the bridge using the virtualization environment of your choice
+- [x] Improved documentation, samples and tutorials
 - [ ] Web-based app analysis tool, so you can get an estimate of how much of your app is compatible with the bridge
 - [ ] API availability browsing, so you can see exactly what the bridge supports
-- [ ] Improved documentation, samples and tutorials
 
 ## Improving our tooling and developer experience
-- [ ] Improved Storyboard/XIB support
+- [x] Improved Storyboard/XIB support
   - [x] Xib2Nib instrumentation
-  - [ ] Enhanced error reporting
+  - [x] Enhanced error reporting
 - [ ] Objective-C annotations in Visual Studio
 - [x] Improved debugging/logging
 

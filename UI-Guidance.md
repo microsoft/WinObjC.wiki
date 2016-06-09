@@ -14,7 +14,9 @@ This value defines the internal Islandwood application width, in points.  A valu
 This value defines the internal Islandwood application height, in points.  A value of 0 means fit the height to the corresponding width of the Universal Windows Platform window.
 
 ##### SizeUIWindowToFit
-This setting causes Project Islandwood to automatically change the size of your application’s UIWindow to match the internal application size. Setting this value to TRUE can be very useful if your application uses auto layout.
+Set this UIWindow property to TRUE if you want WinObjC to automatically change the size of the UIWindow to match the internal application size. This can be very useful if your application uses Auto Layout.
+
+**Note:** Previously, sizeUIWindowToFit was controlled via the WOCDisplayMode category and its setting was applied to all UIWindow instances. Beginning with the 160609 release, this property  has been relocated to the UIWindow class itself, so the behavior of individual instances can be set.
 
 ##### Presentation Transformation
 Orientation of landscape or portrait.
@@ -48,7 +50,6 @@ If you look at the UIApplication.h header file, you will see the WOCDisplayMode 
 @property (nonatomic) float fixedHeight;
 @property (nonatomic) double fixedAspectRatio;
 @property (nonatomic) BOOL autoMagnification;
-@property (nonatomic) BOOL sizeUIWindowToFit;
 @property (nonatomic) BOOL useHostScaleFactor;
 @property (nonatomic) BOOL clampScaleToClosestExpected;
 @property (nonatomic) WOCOperationMode operationMode;
@@ -93,7 +94,6 @@ You can also change the display settings in the AppDelegate.m file as shown belo
 
 + (void)setStartupDisplayMode:(WOCDisplayMode*)mode {
     mode.autoMagnification = TRUE;
-    mode.sizeUIWindowToFit = TRUE;
     mode.clampScaleToClosestExpected = FALSE;
     mode.fixedWidth = 0;
     mode.fixedHeight = 0;

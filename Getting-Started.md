@@ -11,6 +11,11 @@ To use the Windows Bridge for iOS you'll need:
 - The latest release of the Bridge, which you can download [here](https://github.com/Microsoft/WinObjC/releases/latest).
 
 ## Installing the SDK
+
+First, download the latest release of the bridge, which you can find [on our releases page](https://github.com/Microsoft/WinObjC/releases/latest).
+
+**Note:** Do not use the "Download ZIP" button on the main repo page. Instead, either [download a prepackaged release](https://github.com/Microsoft/WinObjC/releases/latest) or follow the instructions in our wiki to [build the bridge from source](https://github.com/Microsoft/WinObjC/wiki/Building-From-Source).
+
 ##### Extract the SDK
 Installing the SDK is simple. Just extract the *winobjc.zip* file to an appropriate location on your PC. **Note:** The path of your installation location must not contain any spaces.
 

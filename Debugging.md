@@ -17,7 +17,7 @@ To enable the new features, you’ll need:
 
 1. Visual Studio 2015 Update 2, available [here](https://developer.microsoft.com/en-us/windows/downloads).
 2. The syntax highlighting Visual Studio extension, under bin/objc-syntax-highlighting in the SDK folder. Double click on it and follow the installation wizard to enable it.
-3. Symbols loading from the Microsoft Symbol Server. To enable it, follow the steps below. Please note that the files downloaded contain third party materials licensed under terms in [ThirdPartyNotices.txt ](https://github.com/Microsoft/WinObjC/blob/master/ThirdPartyNotices.txt). 
+3. Symbols loading from the Microsoft Symbol Server. To enable it, follow the steps below. Please note that the files downloaded contain third party materials licensed under their terms in [ThirdPartyNotices.txt](https://github.com/Microsoft/WinObjC/blob/master/ThirdPartyNotices.txt). 
 
   a. In Visual Studio, go to the **Tools** menu (1) and the **Options…** submenu (2).
 	

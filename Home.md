@@ -20,3 +20,7 @@ You can also follow [@WindowsDev on Twitter](https://twitter.com/windowsdev) and
 ##### Videos
 * [Building a Simple App with the Windows Bridge for iOS](https://channel9.msdn.com/Blogs/One-Dev-Minute/How-to-Convert-your-iOS-app-to-Windows)
 * [Compiling Objective-C Using Visual Studio (30 min into video)](https://channel9.msdn.com/Events/Build/2015/3-610)
+
+##### Samples
+
+* [The iOS Bridge samples repo on GitHub](https://github.com/Microsoft/WinObjC-Samples)

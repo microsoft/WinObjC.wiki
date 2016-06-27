@@ -27,11 +27,11 @@ To build the SDK from source and package it in a zip file, follow the steps belo
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_right_click.bmp)
 
-4. Navigate into the *build\Package* directory of the repo with the **cd %SDKInstallDir%\build\Package** (1) command, where SDKInstallDir% is your SDK download directory.
+4. Navigate into the *build\Package* directory of the repo with the **cd %SDKInstallDir%\build\Package** (1) command, where %SDKInstallDir% is your SDK download directory.
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_cd_command.png)
   
-5. Run the **msbuild package.nativeproj /m /p:Configuration=Release /p:Platform=All** (1) command to build the SDK and generate the zip file. Once the build is complete, the SDK **winobjc.zip**, will be created in the *build/SDKPackage/Release* directory.
+5. Run the **msbuild package.nativeproj /m /p:Configuration=Release /p:Platform=All** (1) command to build the SDK and generate the zip file. Once the build is complete, the SDK **winobjc.zip** will be created in the *build/SDKPackage/Release* directory.
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_msbuild.png)
 

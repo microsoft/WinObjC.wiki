@@ -3,58 +3,20 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 
 ## Building out our iOS API support
 - [ ] Improved UIKit support
-  - [x] Add support for NSTextStorage
-  - [x] Update iOS controls to match Windows 10 designs
-  - [x] UIPageViewController
-  - [x] NSParagraphStyle
-  - [x] UIViewControllerContextTransitioning
-  - [x] Improved NSString
   - [ ] Improved accessibility support
-- [x] Improved Foundation/CoreFoundation support
-  - [x] Apple CF
-  - [x] Improved NSValue
-  - [x] NSProgress
-  - [x] NSDataDetector
-  - [x] NSTextCheckingResult
-  - [x] NSComparisonPredicate
-  - [x] NSTextCheckingResult
-  - [x] NSPredicate
-  - [x] NSExpression
-  - [x] NSUserDefaults
-  - [x] CFURLCreateStringByReplacingPercentEscapes
-  - [x] CFURLCopyPath
-  - [x] CFStringGetFastestEncoding
-  - [x] CFURLCreateStringByReplacingPercentEscapesUsingEncoding
-  - [x] CFAllocator
+  - [ ] Transition UIKit controls to take advantage of XAML functionality
+- [ ] Improved Foundation/CoreFoundation support
+  - [x] Integrate official Apple CoreFoundation
+  - [ ] KVO/KVC improvements
 - [ ] Improved CoreText support
-  - [x] CTFontCopyName
-  - [x] CTLineGetOffsetForStringIndex
-  - [x] CTRunGetTypographicBounds
-  - [x] CTRunGetStringRange
-  - [ ] CTFontGetUnderlineThickness
-- [ ] Improved OpenGL/OpenGLES support
-  - [x] glDeleteVertexArraysOES
-  - [x] glGenVertexArraysOES
-  - [x] glBindVertexArrayOES
-  - [ ] Add support for EAGLContext multiThreaded property
-- [x] Improved Security support
-  - [x] Add support for SecRandomCopyBytes
-  - [x] Randomization APIs
-  - [x] Certificate, key and trust services APIs
+- [ ] Improved Security support
 - [ ] Improved CoreAnimation support
-  - [x] CAEmitterCell
-  - [x] CAAnimationGroup
-  - [ ] CAKeyframeAnimation
+- [ ] Improved CoreGraphics support
 - [ ] Support for popular iOS third-party frameworks
-  - [x] OpenAL
-  - [ ] Cocos2D
   - [ ] AFNetworking
   - [ ] Facebook SDK
+  - [ ] Bolts
 - [ ] Improved support for system frameworks
-  - [ ] StoreKit
-  - [ ] EventKit
-  - [ ] Accounts
-  - [ ] MobileCoreServices
 
 ## Making it easier to get started
 - [x] New [project website](https://dev.windows.com/bridges/ios)
@@ -68,8 +30,8 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [x] Improved Storyboard/XIB support
   - [x] Xib2Nib instrumentation
   - [x] Enhanced error reporting
+- [x] Improved debugging/logging; object inspection and native visualization in Visual Studio
 - [ ] Objective-C annotations in Visual Studio
-- [x] Improved debugging/logging
 
 ## Improving our Objective-C compiler and runtime
 - [x] Adding support for GNUStep libobjc2 to replace current Objective-C runtime

@@ -11,6 +11,7 @@
 * [[Adding Objective C to an Existing Project]]
 * [[Using the SDK]]
 * [[UI Guidance]]
+* [[Supported Third Party Libraries]]
 * [[Improved Objective-C Language Support – Alpha Release]]
 
 **Samples and Tutorials**

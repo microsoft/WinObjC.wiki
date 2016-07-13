@@ -2,6 +2,7 @@
 * [[Home]]
 * [[Roadmap]]
 * [[FAQ]]
+* [[Release Process]]
 
 **Using the bridge**
 * [[Getting Started]]

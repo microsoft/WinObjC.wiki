@@ -2,7 +2,7 @@
 
 ## Overview
 
-As of the 160407 release, the bridge offers improved Objective-C debugging with Visual Studio 2015 Update 2. The new debugging features are available in the debugger Locals and Watch windows, and they include:
+As of the 160407 release, the bridge offers improved Objective-C debugging with Visual Studio 2015 Update 3. The new debugging features are available in the debugger Locals and Watch windows, and they include:
 * Breakpoints and Stepping into, over and out of statements
 * Objects expansion and inspection in the debugger Locals and Watch windows, with ivars visualization
 * Support for the description and debugDescription methods in the debugger Locals and Watch windows
@@ -15,7 +15,7 @@ As of the 160407 release, the bridge offers improved Objective-C debugging with 
 
 To enable the new features, you’ll need:
 
-1. Visual Studio 2015 Update 2, available [here](https://developer.microsoft.com/en-us/windows/downloads).
+1. Visual Studio 2015 Update 3, available [here](https://developer.microsoft.com/en-us/windows/downloads).
 2. The syntax highlighting Visual Studio extension, under bin/objc-syntax-highlighting in the SDK folder. Double click on it and follow the installation wizard to enable it.
 3. Symbols loading from the Microsoft Symbol Server. To enable it, follow the steps below. Please note that the files downloaded contain third party materials licensed under their terms in [ThirdPartyNotices.txt](https://github.com/Microsoft/WinObjC/blob/master/ThirdPartyNotices.txt). 
 

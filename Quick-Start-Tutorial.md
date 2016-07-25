@@ -82,7 +82,7 @@ Are you ready to get started? This section walks you through the basics of devel
  
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image013.png)
  
-11. Now that the startup project is specified, just press **Ctrl+F5** to build and run the application without debugging. If a confirmation windows pops up, click **Yes** (1).
+11. Now that the startup project is specified, just press **Ctrl+F5** to build and run the application without debugging. If a confirmation window pops up, click **Yes** (1).
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/clip_image014.png)
 

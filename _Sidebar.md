@@ -9,6 +9,7 @@
 * [[Building From Source]]
 * [[Using vsimporter]]
 * [[Debugging]]
+* [[Debugging Stack Traces from Crash Dumps]]
 * [[Adding Objective C to an Existing Project]]
 * [[Using the SDK]]
 * [[UI Guidance]]

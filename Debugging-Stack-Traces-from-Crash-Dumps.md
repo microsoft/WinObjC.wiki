@@ -165,6 +165,7 @@ If you prefer, you can also use WinDbg to debug a crash dump. It’s a debugger 
 
 Want a deeper dive into what the debugging tools for Windows can do? Check out:
 * The [Crash dump analysis using the Windows debuggers (WinDbg)](https://msdn.microsoft.com/en-us/library/windows/hardware/ff539316(v=vs.85).aspx) documentation for more information on debugging crash dumps with WinDbg.
+* The [Debugging a UWP app using WinDbg](https://msdn.microsoft.com/en-us/library/windows/hardware/mt757092(v=vs.85).aspx) documentation to learn how to debug a running UWP with WinDbg.
 * The [Debugging Tools for Windows](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063(v=vs.85).aspx) documentation for an overview of all the tools available.
 * The [Debugger Operation](https://msdn.microsoft.com/en-us/library/windows/hardware/hh406271(v=vs.85).aspx) documentation for details on how to use the different debugging tools for Windows.
 * The [Debugging Techniques](https://msdn.microsoft.com/en-us/library/windows/hardware/ff541398(v=vs.85).aspx) documentation for information on standard and specialized debugging techniques for Windows.

@@ -161,6 +161,14 @@ If you prefer, you can also use WinDbg to debug a crash dump. It’s a debugger 
 
 8. You should now be able to explore your crash dump stack frame. Try out the **!analyze -v** command, which displays information about the current exception or bug check, or check out the [Debugger Reference](https://msdn.microsoft.com/en-us/library/windows/hardware/ff540574(v=vs.85).aspx) on the Hardware Dev Center for more commands.
 
+## Additional Reading
+
+Want a deeper dive into what the debugging tools for Windows can do? Check out:
+* The [Crash dump analysis using the Windows debuggers (WinDbg)](https://msdn.microsoft.com/en-us/library/windows/hardware/ff539316(v=vs.85).aspx) documentation for more information on debugging crash dumps with WinDbg.
+* The [Debugging Tools for Windows](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063(v=vs.85).aspx) documentation for an overview of all the tools available.
+* The [Debugger Operation](https://msdn.microsoft.com/en-us/library/windows/hardware/hh406271(v=vs.85).aspx) documentation for details on how to use the different debugging tools for Windows.
+* The [Debugging Techniques](https://msdn.microsoft.com/en-us/library/windows/hardware/ff541398(v=vs.85).aspx) documentation for information on standard and specialized debugging techniques for Windows.
+
 ## Known Issues
 * Having a space in your application executable name will prevent you from generating and debugging crash dumps properly. To rename your application executable, check [Removing Spaces](#removingSpacesAnchor) section of this page.
 * Updating your Operating system may reset the registry keys enabling the collection of crash dumps. If so, re-create the registry keys according to the [Collecting Crash Dumps](#collectingCrashDumpsAnchor) section of this page.

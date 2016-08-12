@@ -6,13 +6,13 @@
 
 **Using the bridge**
 * [[Getting Started]]
-* [[Building From Source]]
 * [[Using vsimporter]]
+* [[Using the SDK]]
+* [[Building From Source]]
+* [[Adding Objective C to an Existing Project]]
+* [[UI Guidance]]
 * [[Debugging]]
 * [[Debugging Stack Traces from Crash Dumps]]
-* [[Adding Objective C to an Existing Project]]
-* [[Using the SDK]]
-* [[UI Guidance]]
 * [[Supported Third Party Libraries]]
 * [[Improved Objective-C Language Support – Alpha Release]]
 

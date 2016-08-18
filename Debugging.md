@@ -3,7 +3,7 @@
 ## Overview
 
 As of the 160407 release, the bridge offers improved Objective-C debugging with Visual Studio 2015 Update 3. The new debugging features are available in the debugger Locals and Watch windows, and they include:
-* Breakpoints and Stepping into, over and out of statements
+* Breakpoints and stepping into, over and out of statements
 * Objects expansion and inspection in the debugger Locals and Watch windows, with ivars visualization
 * Support for the description and debugDescription methods in the debugger Locals and Watch windows
 * Native visualizers for the NSNumber, NSString, NSArray and NSDictionary classes in the debugger Locals and Watch windows

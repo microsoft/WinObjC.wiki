@@ -11,6 +11,7 @@
 * [[Building From Source]]
 * [[Adding Objective C to an Existing Project]]
 * [[UI Guidance]]
+* [[Changing the SDK Path of a Project]]
 * [[Debugging]]
 * [[Debugging Stack Traces from Crash Dumps]]
 * [[Supported Third Party Libraries]]

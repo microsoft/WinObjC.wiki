@@ -15,6 +15,7 @@
 * [[Debugging]]
 * [[Debugging Stack Traces from Crash Dumps]]
 * [[Supported Third Party Libraries]]
+* [[Creating and Linking Against C++ Static Libraries]]
 * [[Improved Objective-C Language Support – Alpha Release]]
 
 **Samples and Tutorials**

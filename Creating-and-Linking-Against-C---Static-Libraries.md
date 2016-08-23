@@ -22,7 +22,7 @@ Follow the instructions below to have your Objective-C application project link 
 
 Now that the library project has been added to your solution, you can edit it to add the functionality you need for your application. Once you're done, follow the steps below to link your Objective-C project against it.
 
-## Linking an Objective-C project to a C++ Static Libraries
+## Linking Objective-C projects to C++ Static Libraries
 
 1. In Visual Studio, under your Objective-C project node that will be using the library, right-click on **References** (1) and select **Add Reference...** (2).
 

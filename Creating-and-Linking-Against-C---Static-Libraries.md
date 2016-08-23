@@ -44,7 +44,7 @@ Now that the library project has been added to your solution, you can edit it to
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/Creating and Linking Against C++ Static Libraries/user_include_paths.png)
 
-6. For each source file that will use the library, **right-click** (1) on it, select **Rename** and change the file extension to **.mm** so that it is compiled as Objective-C++.
+6. For each source file that will use the library, **right-click** (1) on it, select **Rename** (2) and change the file extension to **.mm** so that it is compiled as Objective-C++.
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/Creating and Linking Against C++ Static Libraries/rename.png)
 

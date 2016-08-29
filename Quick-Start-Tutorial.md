@@ -214,8 +214,8 @@ In this challenge, you learned how to import an Xcode project into Visual Studio
 
 ## Next Steps
 
-If you haven’t done so already, check the [Windows Bridge for IOS website](https://dev.windows.com/en-us/bridges/ios) for more information and the latest news about the project. You can also submit your IPAs and help us prioritize the APIs for your IOS apps! 
+If you haven’t done so already, check the [Windows Bridge for IOS website](https://dev.windows.com/en-us/bridges/ios) for more information and the latest news about the project. You can also [analyze your app](https://developer.microsoft.com/en-us/windows/bridges/ios/app-analyzer-tool) to determine it's current compatibility with the bridge and help us prioritize the APIs for your IOS apps! 
 
-To download the latest version of the SDK, go to the [Windows Bridge for IOS GitHub](https://github.com/Microsoft/WinObjC) page. Check the [wiki](https://github.com/Microsoft/WinObjC/wiki) for more details about how to use the bridge, and contribute to the project and our development roadmap.
+To download the latest version of the SDK, go to the [Windows Bridge for IOS GitHub](https://github.com/Microsoft/WinObjC) page. Check the [wiki](https://github.com/Microsoft/WinObjC/wiki) for more details on how to use the bridge, how to contribute to the project, our development roadmap and more samples and tutorials.
 
 You now have all the resources to build your Windows app!

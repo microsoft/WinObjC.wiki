@@ -136,7 +136,7 @@ Now that you know the basic development flow to bring your existing code to anot
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/addvaluechangedevent.png)
 
-6. This simple callback prints the message *Value Changed Event* in the console. To make sure that it works, build and run the app, go to the **XAMLControls** view, and move the slider. The message should be displayed (1) on the **debugging output** window (2).
+6. This simple callback prints the message *Value Changed Event* in the console. To make sure that it works, build and run the app, go to the **XAMLControls** view, and move the slider. The message should be displayed (1) on the **debugging output** window (2), which you can quickly access by pressing **Ctrl+Alt+o**.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/output_window.png)
 	 

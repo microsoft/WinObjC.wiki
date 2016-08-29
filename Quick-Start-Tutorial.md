@@ -163,7 +163,7 @@ Now that you know the basic development flow to bring your existing code to anot
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/xamlviewcontroller_addvaluechangedevent.png)
 
 
-12. In the **WindowsUIXamlControls.h** file, locate the binding for **WUXCPRangeBaseValueChangedEventHandler** (1). It corresponds to the **Windows.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventHandler** class, which is the class of the ValueChanged event of the slider in the **XamlViewController.m** file (see [MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/xaml/windows.ui.xaml.controls.primitives.rangebase.valuechanged.aspx)). You can see the code block (2) that corresponds to the **WUXCPRangeBaseValueChangedEventHandler** parameter of the **addValueChanged** method, which explains the second part of the callback message of the slider (3).
+12. In the **WindowsUIXamlControls.h** file, locate the binding for **WUXCPRangeBaseValueChangedEventHandler** (1). It corresponds to the **Windows.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventHandler** class, which is the class of the ValueChanged event of the slider in the **XamlViewController.m** file (see [MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/xaml/windows.ui.xaml.controls.primitives.rangebase.valuechanged.aspx)). You can see the code block (2) that corresponds to the **WUXCPRangeBaseValueChangedEventHandler** parameter of the **addValueChangedEvent** method, which explains the second part of the callback message of the slider (3).
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/wuxcprangebasevaluechangedeventhandler.png)
  

@@ -96,7 +96,7 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/mainviewcontroller.png)
 
-15. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method (line 58), which is executed as soon as the main menu of the app loads. 
+15. Now that the source file is open, set a break point by clicking on the **left sidebar** (1) of the source window on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. A good place to set the breakpoint is in the **viewDidLoad** method, which is executed as soon as the main menu of the app loads. 
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/viewdidload_breakpoint.png)
 
@@ -140,7 +140,7 @@ Now that you know the basic development flow to bring your existing code to anot
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/output_window.png)
 	 
-7. As before, you can also set a breakpoint on the instruction that prints the message (1) and the execution of the app will pause for debugging when the slider moves. To start the app with debugging enabled, press **F5** in Visual Studio.
+7. As before, you can also set a breakpoint on the instruction that prints the message (1) and the execution of the app will pause for debugging when the slider is moved. To start the app with debugging enabled, press **F5** in Visual Studio.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/breakpoint.png)
 	 

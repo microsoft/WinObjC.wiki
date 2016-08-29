@@ -92,7 +92,7 @@ Are you ready to get started? This section walks you through the basics of devel
 
 13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by configuring Visual Studio according to the [Setup Required](https://github.com/Microsoft/WinObjC/wiki/Debugging#setup-required) section of the [debugging wiki page](https://github.com/Microsoft/WinObjC/wiki/Debugging). 
 
-14. Once the debugging setup is complete, open a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
+14. Once the debugging setup is complete, open a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window, under **WOCCatalog\WOCCatalog (Universal Windows)\WOCCatalog\**. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/mainviewcontroller.png)
 

@@ -21,19 +21,19 @@ To build the SDK from source and package it in a zip file, follow the steps belo
 
 1. Open the **Start menu** and type **developer** (1). This will bring a list of installed apps that match your search pattern.
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/start_menu_dev_cmd.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Building From Source/start_menu_dev_cmd.bmp)
 
 3. Click on the **Developer Command Prompt for VS2015** (1).
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_right_click.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Building From Source/dev_cmd_right_click.bmp)
 
 4. Navigate into the *build\Package* directory of the repo with the **cd %SDKInstallDir%\build\Package** (1) command, where %SDKInstallDir% is your SDK download directory.
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_cd_command.png)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Building From Source/dev_cmd_cd_command.png)
   
 5. Run the **msbuild package.nativeproj /m /p:Configuration=Release /p:Platform=All** (1) command to build the SDK and generate the zip file. Once the build is complete, the SDK **winobjc.zip** will be created in the *build/SDKPackage/Release* directory.
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_msbuild.png)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Building From Source/dev_cmd_msbuild.png)
 
 ## Git LFS Installer Known Issues
 1. When you run the Git LFS installer, if you choose to change the default installation folder, it’s possible for the **git-lfs.exe** executable to be installed on your **Desktop** and not under the path you selected (the **git-lfs-uninstaller.exe** executable, however, should be automatically installed in the right folder). To fix this, simply copy and paste the **git-lfs.exe** executable from your **Desktop** to the folder you chose for the installation.

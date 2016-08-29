@@ -20,10 +20,10 @@ For help running vsimporter, use the **-help** option at the command line to see
   * Select **Properties**
   * Select  **clang**
 
-      ![FileProperties1](https://github.com/Microsoft/WinObjC/wiki/images/FileProperties1.png)
+      ![FileProperties1](https://github.com/Microsoft/WinObjC/wiki/images/Using vsimporter/FileProperties1.png)
   * Set **Enable Objective-C ARC** to **No**
 
-      ![FileProperties2](https://github.com/Microsoft/WinObjC/wiki/images/FileProperties2.png)
+      ![FileProperties2](https://github.com/Microsoft/WinObjC/wiki/images/Using vsimporter/FileProperties2.png)
 
 2. Certain build stages are ignored (although they will be logged in the console window output):
   - Shell scripts

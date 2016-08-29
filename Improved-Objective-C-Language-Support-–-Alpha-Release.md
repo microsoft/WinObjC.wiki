@@ -12,35 +12,35 @@ Please try them out! To enable them, follow the steps below to install the pkgde
 
 1. Navigate to the **bin** folder (1) of the Windows Bridge for IOS SDK and locate the **VC_Pkg_Core_Registration_ObjC.pkgdef** (2) file.
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/pkgdef_file_location.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/pkgdef_file_location.bmp)
 
 2. Move or Copy and Paste the **VC_Pkg_Core_Registration_ObjC.pkgdef** (1) file to the **%VSInstallDir%\Common7\IDE\Extensions** (2) directory, where %VSInstallDir% is your Visual Studio installation directory. It usually is C:\Program Files (x86)\Microsoft Visual Studio 14.0.
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/vs_extension_folder.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/vs_extension_folder.bmp)
 
 3. Open the **Start menu** (1).
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/start_menu.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/start_menu.bmp)
 
 4. On the Start menu, type **developer** (1). This will bring a list of installed apps that match your search pattern.
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/start_menu_dev_cmd.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/start_menu_dev_cmd.bmp)
 
 5. Right-click on the **Developer Command Prompt for VS2015** (1).
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_right_click.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/dev_cmd_right_click.bmp)
 
 6. Click on **Run as administrator** (1).
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_run_as_admin.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/dev_cmd_run_as_admin.bmp)
 
 7. If you get prompted to allow the app to make changes, Click **Yes** (1).
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_allow_changes.bmp)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/dev_cmd_allow_changes.bmp)
 
 8. Enter the command **devenv /setup** (1) in the Visual Studio developer command prompt, and press **Enter** to run it. Note that the command can take around a minute to complete.
 
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/dev_cmd_devenv_setup.bmp) 
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Lang Support Alpha Release/dev_cmd_devenv_setup.bmp) 
 
 9. Restart Visual Studio to enable the new features.
 

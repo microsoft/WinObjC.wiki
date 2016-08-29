@@ -5,7 +5,7 @@ Rather than importing an existing Xcode project, you can choose to instead add O
 2. Within the Visual Studio solution, right-click on the project.
 3. Select **Build Dependencies > Build Customizations…**.
 
-	![ProjectBuildDependencies](https://github.com/Microsoft/WinObjC/wiki/images/ProjectBuildDependencies.png)
+	![ProjectBuildDependencies](https://github.com/Microsoft/WinObjC/wiki/images/Adding Objective C to an Existing Project/ProjectBuildDependencies.png)
 
 4. Select **Find Existing**.
 5. Navigate to the directory where you extracted the SDK.

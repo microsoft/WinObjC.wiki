@@ -35,9 +35,9 @@ If you would like to build the bridge from source – *meaning you downloaded th
 ### I’m getting “Unsupported 16-Bit Application” error when running vsimporter or “error MSB3073: The command ""C:\WinObjC-master\WinObjC-master\msvc\..\bin\hmapmaker.exe" "Debug\HelloUI.txt" "Debug\HelloUI-project.hmap"" exited with code 216” when building a solution. What should I do?
 When running vsimporter or trying to build your Visual Studio solution, you might get the errors below:
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/unsupported_16_bit_application_error.bmp)
+![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/unsupported_16_bit_application_error.bmp)
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/error_msb_3073.bmp)
+![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/error_msb_3073.bmp)
 
 This is because you downloaded the source code of the Windows Bridge for IOS SDK as opposed to the prebuilt SDK, and you’re trying to use the SDK before building it.
 
@@ -51,7 +51,7 @@ If you want to build the SDK from source, follow the steps on the [Building From
 ### I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?
 As you can see on the image below, Visual Studio IntelliSense wrongly flags these errors since it doesn’t yet have support for Objective-C projects. However, those errors **do not** prevent the compilation of your project, so you should ignore them at present.
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/IntelliSense Errors.PNG)
+![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/intellisense_errors.PNG)
 
 ***
 
@@ -63,11 +63,11 @@ The Windows Bridge for IOS supports SQLLite for UWPs through the installation of
 2. Install the VSIX.
 3. In Visual Studio’s Solution Explorer, **right-click on your project** (1) and select **Add** (2) -> **Reference…** (3)
 
-   ![](https://github.com/Microsoft/WinObjC/wiki/images/add_reference_menu.png)
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/add_reference_menu.png)
 
 4. Under **Universal Windows** (1) -> **Extensions** (2), select **SQLite for Universal App Platform** and click **OK** (4) to finish.
 
-   ![](https://github.com/Microsoft/WinObjC/wiki/images/sqllite_extension.png)
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/sqllite_extension.png)
 
 ***
 
@@ -76,7 +76,7 @@ The Windows Bridge for IOS supports SQLLite for UWPs through the installation of
 
 When trying to run an app, you might get the error below:
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/swift_error.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/swift_error.png)
 
 This is because your app is written in Swift, and the Windows bridge for IOS only supports Objective-C. 
 
@@ -113,25 +113,25 @@ When posting an issue, adding the contents of your project log file is extremely
 
 1. Open your project in Visual Studio and go to **Tools** (1) -> **Options** (2).
 
-   ![](https://github.com/Microsoft/WinObjC/wiki/images/options_menu.png)
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/options_menu.png)
 
 2. In the left panel of the Options window, select **Build and Run** (2) under **Project and Solutions** (1).
 
-   ![](https://github.com/Microsoft/WinObjC/wiki/images/buil_and_run_menu.png)
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/buil_and_run_menu.png)
 
 3. Under **MSBuild project build log file verbosity** (1), select **Diagnostic** (2).
 
-   ![](https://github.com/Microsoft/WinObjC/wiki/images/msbuild_verbosity.png)
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/msbuild_verbosity.png)
 
 4. Click **OK** to close the Options window.
 5. Rebuild your project solution.
 6. Go to the following path in the File Explorer: **<SolutionFolder>/<ProjectName>.vsimporter/<ProjectName>-WinStore10/<Release/Debug>** (1), where <SolutionFolder> is the path to your project solution, <Project name> is the name of your project and <Release/Debug> is the configuration you built in the previous step.
 
-   ![](https://github.com/Microsoft/WinObjC/wiki/images/project_log_file_path.png)
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/project_log_file_path.png)
 
 7. Locate your project log file **\<ProjectName>.log** (1), and copy and paste its contents as a comment to your issue.
 
-   ![](https://github.com/Microsoft/WinObjC/wiki/images/project_log_file.png)
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/project_log_file.png)
 
 ***
 
@@ -205,7 +205,7 @@ If you're using the iOS bridge on a Virtual Machine on a Mac, you can easily set
 
 The easiest way to do this is to override the project's output directory. Right click on the project and change the output directory to `$(Temp)\$(MSBuildProjectName)\bin\$(Configuration)`, where Temp is an environment variable pointing to your Temp directory.
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/outputdirectory.jpg)
+![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/outputdirectory.jpg)
 
 ***
 

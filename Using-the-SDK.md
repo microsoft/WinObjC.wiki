@@ -1,4 +1,4 @@
-# Using the SDK
+git push# Using the SDK
 After installing the SDK, the simplest way to get started is to run one of the included samples. We recommend starting with the WOCCatalog sample app, which demonstrates an assortment of iOS and XAML UI controls.
 
 To run the sample:
@@ -17,7 +17,7 @@ With the correct *.targets* file loaded, the **Properties** panel for your proje
 ### Item type
 Right click on a file in the Visual Studio solutions explorer, and click on **Properties**. Under the **General** section, you should see a field called **Item Type**.
 
-![FileProperties](https://github.com/Microsoft/WinObjC/wiki/images/FileProperties.png)
+![FileProperties](https://github.com/Microsoft/WinObjC/wiki/images/Using the SDK/FileProperties.png)
 
 This field tells Visual Studio about the type of each file in a project. By default, Visual Studio should automatically set .m and .mm files to be of type *Clang source* (this ensures that they are built with the correct compiler – clang rather than cl). Similarly, c++/cx files (.cpp extension) should continue to be set as *C/C++ compiler* type.
 
@@ -28,7 +28,7 @@ These types should be set automatically, but you can use the menu to override th
 ### Clang
 In the Visual Studio solution explorer, right-click on your project and click **Properties**. You should a set of properties under *Clang*.
 
-![ProjectProperties](https://github.com/Microsoft/WinObjC/wiki/images/ProjectProperties.png)
+![ProjectProperties](https://github.com/Microsoft/WinObjC/wiki/images/Using the SDK/ProjectProperties.png)
 
 This process can be used to see/edit properties related to building .m and .mm files. For example, you can see whether or not ARC is enabled or specify the #include paths that are relevant to building these files.
 
@@ -161,7 +161,7 @@ First, make sure you have downloaded and installed the emulator. If you have alr
 ### Using the Microsoft Emulator for Windows 10 Mobile
 Once the emulator is installed, open the application project you want to test in Visual Studio. Then, select x86 or Win32 as the solution platform and choose the desired emulator as the target from the drop-down list next to the **Start Debugging** button.
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/mobileemulator.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Using the SDK/mobile_emulator.png)
 
 Finally, just click on the Start Debugging button and the emulator will launch. For more information on the Microsoft Emulator for Windows 10 Mobile, check the [emulator documentation on the Windows Dev Center](https://msdn.microsoft.com/en-us/library/windows/apps/mt188754.aspx).
 

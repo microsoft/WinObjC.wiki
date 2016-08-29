@@ -90,9 +90,9 @@ Are you ready to get started? This section walks you through the basics of devel
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/woccatalog_main_view.png)
 
-13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by configuring Visual Studio according to the **Setup Required** section of the [debugging section of the wiki](https://github.com/Microsoft/WinObjC/wiki/Debugging). 
+13. Now that you’ve explored the app, let’s take a look at its code flow through some basic run-time debugging. Begin by configuring Visual Studio according to the [Setup Required](https://github.com/Microsoft/WinObjC/wiki/Debugging#setup-required) section of the [debugging wiki page](https://github.com/Microsoft/WinObjC/wiki/Debugging). 
 
-14. Once the debugging setup is complete, open a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
+14. Once the debugging setup is complete, open a source file in Visual Studio by double-clicking **MainViewController.m** (1) in the **Solution Explorer** window, under **WOCCatalog\WOCCatalog (Universal Windows)\WOCCatalog\**. Notice that the Objective-C code has syntax highlighting, which the objc-syntax-highlighting.vsix you previously installed enabled.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/mainviewcontroller.png)
 
@@ -136,7 +136,7 @@ Now that you know the basic development flow to bring your existing code to anot
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/addvaluechangedevent.png)
 
-6. This simple callback prints the message *Value Changed Event* in the console. To make sure that it works, build and run the app, go to the **XAMLControls** view, and move the slider. The message should be displayed (1) on the **debugging output** window (2).
+6. This simple callback prints the message *Value Changed Event* in the console. To make sure that it works, build and run the app, go to the **XAMLControls** view, and move the slider. The message should be displayed (1) on the **debugging output** window (2), which you can quickly access by pressing **Ctrl+Alt+o**.
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/output_window.png)
 	 
@@ -152,18 +152,18 @@ Now that you know the basic development flow to bring your existing code to anot
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/vs_confirmation.png)
 
-10. Previously, you added a callback for the **ValueChanged** event of the slider, which is inherited from the **Windows.UI.Xaml.Controls.Primitives.RangeBase class** (again, see [MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/xaml/windows.ui.xaml.controls.slider.aspx)). Locate (1) the corresponding binding on the header file (you can use the search function by pressing **Ctrl+F2**, entering the class you want to search for, and pressing **Enter**).
+10. Previously, you added a callback for the **ValueChanged** event of the slider, which is inherited from the **Windows.UI.Xaml.Controls.Primitives.RangeBase class** (again, see [MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/xaml/windows.ui.xaml.controls.slider.aspx)). Locate (1) the corresponding binding on the header file (you can use the search function by pressing **Ctrl+F5**, entering the class you want to search for, and pressing **Enter**).
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/rangebase_header.png)
 
-11. Looking back at the **XamlViewController.m** file, you can see the **addValueChanged** method (1) that corresponds to the first part of the callback message of the slider (2). You can also see that it takes a **WUXPCRangeBaseValueChangedEventHandler** parameter (3).
+11. Looking back at the **XamlViewController.m** file, you can see the **addValueChangedEvent** method (1) that corresponds to the first part of the callback message of the slider (2). You can also see that it takes a **WUXPCRangeBaseValueChangedEventHandler** parameter (3).
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/rangebase_addvaluechangedevent.png)
  
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/xamlviewcontroller_addvaluechangedevent.png)
 
 
-12. In the **WindowsUIXamlControls.h** file, locate the binding for **WUXCPRangeBaseValueChangedEventHandler** (1). It corresponds to the **Windows.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventHandler** class, which is the class of the ValueChanged event of the slider in the **XamlViewController.m** file (see [MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/xaml/windows.ui.xaml.controls.primitives.rangebase.valuechanged.aspx)). You can see the code block (2) that corresponds to the **WUXCPRangeBaseValueChangedEventHandler** parameter of the **addValueChanged** method, which explains the second part of the callback message of the slider (3).
+12. In the **WindowsUIXamlControls.h** file, locate the binding for **WUXCPRangeBaseValueChangedEventHandler** (1). It corresponds to the **Windows.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventHandler** class, which is the class of the ValueChanged event of the slider in the **XamlViewController.m** file (see [MSDN](https://msdn.microsoft.com/en-us/library/windows/apps/xaml/windows.ui.xaml.controls.primitives.rangebase.valuechanged.aspx)). You can see the code block (2) that corresponds to the **WUXCPRangeBaseValueChangedEventHandler** parameter of the **addValueChangedEvent** method, which explains the second part of the callback message of the slider (3).
 
  ![](https://github.com/Microsoft/WinObjC/wiki/images/Quick Start Tutorial/wuxcprangebasevaluechangedeventhandler.png)
  

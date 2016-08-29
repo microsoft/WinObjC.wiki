@@ -21,19 +21,19 @@ To enable the new features, you’ll need:
 
   a. In Visual Studio, go to the **Tools** menu (1) and the **Options…** submenu (2).
 	
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/tools_menu.png)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/tools_menu.png)
 	
   b. On the left menu of the Options window, expand the **Debugging** section (1), select the **Symbols** subsection (2) and check the **Microsoft Symbols Server** checkbox (3).
 	
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/symbols_options.png)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/symbols_options.png)
 	
   c. Click **OK** (1) on the warning window that appears. It warns you that the debugging performance may vary since the symbols are loaded from an external server. Note that the debugging section will take a while to launch the first time after enabling symbols loading, since all the symbols will be downloaded. However, the debugging performance should improve on subsequent launches of your app.
 	
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/symbols_warning.png)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/symbols_warning.png)
 	
   d. Click **OK** (1) on the Options window to finish enabling the symbols loading.
 	
-  ![](https://github.com/Microsoft/WinObjC/wiki/images/symbols_options_confirmation.png)
+  ![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/symbols_options_confirmation.png)
  
 ## Features Description
 
@@ -41,39 +41,39 @@ To enable the new features, you’ll need:
 
 The bridge supports basic run-time debugging with breakpoints. To set a breakpoint, just click on the **left sidebar** (1) of the editor on the line that you want the execution of the application to pause. Once that’s done, re-run the application with debugging by pressing F5. When your breakpoint is hit, you can resume execution by clicking **Continue** (2) or, if you’d like to continue debugging, use the **Step Into** (3), **Step Over** (4) and **Step Out** (5) options.
  
-![](https://github.com/Microsoft/WinObjC/wiki/images/breakpoint.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/breakpoint.png)
  
 ### Current Selector and language display
 
 While execution is paused debugging, you’ll notice that the **current selector** (1) is properly displayed in the **Locals window** (2). The **Objective-C and Objective-C++ languages** (3) are also properly recognized and displayed in the **Call Stack window** (4).
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/current_selector_and_language.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/current_selector_and_language.png)
 
 ### Objects expansion and inspection with ivars visualization
 
 In the Locals and Watch windows, **objects from Objective-C classes can be expanded and inspected** (1), and their **ivars and properties with backing ivars can be visualized** (2).
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/object_expansion.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/object_expansion.png)
  
 ### Description and debugDescription support
 
 The description and debugDescription methods are supported by the Locals and Watch windows. You can evaluate them by **clicking on their corresponding refresh buttons** (1) when expanding an object, and their **result will be displayed in the Value column** (2).
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/description_refresh.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/description_refresh.png)
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/description_output.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/description_output.png)
  
 ### Native visualizers for NSNumber, NSString, NSArray and NSDictionary
 
 The NSNumber, NSString, NSArray and NSDictionary classes are properly displayed in the Locals and Watch window with native visualizers.
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/native_visualizers.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/native_visualizers.png)
  
 ### Ivars expression evaluation on the Watch window with arrow notation
 
 Besides being able to watch objects in the Watch window, you can also directly watch their ivars and properties backed by ivars by evaluating their expression with arrow notation. Note that dot notation (myObject.myProperty) and message expression evaluation ([myObject myProperty]) are not supported.
 
-![](https://github.com/Microsoft/WinObjC/wiki/images/ivars_watching.png)
+![](https://github.com/Microsoft/WinObjC/wiki/images/Debugging/ivars_watching.png)
  
 ## Known issues
 

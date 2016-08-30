@@ -17,7 +17,7 @@ To enable the new features, you’ll need:
 
 1. Visual Studio 2015 Update 3, available [here](https://developer.microsoft.com/en-us/windows/downloads).
 2. The syntax highlighting Visual Studio extension, under **bin/objc-syntax-highlighting** in the SDK folder. Double click on it and follow the installation wizard to enable it.
-3. Symbols loading from the Microsoft Symbol Server. To enable it, follow the steps below. Please note that the files downloaded contain third party materials licensed under their terms in [ThirdPartyNotices.txt](https://github.com/Microsoft/WinObjC/blob/master/ThirdPartyNotices.txt). 
+3. Symbols loading from the Microsoft Symbol Server. To enable it, follow the steps below. Please note that the files downloaded contain third party materials licensed under their terms in the [Symbols Third Party Notices and Licenses](https://github.com/Microsoft/WinObjC/wiki/Debugging/_edit#symbols-third-party-notices-and-licenses) section. 
 
   a. In Visual Studio, go to the **Tools** menu (1) and the **Options…** submenu (2).
 	
@@ -80,3 +80,14 @@ Besides being able to watch objects in the Watch window, you can also directly w
 * The description and debugDescription methods don’t work for ARM debugging
 * The inspection and expansion of Objective-C properties without backing ivars does not work
 * Undefined ivars in the Watch window remain undefined after they are defined when you continue debugging, even if you refresh the Watch window entry or create a new one. A present workaround is to only evaluate ivars in the Watch window once they are defined.
+
+## Symbols Third Party Notices and Licenses
+
+* [Windows Bridge for IOS license](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/license.txt)
+* [Third party Notices for Windows Bridge for iOS](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/ThirdPartyNotices.txt)
+* [Cassowary third party notices](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/deps/3rdparty/cassowary-0.60/ThirdPartyNotices.txt) and [Cassowary license](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/deps/3rdparty/cassowary-0.60/LICENSE)
+* [Libdispatch license](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/deps/3rdparty/libdispatch/LICENSE)
+* [Application Insights license](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/deps/3rdparty/AppInsights/LICENSE)
+* [Libxml2legacy notice](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/deps/3rdparty/libxml2legacy/NOTICE)
+* [Icu license](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/deps/3rdparty/icu/icu/license.html)
+* [Iculegacy license](https://github.com/Microsoft/WinObjC/blob/d9578b016df6cfc3822ff409904b69544a2a6ec6/deps/3rdparty/iculegacy/license.html) 

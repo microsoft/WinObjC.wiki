@@ -16,7 +16,7 @@ Follow the instructions below to have your Objective-C application project link 
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/Creating and Linking Against C++ Static Libraries/my_lib.png)
 
-4. When you're prompted to choose the platform version of your app, choose **Windows 10 Anniversary Edition (10.0, Build 14393)** (2) as the target version and **Windows 10 (10.0, Build 10586)** (1) as the minimum version.
+4. When you're prompted to choose the platform version of your app, choose **Windows 10 Anniversary Edition (10.0, Build 14393)** (2) as the target version and **Windows 10 (10.0, Build 10586)** (1) as the minimum version. Note that the library target and minimum versions must be the same as the ones of your project that will link against the library.
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/Creating and Linking Against C++ Static Libraries/platform_version.png)
 
@@ -28,7 +28,7 @@ Now that the library project has been added to your solution, you can edit it to
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/Creating and Linking Against C++ Static Libraries/references.png)
 
-2. Under **Projects** (1) -> **Solution** (2), check **your library** (3) and click **OK** (4).
+2. Under **Projects** (1) -> **Solution** (2), check **your library** (3) and click **OK** (4). Note that if the library target and min versions do not match the ones of your project, you will get the Visual Studio error message **Index (zero based) must be greater than or equal to zero and less than the size of the argument list** when clicking on OK . To fix it, change the target and min version of either your library or your project so they match by **right-clicking** on them, selecting **Properties->Configuration Properties->General** and editing the **Target Platform Version** and **Target Platform Min. Version** fields.
 
   ![](https://github.com/Microsoft/WinObjC/wiki/images/Creating and Linking Against C++ Static Libraries/my_lib_reference.png)
 

@@ -23,7 +23,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [x] Publish [coding conventions and standards](https://github.com/Microsoft/WinObjC/wiki/How-to-Contribute)
 - [x] [Downloadable evaluation virtual machines](https://dev.windows.com/en-us/bridges/ios#vms), so you can try out the bridge using the virtualization environment of your choice
 - [x] Improved documentation, samples and tutorials
-- [ ] Web-based app analysis tool, so you can get an estimate of how much of your app is compatible with the bridge
+- [x] Web-based app analysis tool, so you can get an estimate of how much of your app is compatible with the bridge
 - [ ] API availability browsing, so you can see exactly what the bridge supports
 
 ## Improving our tooling and developer experience

@@ -104,7 +104,7 @@ In other words, *the only* data we collect are specifically related to bridge fe
 Xib2Nib uses ApplicationInsights to log start/stop events as well as any unrecognized tags and unsupported classes encountered.
 
 ##### What types of data does the vsimporter instrumentation collect?
-vsimporter uses ApplicationInsights to log start and stop events while your Xcode project is converted to a Visual Studio solution. The instrumentation also logs information about your build target and build phases to determine their levels of support in the bridge. Finally, it logs information about what sort of projects vsimporter generates (.vcxitems, .vcxproj, solutionFolder).
+vsimporter uses ApplicationInsights to log start and stop events while your Xcode project is converted to a Visual Studio solution. The instrumentation is used to track configuration failures (wrong path, no xcodeproj folder, etc) before the build target can be converted. The instrumentation also logs information about your build target and build phases to determine their levels of support in the bridge. Finally, it logs information about what sort of projects vsimporter generates (.vcxitems, .vcxproj, solutionFolder).
 
 ***
 

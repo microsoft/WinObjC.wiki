@@ -130,7 +130,74 @@ The XAML-backed implementation of UISlider (using a XAML Slider) was first relea
 </table>
 
 ##UIActivityIndicatorView
-The XAML-backed implementation of UIActivityIndicatorView () was first released on [July 5, 2016](https://github.com/Microsoft/WinObjC/releases/tag/0.1.160715) and here's the list of changes that came with this new implementation:
+The XAML-backed implementation of UIActivityIndicatorView (using a XAML Progress Ring) was first released on [July 5, 2016](https://github.com/Microsoft/WinObjC/releases/tag/0.1.160715) and here's the list of changes that came with this new implementation:
+<table class="tg">
+  <tr>
+    <th class="tg-yw4l">Feature</th>
+    <th class="tg-yw4l">Initial Implementation</th>
+    <th class="tg-yw4l">Xaml-backed Implementation</th>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">- initWithActivityIndicatorStyle</td>
+    <td class="tg-yw4l">Caveat</td>
+    <td class="tg-yw4l"><b>Yes</b></td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">- initWithCoder:</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">- initWithFrame:</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">- startAnimating</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">- stopAnimating</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">activityIndicatorViewStyle</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">color</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">hideWhenStopped</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l"><b>Caveat</b></td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">isAnimating</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">UIActivityIndicatorViewStyleGray</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">UIActivityIndicatorViewStyleWhite</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+  <tr>
+    <td class="tg-yw4l">UIActivityIndicatorViewStyleWhiteLarge</td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
+  </tr>
+</table>
 
 ##UIScrollView
 The XAML-backed implementation of UIScrollView (using a XAML ScrollViewer control) was first published on [September 6, 2016](https://github.com/Microsoft/WinObjC/releases/tag/0.1.160906) and you can find more details about these changes [here](https://github.com/Microsoft/WinObjC/issues/971).

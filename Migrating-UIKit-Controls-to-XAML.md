@@ -1,5 +1,5 @@
 #Status of the migration of UIKit controls to XAML [Page in progress...]
-We announced back in [July](https://github.com/Microsoft/WinObjC/issues/654) that part of our new UIKit approach included re-implementing the UIKit controls to have them backed by XAML controls. We created issues on GitHub when publishing some of these changes but we also wanted to share here a full status of what has been done so far and what's coming next.
+We announced back in [July](https://github.com/Microsoft/WinObjC/issues/654) that part of our new UIKit approach included re-implementing the UIKit controls to have them backed by XAML controls. So far, we migrated UITextField, UISlider, UIActivityIndicatorView, UIScrollView and UIButton. We created issues on GitHub when publishing some of these changes but we also wanted to share here a full status of what has been done so far and what's coming next.
 
 ##UITextField
 The XAML-backed implementation of UITextField (using XAML Textbox and PasswordBox controls) was first released on [May 5, 2016](https://github.com/Microsoft/WinObjC/releases/tag/0.1.160505) and you can find more details about what methods and properties are supported with this implementation [here](https://github.com/Microsoft/WinObjC/issues/483).
@@ -201,3 +201,6 @@ The XAML-backed implementation of UIActivityIndicatorView (using a XAML Progress
 
 ##UIScrollView
 The XAML-backed implementation of UIScrollView (using a XAML ScrollViewer control) was first published on [September 6, 2016](https://github.com/Microsoft/WinObjC/releases/tag/0.1.160906) and you can find more details about what methods and properties are supported with this implementation [here](https://github.com/Microsoft/WinObjC/issues/971).
+
+##UIButton
+The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBlock controls) was first published on [November 7,2016](https://github.com/Microsoft/WinObjC/releases/tag/0.2.161107) and you can find more details about what methods and properties are supported with this implementation [here](https://github.com/Microsoft/WinObjC/issues/1331).

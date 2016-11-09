@@ -5,6 +5,7 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 - [I'm getting errors after downloading the bridge through the "Download ZIP" button on Github. What should I do?](#im-getting-errors-after-downloading-the-bridge-through-the-download-zip-button-on-github-what-should-i-do)
 - [I’m getting “Unsupported 16-Bit Application” error when running vsimporter or “error MSB3073: The command ""C:\WinObjC-master\WinObjC-master\msvc\..\bin\hmapmaker.exe" "Debug\HelloUI.txt" "Debug\HelloUI-project.hmap"" exited with code 216” when building a solution. What should I do?](#unsupported16BitApplicationAndErrorMSB3073Anchor)
 - [I’m getting errors on my header files about *.tlh files that can’t be opened, “+” and “-” method modifiers being marked as “expected declaration” and “unrecognized token” for “@interface” and “@property”. What should I do?](#intelliSenseErrorAnchor)
+- [I’m getting "error APPX0501: Validation error" and "error C00CE169: App manifest validation error" when building a sample. What should I do?](#im-getting-error-appx0501-validation-error-and-error-c00ce169-app-manifest-validation-error-when-building-a-sample-what-should-i-do)
 - [I'm getting “cannot open input file 'libsqlite3.lib'” error. What should I do?](#sqlliteErrorAnchor)
 - [I'm getting an error of the form "Unhandled exception at 0x7730F72B (ntdll.dll) in myApp.exe: 0xC00000FD: Stack overflow (parameters: 0x00000001, 0x00402FF4)". What should I do?](#swiftErrorAnchor)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
@@ -52,6 +53,37 @@ If you want to build the SDK from source, follow the steps on the [Building From
 As you can see on the image below, Visual Studio IntelliSense wrongly flags these errors since it doesn’t yet have support for Objective-C projects. However, those errors **do not** prevent the compilation of your project, so you should ignore them at present.
 
 ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/intellisense_errors.PNG)
+
+***
+
+### I’m getting "error APPX0501: Validation error" and "error C00CE169: App manifest validation error" when building a sample. What should I do?
+When building a sample from the *samples* folder of the SDK, you might get the errors below:
+
+![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/error_appx0501.PNG)
+
+This is because you are using an old version of the SDK, and the test certificates for the samples are expired and/or invalid. To fix this, follow the steps below to generate a new test certificate:
+
+1. In Visual Studio, open the **Package.appxmanifest** (1) file of your project and under the **Packaging** (2) tab, click **Choose Certificate...** (3).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/choose_certificate.png)
+
+2. In the *Choose Certificate* window, click **Configure Certificate...** (1) and select **Create test certificate...** (2).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/create_test_certificate.png)
+
+3. In the *Create Test Certificate* window, enter a **Publisher Name** and **password** and click **OK** (1).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/new_test_certificate.png)
+
+4. In the *Choose Certificate* window, click **OK** (1).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/confirm_new_certificate.png)
+
+5. If you get a warning about a temporary key already existing and being replaced, click **Yes** (1).
+
+   ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/temporary_key_warning.png)
+
+You should now be able to build your sample without errors.
 
 ***
 

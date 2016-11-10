@@ -501,7 +501,7 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   <tr>
     <td class="tg-yw4l">contentEdgeInsets</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l">yes</td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">- contentRectForBounds:</td>

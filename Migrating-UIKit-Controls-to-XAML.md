@@ -481,12 +481,12 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   <tr>
     <td class="tg-yw4l">- backgroundImageForState:</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">- backgroundRectForBounds:</td>
-    <td class="tg-yw4l">Caveat</td>
-    <td class="tg-yw4l"><b>No</b></td>
+    <td class="tg-yw4l">No</td>
+    <td class="tg-yw4l">No</td>
   </tr>
   <tr>
     <td class="tg-yw4l">buttonType</td>

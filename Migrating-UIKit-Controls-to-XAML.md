@@ -10,8 +10,8 @@ The XAML-backed implementation of UISlider (using a XAML Slider) was first relea
 <table class="tg">
   <tr>
     <th class="tg-yw4l">Feature</th>
-    <th class="tg-yw4l">Initial Implementation</th>
-    <th class="tg-yw4l">Xaml-backed Implementation</th>
+    <th class="tg-yw4l">Previous Implementation</th>
+    <th class="tg-yw4l">XAML-backed Implementation</th>
   </tr>
   <tr>
     <td class="tg-yw4l">value</td>
@@ -135,8 +135,8 @@ The XAML-backed implementation of UIActivityIndicatorView (using a XAML Progress
 <table class="tg">
   <tr>
     <th class="tg-yw4l">Feature</th>
-    <th class="tg-yw4l">Initial Implementation</th>
-    <th class="tg-yw4l">Xaml-backed Implementation</th>
+    <th class="tg-yw4l">Previous Implementation</th>
+    <th class="tg-yw4l">XAML-backed Implementation</th>
   </tr>
   <tr>
     <td class="tg-yw4l">- initWithActivityIndicatorStyle</td>
@@ -205,8 +205,8 @@ The XAML-backed implementation of UIScrollView (using a XAML ScrollViewer contro
 <table class="tg">
   <tr>
     <th class="tg-yw4l">Feature</th>
-    <th class="tg-yw4l">Current Implementation</th>
-    <th class="tg-yw4l">New implementation</th>
+    <th class="tg-yw4l">Previous Implementation</th>
+    <th class="tg-yw4l">XAML-backed Implementation</th>
   </tr>
   <tr>
     <td class="tg-yw4l">- setContentOffset:animated:</td>
@@ -460,8 +460,8 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
 <table class="tg">
   <tr>
     <th class="tg-yw4l">Feature</th>
-    <th class="tg-yw4l">Current Implementation</th>
-    <th class="tg-yw4l">New Implementation</th>
+    <th class="tg-yw4l">Previous Implementation</th>
+    <th class="tg-yw4l">XAML-backed Implementation</th>
   </tr>
   <tr>
     <td class="tg-yw4l">adjustsImageWhenDisabled</td>
@@ -496,7 +496,7 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   <tr>
     <td class="tg-yw4l">+ buttonWithType:</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l"><b>Caveat:</b> Type not fully supported</td>
   </tr>
   <tr>
     <td class="tg-yw4l">contentEdgeInsets</td>
@@ -516,12 +516,12 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   <tr>
     <td class="tg-yw4l">currentBackgroundImage</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">currentImage</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">currentTitle</td>
@@ -535,8 +535,8 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   </tr>
   <tr>
     <td class="tg-yw4l">currentTitleShadowColor</td>
-    <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>No</b></td>
+    <td class="tg-yw4l">No</td>
+    <td class="tg-yw4l">No</td>
   </tr>
   <tr>
     <td class="tg-yw4l">font</td>
@@ -551,7 +551,7 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   <tr>
     <td class="tg-yw4l">- imageForState:</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">- imageRectForContentRect:</td>
@@ -561,7 +561,7 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   <tr>
     <td class="tg-yw4l">imageView</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l"><b>Caveat:</b> Returns a mock UIImageView that proxies some common properties and selectors to the underlying Image</td>
   </tr>
   <tr>
     <td class="tg-yw4l">lineBreakMode</td>
@@ -581,12 +581,12 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   <tr>
     <td class="tg-yw4l">- setBackgroundImage:forState</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">- setImage:forState:</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">- setTitle:forState:</td>
@@ -600,8 +600,8 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   </tr>
   <tr>
     <td class="tg-yw4l">- setTitleShadowColor:forState:</td>
-    <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>No</b></td>
+    <td class="tg-yw4l">No</td>
+    <td class="tg-yw4l">No</td>
   </tr>
   <tr>
     <td class="tg-yw4l">showsTouchWhenHighlighted</td>
@@ -610,13 +610,13 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   </tr>
   <tr>
     <td class="tg-yw4l">tintColor</td>
-    <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>No</b></td>
+    <td class="tg-yw4l">No</td>
+    <td class="tg-yw4l">No</td>
   </tr>
   <tr>
     <td class="tg-yw4l">- titleColorForState:</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">titleEdgeInsets</td>
@@ -625,13 +625,13 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   </tr>
   <tr>
     <td class="tg-yw4l">- titleForState:</td>
-    <td class="tg-yw4l">yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l">Yes</td>
+    <td class="tg-yw4l">Yes</td>
   </tr>
   <tr>
     <td class="tg-yw4l">titleLabel</td>
     <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>Caveat</b></td>
+    <td class="tg-yw4l"><b>Caveat:</b> Returns a mock UILabel that proxies some common properties and selectors to the underlying TextBlock</td>
   </tr>
   <tr>
     <td class="tg-yw4l">- titleRectForContentRect:</td>
@@ -640,8 +640,8 @@ The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBl
   </tr>
   <tr>
     <td class="tg-yw4l">- titleShadowColorForState:</td>
-    <td class="tg-yw4l">Yes</td>
-    <td class="tg-yw4l"><b>No</b></td>
+    <td class="tg-yw4l">No</td>
+    <td class="tg-yw4l">No</td>
   </tr>
   <tr>
     <td class="tg-yw4l">titleShadowOffset</td>

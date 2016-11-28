@@ -4,7 +4,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 ## Building out our iOS API support
 - [ ] Improved UIKit support
   - [ ] Improved accessibility support
-  - [ ] Transition UIKit controls to take advantage of XAML functionality
+  - [ ] [Transition UIKit controls to take advantage of XAML functionality](https://github.com/Microsoft/WinObjC/wiki/Migrating-UIKit-Controls-to-XAML)
 - [ ] Improved Foundation/CoreFoundation support
   - [x] Integrate official Apple CoreFoundation
   - [ ] KVO/KVC improvements

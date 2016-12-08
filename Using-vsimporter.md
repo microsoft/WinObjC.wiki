@@ -1,9 +1,9 @@
 # Using vsimporter
 The vsimporter tool enables you to import your Xcode project into a new Visual Studio Universal Windows Platform (UWP) app project with Objective-C support.
 
-To use vsimporter:
+## Import your Xcode project
 
-1. From a command prompt, navigate to the directory containing your Xcode project; for example `c:\winobjc\samples\WOCCatalog`
+1. From a command prompt, navigate to the directory containing your Xcode project (.xcodeproj); example `c:\winobjc\samples\WOCCatalog`
 2. At the command prompt, run **vsimporter.exe**
 
     `c:\winobjc\samples\WOCCatalog> ..\..\bin\vsimporter.exe`

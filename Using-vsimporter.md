@@ -10,6 +10,7 @@ To use vsimporter:
 3. A Visual Studio solution file is created in your current directory. Double click this file to open your project in Visual Studio.
 3. Press **Ctrl-F5** to build your app and run it on your PC.
 
+## Custom imports
 You can also pass the **-i** option at the command line to run the vsimporter tool in interactive mode. Interactive mode lets you see and select the specific configurations of the Xcode project that you wish to import.
 
 For help running vsimporter, use the **-help** option at the command line to see the full set of supported options.

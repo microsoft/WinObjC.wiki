@@ -457,7 +457,7 @@ The XAML-backed implementation of UIScrollView (using a XAML ScrollViewer contro
 
 ## UIButton
 The XAML-backed implementation of UIButton (using a XAML Image and a XAML TextBlock controls) was first published on [November 7,2016](https://github.com/Microsoft/WinObjC/releases/tag/0.2.161107) and here is the list of changes that came with this implementation.
-It's also worth noting that the default behavior where a 
+It's also worth noting that the default behavior where a system type UIButton will be dimmed when pressed on iOS is not supported by the bridge (but this behavior can easily be implemented in your app).
 <table class="tg">
   <tr>
     <th class="tg-yw4l">Feature</th>

@@ -8,6 +8,7 @@ Here are answers to some of the most common questions we receive. This FAQ is a 
 - [I’m getting "error APPX0501: Validation error" and "error C00CE169: App manifest validation error" when building a sample. What should I do?](#im-getting-error-appx0501-validation-error-and-error-c00ce169-app-manifest-validation-error-when-building-a-sample-what-should-i-do)
 - [I'm getting “cannot open input file 'libsqlite3.lib'” error. What should I do?](#sqlliteErrorAnchor)
 - [I'm getting an error of the form "Unhandled exception at 0x7730F72B (ntdll.dll) in myApp.exe: 0xC00000FD: Stack overflow (parameters: 0x00000001, 0x00402FF4)". What should I do?](#swiftErrorAnchor)
+- [I'm getting error "The item metadata "%(FullPath)" cannot be applied to the path "Assets\Square44x44Logo.targetsize-24_altform-unplated.png"." when trying to load my project in Visual Studio and warning "[W] Failed to open C:\MyAppPath\MyApp.vsimporter\MyApp-WinStore10\Assets\Square44x44Logo.targetsize-24_altform-unplated.png for writing." in vsimporter. What should I do?](#im-getting-error-the-item-metadata-fullpath-cannot-be-applied-to-the-path-assetssquare44x44logotargetsize-24_altform-unplatedpng-when-trying-to-load-my-project-in-visual-studio-and-warning-w-failed-to-open-cmyapppathmyappvsimportermyapp-winstore10assetssquare44x44logotargetsize-24_altform-unplatedpng-for-writing-in-vsimporter-what-should-i-do)
 - [What kind of telemetry does the iOS bridge collect?](#what-kind-of-telemetry-does-the-ios-bridge-collect)
 - [How do I get my project log file to help determining the cause of an issue?](#how-do-i-get-my-project-log-file-to-help-determining-the-cause-of-an-issue)
 - [How does the bridge handle automatic magnification?](#how-does-the-bridge-handle-automatic-magnification)
@@ -111,6 +112,11 @@ When trying to run an app, you might get the error below:
 ![](https://github.com/Microsoft/WinObjC/wiki/images/FAQ/swift_error.png)
 
 This is because your app is written in Swift, and the Windows bridge for IOS only supports Objective-C. 
+
+***
+
+### I'm getting error "The item metadata "%(FullPath)" cannot be applied to the path "Assets\Square44x44Logo.targetsize-24_altform-unplated.png"." when trying to load my project in Visual Studio and warning "[W] Failed to open C:\MyAppPath\MyApp.vsimporter\MyApp-WinStore10\Assets\Square44x44Logo.targetsize-24_altform-unplated.png for writing." in vsimporter. What should I do?
+The error and warning above are because the path of your app is too long for Windows to properly handle. To fix this, simply move your app project folder to a shorter location and re-import your project with vsimporter. 
 
 ***
 

@@ -35,3 +35,5 @@ For help running vsimporter, use the **-help** option at the command line to see
 5.	Framework search paths are ignored
 6.	Custom build rules are ignored
 7.	Data models and asset catalogs are not currently supported
+8.	Xcode 8.0 changes the underlying markup of storyboard and XIB files, causing Xib2Nib to fail. The solution is to upgrade to the latest version of Xcode which does not trigger this issue
+9.	Xib2Nib does not support all controls and nodes in storyboard and XIB files: If you're running into issues with storyboard or XIB files when importing your project, please let us known by opening an issue on GitHub and attaching your XIB file or storyboard so we can tell you what's blocking the import process

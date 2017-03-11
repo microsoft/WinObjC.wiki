@@ -1,0 +1,99 @@
+# Packaging
+
+This document discusses the way WinObjC is packaged and released to customers along with tips for contributors building and consuming their own packages.
+
+## What is a Package?
+
+WinObjC is shipping its code and build integration via [**NuGet**](http://www.nuget.org/). NuGet packages are .zip files that carry semantic versioning information and conventions for discovery and installation. More information about what a package is and the details of creating and consuming a NuGet package can be found [here](https://docs.microsoft.com/en-us/nuget/).
+
+## How does a developer get / update / use a WinObjC package?
+
+NuGet operates on the notion of feeds of packages where a package producer (the WinObjC team) uploads and hosts its packages. For WinObjC, we are choosing to host our packages on nuget.org, the default package feed location. Both Visual Studio's package manager and the NuGet commandline client (which can be downloaded [here](https://dist.nuget.org/win-x86-commandline/v4.0.0/nuget.exe)) have this feed enabled by default. To install a WinObjC package, a developer simply needs to declare a dependency (via either **project.json** or **PackageReference**) to one of our packages (see below), and run `nuget restore` from the commandline or simply build the solution in Visual Studio. Updating is as simple as declaring a different version dependency. See the NuGet [documentation](https://docs.microsoft.com/en-us/nuget/consume-packages/overview-and-workflow) for an in depth overview. 
+
+## What Packages Does WinObjC Produce
+
+### WinObjC.Tools
+
+Command line tools / entry point into WinObjC. Includes **vsimporter** and **Visual Studio Extensions**
+
+### WinObjC.Language
+
+Objective-C language support. Includes the compiler (clang) and the runtime (libobjc2)
+
+### WinObjC.Logging
+
+Common logging package shared between Language and Frameworks
+
+### WinObjC.Frameworks.Core
+
+Core Objective-C Frameworks (Foundation and things with Core in the name). Factored out to share between
+Frameworks UWP and Frameworks
+
+### WinObjC.Frameworks.UWP
+
+Universal Windows Platform Frameworks like Cortana
+
+### WinObjC.Frameworks
+
+All of the remaining Objective-C default Frameworks
+
+### WinObjC.Frameworks.ThirdParty
+
+Third Party Dependencies that WinObjC relies on
+
+### WinObjC.Packaging
+
+Meta package that aids in creation of other packages. Especially useful for Middleware.
+
+## FAQ for daring developers, cunning contributors, and postulating porcupines
+
+### How are WinObjC packages built locally?
+
+Simply build **build.sln** or **tools.sln** to produce the packages. WinObjC is leveraging [Nugetizer](https://github.com/NuGet/NuGet.Build.Packaging) in order to integrate package creation into the build. These are the `.nuproj` projects that are now in the solution. This project works by leveraging MSBuild to walk project references, infer project output and ultimately create the packaged content.
+
+### How do I add something to a WinObjC package?
+
+Project output is automatically inferred from all projects that the .nuproj references. As long as the project mimics the other projects in the WinObjC repo, it should automatically add its contents to the package. If a project has "Extra" content that it needs to stick in the package, a custom MSBuild target that runs before **GetPackageContents** that adds PackageFile items can be used. See [CoreFoundation.vcxproj's AddExtraPackageItems target](https://github.com/Microsoft/WinObjC/blob/develop/build/CoreFoundation/dll/CoreFoundation.vcxproj) as an example.
+
+### How do I consume packages locally?
+
+NuGet allows using a local directory as a package feed when restoring packages. In order to make this as seamless as possible, the output directories for WinObjC packages have been added to the nuget.config files where feasible (in the samples directory for instance). In cross repository scenarios, please set `WINOBJC_SDK_ROOT` to your cloned directory and configure the nuget.config to use that.
+
+In addition to finding packages, consuming a just produced package locally means updating the consumer to automatically pick up the new version. Luckily by adding [`winobjc.nuproj.common.targets`](https://github.com/Microsoft/WinObjC/blob/develop/common/winobjc.nuproj.common.targets) as an import to your project (an example can be found at bottom of [WOCCatalog.vcxproj](https://github.com/Microsoft/WinObjC/blob/develop/samples/WOCCatalog/WOCCatalog.vsimporter/WOCCatalog-WinStore10/WOCCatalog.vcxproj)) the version that the consumer depends on can be swapped out on the fly. Again for cross repo scenarios, it advisable to set `WINOBJC_SDK_ROOT`.
+
+**NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages on the machine that may be influencing builds.
+
+### How do I publish a new package?
+
+The short answer is that you don't. Packages are only built locally to allow a contributor or advanced developer to test out changes. Official packages hosted on nuget.org are built by our build machines and must go through release validation. If you require changes to a package in order to succesfully use it, please submit a pull request so that other WinObjC consumers can benefit as well.
+
+### What does `Any CPU` mean for native code?
+
+The `Any CPU` build platform is used to indicate that both ARM and x86 builds sould occur. This allows a single build to produce a full package (which is what our build machine uses). To speed up local development, build x86 or ARM will build a package that only works for that single platform.
+
+**NOTE:** If you switch platforms, make sure to build a new package for that platform for any local packages previously made.
+
+### Where are packages installed?
+
+Packages are installed to the nuget cache. This is typically located at `C:\Users\your_username\.nuget` The Visual Studio Package Manager has a **Clear Cache** button that can be used if you need to free up space.
+
+### How do I upgrade to Packaging from an old SDK?
+
+If you are using a prebuilt SDK, re import your app using the latest **WinObjC.Tools** command line package.
+
+If you are build the SDK locally, please install Visual Studio 2017, the Nugetizer VSIX (either from the **WinObjC.Tools**
+package or directly as described below), and build tools.sln or build.sln to produce new packages to use.
+
+## Known Issues
+
+### [2160](https://github.com/Microsoft/WinObjC/issues/2160) Clang Windows pop up all over the place.
+
+Cause not known but closing and opening visual studio / restarting the machine seems to make it go away. Several devs hit this briefly but then did not encounter it again.
+
+### [tbd](https://github.com/Microsoft/WinObjC/issues/) Builds fail with Accelerate.lib is missing or other errors that seem like packages are missing.
+
+Make sure that packages are restored. Visual Studio 2017 has an issue where it sometimes claims projects are up to date even if they are not. Restore from the command line with: `.tools\nuget.exe restore build\build.sln` for instance. If you do not have a copy of nuget.exe you can run `init.ps1` or `init.cmd` to get the latest nuget.exe in your .tools directory.
+
+### [tbd](https://github.com/Microsoft/WinObjC/issues/) Visual Studio can't open build.sln / tools.sln because it can't recognize .nuproj
+
+Make sure that you have **WinObjC.Tools** installed (see instructions on main README) or manually install the [Nugetizer VSIX](http://bit.ly/nugetizer-2017).

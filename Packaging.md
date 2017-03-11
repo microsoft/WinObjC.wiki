@@ -47,6 +47,13 @@ Meta package that aids in creation of other packages. Especially useful for Midd
 
 ## FAQ for daring developers, cunning contributors, and postulating porcupines
 
+### How do I upgrade to Packaging from an old SDK?
+
+If you are using a prebuilt SDK, re import your app using the latest **WinObjC.Tools** command line package (Instructions on README).
+
+If you are build the SDK locally, please install Visual Studio 2017, the Nugetizer VSIX (either from the **WinObjC.Tools**
+package or directly as described below), and make sure any local/internal feeds are configured to pick up latest beta packages.
+
 ### How are WinObjC packages built locally?
 
 Simply build **build.sln** or **tools.sln** to produce the packages. WinObjC is leveraging [Nugetizer](https://github.com/NuGet/NuGet.Build.Packaging) in order to integrate package creation into the build. These are the `.nuproj` projects that are now in the solution. This project works by leveraging MSBuild to walk project references, infer project output and ultimately create the packaged content.
@@ -76,13 +83,6 @@ The `Any CPU` build platform is used to indicate that both ARM and x86 builds so
 ### Where are packages installed?
 
 Packages are installed to the nuget cache. This is typically located at `C:\Users\your_username\.nuget` The Visual Studio Package Manager has a **Clear Cache** button that can be used if you need to free up space.
-
-### How do I upgrade to Packaging from an old SDK?
-
-If you are using a prebuilt SDK, re import your app using the latest **WinObjC.Tools** command line package.
-
-If you are build the SDK locally, please install Visual Studio 2017, the Nugetizer VSIX (either from the **WinObjC.Tools**
-package or directly as described below), and build tools.sln or build.sln to produce new packages to use.
 
 ## Known Issues
 

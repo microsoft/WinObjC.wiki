@@ -7,11 +7,11 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
   - [ ] [Transition UIKit controls to take advantage of XAML functionality](https://github.com/Microsoft/WinObjC/wiki/Migrating-UIKit-Controls-to-XAML)
 - [ ] Improved Foundation/CoreFoundation support
   - [x] Integrate official Apple CoreFoundation
-  - [ ] KVO/KVC improvements
+  - [x] KVO/KVC improvements
 - [ ] Improved CoreText support
 - [ ] Improved Security support
 - [ ] Improved CoreAnimation support
-- [ ] Improved CoreGraphics support
+- [x] Improved CoreGraphics support
 - [ ] Support for popular iOS third-party frameworks
   - [ ] AFNetworking
   - [ ] Facebook SDK
@@ -25,6 +25,7 @@ We're adding APIs and fixing bugs with every release. Here are some of our highe
 - [x] Improved documentation, samples and tutorials
 - [x] Web-based app analysis tool, so you can get an estimate of how much of your app is compatible with the bridge
 - [ ] API availability browsing, so you can see exactly what the bridge supports
+- [x] NuGet Package Support
 
 ## Improving our tooling and developer experience
 - [x] Improved Storyboard/XIB support

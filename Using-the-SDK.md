@@ -1,18 +1,19 @@
-git push# Using the SDK
-After installing the SDK, the simplest way to get started is to run one of the included samples. We recommend starting with the WOCCatalog sample app, which demonstrates an assortment of iOS and XAML UI controls.
+# Using the SDK
+The simplest way to get started is to clone and run one of sample apps. We recommend starting with the WOCCatalog sample app, which demonstrates an assortment of iOS and XAML UI controls.
 
 To run the sample:
 
-1. Navigate to winobjc/samples/WOCCatalog
-2. Double-click on WOCCatalog-WinStore10.sln to open in VS2015
-3. In VS2015, right-click on the WOCCatalog (Universal Windows) project
-4. Select "Set as start up project"
-5. Use Ctrl-F5 to build and run the app
+1. Clone the repo
+2. Navigate to winobjc/samples/WOCCatalog
+3. Double-click on WOCCatalog-WinStore10.sln to open in VS2015
+4. In VS2015, right-click on the WOCCatalog (Universal Windows) project
+5. Select "Set as start up project"
+6. Use Ctrl-F5 to build and run the app
 
 Looking beyond the samples, there are two ways to use the SDK. The first is to [[use the vsimporter tool|Using-vsimporter]] to import your existing Xcode project into a Visual Studio solution and the second is to instead [[add Objective-C functionality to a new or existing Visual Studio project|Adding-Objective-C-to-an-Existing-Project]].
 
 ## Visual Studio project properties
-With the correct *.targets* file loaded, the **Properties** panel for your project (in Visual Studio) presents you with several new categories of options. Some key options are listed below.
+With the correct *NuGet Packages* installed, the **Properties** panel for your project (in Visual Studio) presents you with several new categories of options. Some key options are listed below.
 
 ### Item type
 Right click on a file in the Visual Studio solutions explorer, and click on **Properties**. Under the **General** section, you should see a field called **Item Type**.
@@ -35,21 +36,13 @@ This process can be used to see/edit properties related to building .m and .mm f
 ## Using Windows APIs from Objective-C
 There are a few different ways to leverage Windows APIs from your Objective-C app. Specifically, you can either add .cpp files to your project and, from there, leverage c++/cx or you can alternatively use Windows APIs directly from Objective-C.
 
-To support direct usage of Windows APIs, the `include/Platform/Universal Windows/UWP` directory contains a set of header files, each of which maps to a Windows namespace. For example, *WSystem.h* maps to the `Windows::System` namespace and this header file contains an Objective-C projection of the APIs in that namespace. Similarly, classes are prefixed with the letters that constitute their containing namespace, so `Windows::System::Launcher` is presented as an Objective-C `@interface` named *WSLauncher*.
+To support direct usage of Windows APIs, the *WinObjC.Frameworks.UWP* package (included as a dependency of the *WinObjC.Frameworks* package) contains a set of header files and libraries, which map to each Windows namespace. For example, *WSystem.h* maps to the `Windows::System` namespace and this header file contains an Objective-C projection of the APIs in that namespace. Similarly, classes are prefixed with the letters that constitute their containing namespace, so `Windows::System::Launcher` is presented as an Objective-C `@interface` named *WSLauncher*.
 
 To see a detailed example of directly calling Windows APIs in Objective-C, take a look at our [WOCCatalog sample app](https://github.com/Microsoft/WinObjC/tree/master/samples/WOCCatalog).
 
 ### Add *.cpp and use cx/Windows APIs
-If you want to call Windows APIs in *.cpp*, you should set the proper pages same as *ConsumeRuntimeComponent.cpp*.
 
-Right click the *.cpp and choose Properties and set the pages:
-
-1. Item Type: C/C++ compiler
-2. Code Generation->Runtime Library: Multi-threaded Debug DLL (/MDd)
-3. Precompiled Headers-> Precompiled Header: Not Using Precompiled Headers
-4. Command Line -> Additional Options: "$(AdditionalOptions) -D_WOC_APP"
-
-Then you can use c++/cx or Windows APIs.
+Take a look at the [Samples](https://github.com/Microsoft/Windows-universal-samples/) (specifically look for a cpp folder in the appropriate sample) and additional [Documentation for Windows App Development](https://developer.microsoft.com/en-us/windows/apps).
 
 ### Async APIs
 Asynchronous operations are supported through Objective-C via callbacks to blocks. For example, the Objective-C signature for *launchUriAsync* is:

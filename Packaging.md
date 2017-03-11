@@ -49,7 +49,9 @@ Meta package that aids in creation of other packages. Especially useful for Midd
 
 ### Which Packages do I need in my project?
 
-Add **WinObjC.Frameworks** and **WinObjC.Language**  to your project. These are the "leaf nodes" and will cause all of the packages to be included through their dependency chain. 
+Add **WinObjC.Frameworks** and **WinObjC.Language**  to your project. These are the "leaf nodes" and will cause most of the other packages to be included through their dependency chain. 
+
+If you are packaging your own code into a NuGet (for middleware as an example), please add **WinObjC.Packaging** to simplify the process.
 
 ### How do I upgrade to Packaging from an old SDK?
 

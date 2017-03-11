@@ -12,7 +12,7 @@ NuGet operates on the notion of feeds of packages where a package producer (the 
 
 ## What Packages Does WinObjC Produce
 
-### WinObjC.Tools
+### WinObjC.Tools (Main Package)
 
 Command line tools / entry point into WinObjC. Includes **vsimporter** and **Visual Studio Extensions**
 
@@ -46,6 +46,10 @@ Third Party Dependencies that WinObjC relies on
 Meta package that aids in creation of other packages. Especially useful for Middleware.
 
 ## FAQ for daring developers, cunning contributors, and postulating porcupines
+
+### Which Packages do I need in my project?
+
+Add **WinObjC.Frameworks** and **WinObjC.Language**  to your project. These are the "leaf nodes" and will cause all of the packages to be included through their dependency chain. 
 
 ### How do I upgrade to Packaging from an old SDK?
 

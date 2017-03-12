@@ -98,8 +98,28 @@ Cause not known but closing and opening visual studio / restarting the machine s
 
 ### [tbd](https://github.com/Microsoft/WinObjC/issues/) Builds fail with Accelerate.lib is missing or other errors that seem like packages are missing.
 
-Make sure that packages are restored. Visual Studio 2017 has an issue where it sometimes claims projects are up to date even if they are not. Restore from the command line with: `.tools\nuget.exe restore build\build.sln` for instance. If you do not have a copy of nuget.exe you can run `init.ps1` or `init.cmd` to get the latest nuget.exe in your .tools directory.
+Make sure that packages are restored. Visual Studio 2017 has an [issue](https://github.com/NuGet/Home/issues/4633) where it sometimes claims projects are up to date even if they are not. see 4633 below for more information.
 
 ### [tbd](https://github.com/Microsoft/WinObjC/issues/) Visual Studio can't open build.sln / tools.sln because it can't recognize .nuproj
 
 Make sure that you have **WinObjC.Tools** installed (see instructions on main README) or manually install the [Nugetizer VSIX](http://bit.ly/nugetizer-2017).
+
+### [4307](https://github.com/NuGet/Home/issues/4307) Visual Studio Nuget Restore fails with 
+```
+Error occurred while restoring NuGet packages: The operation failed as details for project SomeProjectName could not be loaded
+```
+
+Try turning on Lightweight Solution Load (it'll make loading our large build.sln solution faster anyway).
+
+### [4633](https://github.com/NuGet/Home/issues/4633) Despite needing to restore, Visual Studio Nuget Restore shows: 
+```
+Output window for Package Manager:
+All packages are already installed and there is nothing to restore.
+Time Elapsed: 00:00:00.5279550
+========== Finished ==========
+```
+
+Try restoring from the commandline. Run `init.ps1` from the repo root to get a copy of nuget in your .tools directory and then restore with:
+```
+.tools\nuget.exe restore .\build\build.sln
+```

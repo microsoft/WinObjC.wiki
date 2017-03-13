@@ -12,7 +12,7 @@ NuGet operates on the notion of feeds of packages where a package producer (the 
 
 ## What Packages Does WinObjC Produce
 
-### WinObjC.Tools (Main Package)
+### WinObjC.Tools
 
 Command line tools / entry point into WinObjC. Includes **vsimporter** and **Visual Studio Extensions**
 
@@ -55,9 +55,9 @@ If you are packaging your own code into a NuGet (for middleware as an example), 
 
 ### How do I upgrade to Packaging from an old SDK?
 
-If you are using a prebuilt SDK, re import your app using the latest **WinObjC.Tools** command line package (Instructions on README).
+If you are using a prebuilt SDK, download Visual Studio 2017, and re import your app using the latest **WinObjC.Tools** command line package (Instructions on [README](https://github.com/Microsoft/WinObjC/blob/develop/README.md)).
 
-If you are build the SDK locally, please install Visual Studio 2017, the Nugetizer VSIX (either from the **WinObjC.Tools**
+If you are build the SDK locally, please [install Visual Studio 2017]((https://github.com/Microsoft/WinObjC/blob/develop/README.md)), the Nugetizer VSIX (either from the **WinObjC.Tools**
 package or directly as described below), and make sure any local/internal feeds are configured to pick up latest beta packages.
 
 ### How are WinObjC packages built locally?

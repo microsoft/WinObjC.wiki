@@ -11,12 +11,11 @@
 * [[Building From Source]]
 * [[Adding Objective C to an Existing Project]]
 * [[UI Guidance]]
-* [[Changing the SDK Path of a Project]]
+* [[Changing the SDK Version of a Project]]
 * [[Debugging]]
 * [[Debugging Stack Traces from Crash Dumps]]
 * [[Supported Third Party Libraries]]
 * [[Creating and Linking Against C++ Static Libraries]]
-* [[Improved Objective-C Language Support – Alpha Release]]
 
 **Samples and Tutorials**
 * [[Quick Start Tutorial]]

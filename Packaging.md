@@ -133,3 +133,9 @@ Make sure that you have selected **MSBuild** as an install step in VS 2017. The 
 The symbols for each release should still be indexed nightly. Please file issues for anything the symbol server isn't finding for you.
 
 Local symbol files have moved according to where they are packaged and can be found in either the `build\` or `tools\` sub directories in similar spots to where they were before (`\deps\prebuilt\Universal Windows` for prebuilt binaries and `Win32\Release\Universal Windows` for built frameworks). Please adjust your symbol search paths accordingly.
+
+### [N/A] My project isn't using the latest package from nuget.org. What Gives?
+
+Make sure that you correctly have the version you want to use specified in your **project.json**, as a **PackageReference**, or in your **packages.config**. If you are building a sample app or the SDK itself, make sure you don't have an old locally built package preventing you from using the version from the feed.
+
+Re-run package restore and you should have the desired package now installed.

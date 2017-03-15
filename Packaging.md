@@ -90,10 +90,6 @@ The `Any CPU` build platform is used to indicate that both ARM and x86 builds so
 
 Packages are installed to the nuget cache. This is typically located at `C:\Users\your_username\.nuget` The Visual Studio Package Manager has a **Clear Cache** button that can be used if you need to free up space.
 
-### Where are the prebuilt symbol files for debugging?
-
-Local symbol files can be found in `REPO_ROOT\tools\deps\prebuild\Universal%20Windows` which holds all prebuilt symbols (such as libobjc2 which allows debuggers to follow objc messages)
-
 ## Known Issues
 
 ### [2160](https://github.com/Microsoft/WinObjC/issues/2160) Clang Windows pop up all over the place.
@@ -113,7 +109,7 @@ Make sure that you have **winobjc-tools** installed (see instructions on main RE
 Error occurred while restoring NuGet packages: The operation failed as details for project SomeProjectName could not be loaded
 ```
 
-Try turning on Lightweight Solution Load (it'll make loading our large build.sln solution faster anyway).
+Try turning on Lightweight Solution Load (it'll make loading our large build.sln solution faster anyway). This is an **untested** suggestion from the NuGet folks so your mileage may vary.
 
 ### [4633](https://github.com/NuGet/Home/issues/4633) Despite needing to restore, Visual Studio Nuget Restore shows: 
 ```
@@ -127,3 +123,9 @@ Try restoring from the commandline. Run `init.ps1` from the repo root to get a c
 ```
 .tools\nuget.exe restore .\build\build.sln
 ```
+
+### [tdb] After pulling latest develop (with packaging) I can't seem to debug anymore. Where did my symbols go?
+
+The symbols for each release should still be indexed nightly. Please file issues for anything the symbol server isn't finding for you.
+
+Local symbol files have moved according to where they are packaged and can be found in either the `build\` or `tools\` sub directories in similar spots to where they were before (`\deps\prebuilt\Universal Windows` for prebuilt binaries and 'Win32\Release\Universal Windows' for built frameworks). 

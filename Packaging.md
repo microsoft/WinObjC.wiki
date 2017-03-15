@@ -55,9 +55,9 @@ If you are packaging your own code into a NuGet (for middleware as an example), 
 
 ### How do I upgrade to Packaging from an old SDK?
 
-If you are using a prebuilt SDK, download Visual Studio 2017, and re import your app using the latest **WinObjC.Tools** command line package (Instructions on [README](https://github.com/Microsoft/WinObjC/blob/develop/README.md)).
+If you are using a prebuilt SDK, download Visual Studio 2017, and re import your app using the latest **winobjc-tools** command line package (Instructions on [README](https://github.com/Microsoft/WinObjC/blob/develop/README.md)).
 
-If you are build the SDK locally, please [install Visual Studio 2017]((https://github.com/Microsoft/WinObjC/blob/develop/README.md)), the Nugetizer VSIX (either from the **WinObjC.Tools**
+If you are build the SDK locally, please [install Visual Studio 2017]((https://github.com/Microsoft/WinObjC/blob/develop/README.md)), the Nugetizer VSIX (either from the **winobjc-tools**
 package or directly as described below), and make sure any local/internal feeds are configured to pick up latest beta packages.
 
 ### How are WinObjC packages built locally?
@@ -102,7 +102,7 @@ Make sure that packages are restored. Visual Studio 2017 has an [issue](https://
 
 ### [tbd](https://github.com/Microsoft/WinObjC/issues/) Visual Studio can't open build.sln / tools.sln because it can't recognize .nuproj
 
-Make sure that you have **WinObjC.Tools** installed (see instructions on main README) or manually install the [Nugetizer VSIX](http://bit.ly/nugetizer-2017).
+Make sure that you have **winobjc-tools** installed (see instructions on main README) or manually install the [Nugetizer VSIX](http://bit.ly/nugetizer-2017).
 
 ### [4307](https://github.com/NuGet/Home/issues/4307) Visual Studio Nuget Restore fails with 
 ```

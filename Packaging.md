@@ -96,11 +96,11 @@ Packages are installed to the nuget cache. This is typically located at `C:\User
 
 Cause not known but closing and opening visual studio / restarting the machine seems to make it go away. Several devs hit this briefly but then did not encounter it again.
 
-### [tbd](https://github.com/Microsoft/WinObjC/issues/) Builds fail with Accelerate.lib is missing or other errors that seem like packages are missing.
+### [N/A] Builds fail with Accelerate.lib is missing, can't find ErrorHandling.h or other errors that seem like packages are missing.
 
-Make sure that packages are restored. Visual Studio 2017 has an [issue](https://github.com/NuGet/Home/issues/4633) where it sometimes claims projects are up to date even if they are not. see 4633 below for more information.
+Make sure that packages are restored (Run `.tools\nuget.exe restore .\build\build.sln` from the command line). Visual Studio 2017 has an [issue](https://github.com/NuGet/Home/issues/4633) where it sometimes claims projects are up to date even if they are not. see 4633 below for more information.
 
-### [tbd](https://github.com/Microsoft/WinObjC/issues/) Visual Studio can't open build.sln / tools.sln because it can't recognize .nuproj
+### [N/A] Visual Studio can't open build.sln / tools.sln because it can't recognize .nuproj
 
 Make sure that you have **winobjc-tools** installed (see instructions on main README) or manually install the [Nugetizer VSIX](http://bit.ly/nugetizer-2017).
 
@@ -123,6 +123,10 @@ Try restoring from the commandline. Run `init.ps1` from the repo root to get a c
 ```
 .tools\nuget.exe restore .\build\build.sln
 ```
+
+### [N/A] NuGet Restore from the commandline doesn't seem to do anything.
+
+Make sure that you have selected **MSBuild** as an install step in VS 2017. The new _PackageReference_ style of dependencies only work in MSBuild version 15 or greater. The first line of nuget restore will tell you which version of MSBuild is being used.
 
 ### [N/A] After pulling latest develop (with packaging) I can't seem to debug anymore. Where did my symbols go?
 

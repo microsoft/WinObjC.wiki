@@ -1,4 +1,4 @@
-# Building From Source
+# Setup
 If you'd like to build the SDK from source, you can use the following process:
 
 1. Install **Visual Studio**
@@ -10,11 +10,12 @@ If you'd like to build the SDK from source, you can use the following process:
 3. Clone the repo
 
     `git clone https://github.com/Microsoft/WinObjC`
-3. Navigate into the **build** directory of the repo and double-click on **build.sln** to open the project solution in Visual Studio.
-4. Set the build type to be **Release** and the platform to be **x86**.
-5. Right-click on the solution and select build.
-6. Set the build type to be **Release** and the platform to be **ARM**.
-7. Right-click on the solution and select build.
+3. From the repo root run the following from a **powershell** window:
+```
+  .\init.ps1
+  .\.tools\nuget.exe restore .\build\build.sln
+```
+
 
 # Building from Source (Frameworks)
 To build the SDK from source, follow the steps below:

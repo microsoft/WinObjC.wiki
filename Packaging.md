@@ -12,7 +12,7 @@ NuGet operates on the notion of feeds of packages where a package producer (the 
 
 ## What Packages Does WinObjC Produce
 
-### WinObjC.Tools
+### winobjc-tools
 
 Command line tools / entry point into WinObjC. Includes **vsimporter** and **Visual Studio Extensions**
 

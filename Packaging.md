@@ -90,6 +90,10 @@ The `Any CPU` build platform is used to indicate that both ARM and x86 builds so
 
 Packages are installed to the nuget cache. This is typically located at `C:\Users\your_username\.nuget` The Visual Studio Package Manager has a **Clear Cache** button that can be used if you need to free up space.
 
+### Where are the prebuilt symbol files for debugging?
+
+Local symbol files can be found in `REPO_ROOT\tools\deps\prebuild\Universal%20Windows` which holds all prebuilt symbols (such as libobjc2 which allows debuggers to follow objc messages)
+
 ## Known Issues
 
 ### [2160](https://github.com/Microsoft/WinObjC/issues/2160) Clang Windows pop up all over the place.

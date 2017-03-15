@@ -10,7 +10,7 @@ WinObjC is shipping its code and build integration via [**NuGet**](http://www.nu
 
 NuGet operates on the notion of feeds of packages where a package producer (the WinObjC team) uploads and hosts its packages. For WinObjC, we are choosing to host our packages on nuget.org, the default package feed location. Both Visual Studio's package manager and the NuGet commandline client (which can be downloaded [here](https://dist.nuget.org/win-x86-commandline/v4.0.0/nuget.exe)) have this feed enabled by default. To install a WinObjC package, a developer simply needs to declare a dependency (via either **project.json** or **PackageReference**) to one of our packages (see below), and run `nuget restore` from the commandline or simply build the solution in Visual Studio. Updating is as simple as declaring a different version dependency. See the NuGet [documentation](https://docs.microsoft.com/en-us/nuget/consume-packages/overview-and-workflow) for an in depth overview. 
 
-## What Packages Does WinObjC Produce
+## What Packages Does WinObjC Produce?
 
 ![](https://github.com/Microsoft/WinObjC/wiki/images/Packaging/winobjc_packages.png)
 

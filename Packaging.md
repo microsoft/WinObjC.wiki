@@ -141,3 +141,7 @@ Local symbol files have moved according to where they are packaged and can be fo
 Make sure that you correctly have the version you want to use specified in your **project.json**, as a **PackageReference**, or in your **packages.config**. If you are building a sample app or the SDK itself, make sure you don't have an old locally built package preventing you from using the version from the feed.
 
 Re-run package restore and you should have the desired package now installed.
+
+### [2237](https://github.com/Microsoft/WinObjC/issues/2237) Build break when building "Any CPU" configuration
+
+You can build individual CPUs instead.  (x86 or ARM).

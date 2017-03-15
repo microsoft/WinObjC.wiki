@@ -124,8 +124,8 @@ Try restoring from the commandline. Run `init.ps1` from the repo root to get a c
 .tools\nuget.exe restore .\build\build.sln
 ```
 
-### [tdb] After pulling latest develop (with packaging) I can't seem to debug anymore. Where did my symbols go?
+### [N/A] After pulling latest develop (with packaging) I can't seem to debug anymore. Where did my symbols go?
 
 The symbols for each release should still be indexed nightly. Please file issues for anything the symbol server isn't finding for you.
 
-Local symbol files have moved according to where they are packaged and can be found in either the `build\` or `tools\` sub directories in similar spots to where they were before (`\deps\prebuilt\Universal Windows` for prebuilt binaries and 'Win32\Release\Universal Windows' for built frameworks). 
+Local symbol files have moved according to where they are packaged and can be found in either the `build\` or `tools\` sub directories in similar spots to where they were before (`\deps\prebuilt\Universal Windows` for prebuilt binaries and `Win32\Release\Universal Windows` for built frameworks). Please adjust your symbol search paths accordingly.

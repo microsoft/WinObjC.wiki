@@ -12,6 +12,8 @@ NuGet operates on the notion of feeds of packages where a package producer (the 
 
 ## What Packages Does WinObjC Produce
 
+![](https://github.com/Microsoft/WinObjC/wiki/images/Packaging/winobjc_packages.png)
+
 ### winobjc-tools
 
 Command line tools / entry point into WinObjC. Includes **vsimporter** and **Visual Studio Extensions**

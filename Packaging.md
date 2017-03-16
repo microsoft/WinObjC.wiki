@@ -47,6 +47,10 @@ Third Party Dependencies that WinObjC relies on
 
 Meta package that aids in creation of other packages. Especially useful for Middleware.
 
+## How are WinObjC Packages Versioned?
+
+WinObjC uses [GitVersion](https://github.com/GitTools/GitVersion) with a few [customizations](https://github.com/Microsoft/WinObjC/blob/develop/GitVersion.yml) (great documentation on all these options is found [here](http://gitversion.readthedocs.io/en/latest/configuration/)) to automatically determine package versions based on the git repository tags and branching structure.  The WinObjC release process follows a very similar workflow to [GitFlow](http://nvie.com/posts/a-successful-git-branching-model/) and thus the ground truth for our releases comes from the master branch tags. These tags are created during the release process to snapshot the state of the repository at that time. Our nightly builds and local development then start the cycle for the next release and thus get an incremented patch number along with a prerelease string indicating when they were created. 
+
 ## FAQ for daring developers, cunning contributors, and postulating porcupines
 
 ### Which Packages do I need in my project?

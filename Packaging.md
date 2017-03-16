@@ -84,11 +84,11 @@ In addition to finding packages, consuming a just produced package locally means
 
 ### How do I publish a new package?
 
-The short answer is that you don't. Packages are only built locally to allow a contributor or advanced developer to test out changes. Official packages hosted on nuget.org are built by our build machines and must go through release validation. If you require changes to a package in order to succesfully use it, please submit a pull request so that other WinObjC consumers can benefit as well.
+The short answer is that you don't. Packages are only built locally to allow a contributor or advanced developer to test out changes. Official packages hosted on nuget.org are built by our build machines and must go through release validation. If you require changes to a package in order to successfully use it, please submit a pull request so that other WinObjC consumers can benefit as well.
 
 ### What does `Any CPU` mean for native code?
 
-The `Any CPU` build platform is used to indicate that both ARM and x86 builds sould occur. This allows a single build to produce a full package (which is what our build machine uses). To speed up local development, build x86 or ARM will build a package that only works for that single platform.
+The `Any CPU` build platform is used to indicate that both ARM and x86 builds should occur. This allows a single build to produce a full package (which is what our build machine uses). To speed up local development, build x86 or ARM will build a package that only works for that single platform.
 
 **NOTE:** If you switch platforms, make sure to build a new package for that platform for any local packages previously made.
 
@@ -109,7 +109,7 @@ Error occurred while restoring NuGet packages: The operation failed as details f
 
 Try turning on Lightweight Solution Load (it'll make loading our large build.sln solution faster anyway). This is an **untested** suggestion from the NuGet folks so your mileage may vary.
 
-### [4633](https://github.com/NuGet/Home/issues/4633) Despite needing to restore, Visual Studio Nuget Restore shows: 
+### [4633](https://github.com/NuGet/Home/issues/4633) Despite needing to restore, Visual Studio NuGet Restore shows: 
 ```
 Output window for Package Manager:
 All packages are already installed and there is nothing to restore.
@@ -128,7 +128,7 @@ Make sure that packages are restored (Run `.tools\nuget.exe restore .\build\buil
 
 ### [N/A] Visual Studio can't open build.sln / tools.sln because it can't recognize .nuproj
 
-Make sure that you have **winobjc-tools** installed (see instructions on main README) or manually install the [Nugetizer VSIX](http://bit.ly/nugetizer-2017).
+Make sure that you have **winobjc-tools** installed (see instructions on main README) or manually install the [NuGetizer VSIX](http://bit.ly/nugetizer-2017).
 
 ### [N/A] NuGet Restore from the commandline doesn't seem to do anything.
 
@@ -140,7 +140,7 @@ The symbols for each release should still be indexed nightly. Please file issues
 
 Local symbol files have moved according to where they are packaged and can be found in either the `build\` or `tools\` sub directories in similar spots to where they were before (`\deps\prebuilt\Universal Windows` for prebuilt binaries and `Win32\Release\Universal Windows` for built frameworks). Please adjust your symbol search paths accordingly.
 
-### [N/A] My project isn't using the latest package from nuget.org. What Gives?
+### [N/A] My project isn't using the latest package from nuget.org. What gives?
 
 Make sure that you correctly have the version you want to use specified in your **project.json**, as a **PackageReference**, or in your **packages.config**. If you are building a sample app or the SDK itself, make sure you don't have an old locally built package preventing you from using the version from the feed.
 

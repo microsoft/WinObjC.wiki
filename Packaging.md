@@ -132,7 +132,15 @@ Make sure that you have **winobjc-tools** installed (see instructions on main RE
 
 ### [N/A] NuGet Restore from the commandline doesn't seem to do anything.
 
-Make sure that you have selected **MSBuild** as an install step in VS 2017. The new _PackageReference_ style of dependencies only work in MSBuild version 15 or greater. The first line of nuget restore will tell you which version of MSBuild is being used.
+Make sure that you have selected **MSBuild** as an install step in VS 2017. The new _PackageReference_ style of dependencies only work in MSBuild version **15** or greater. The first line of nuget restore will tell you which version of MSBuild is being used.
+
+Several of our devs accidentally had MSBuild 14.0 in their **PATH** variable that was overriding the one nuget used.
+
+Note that you can override the msbuild version used with: 
+```
+-msbuildversion 15
+```
+[more information](https://docs.microsoft.com/en-us/nuget/tools/nuget-exe-cli-reference#restore)
 
 ### [N/A] After pulling latest develop (with packaging) I can't seem to debug anymore. Where did my symbols go?
 

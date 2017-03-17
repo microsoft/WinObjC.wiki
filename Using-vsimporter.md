@@ -2,13 +2,13 @@
 The vsimporter tool enables you to import your Xcode project into a new Visual Studio Universal Windows Platform (UWP) app project with Objective-C support.
 
 ## Import your Xcode project
-1. Make sure Chocolately is installed. See how to install the latest version [here] (https://chocolatey.org/)
+1. Make sure Chocolately is installed. See how to install the latest version [here](https://chocolatey.org/)
 2. Get the latest version of **WinObjC.Tools**, the command line tools for WinObjC. Run the below command from **powershell** to get the latest version:
     
     ```
     choco upgrade WinObjC.Tools
     ```
-    (more information about this command and its options can be found [here](https://chocolatey.org/docs/commands-upgrade))
+    (more information about this command and its options can be found [here](https://chocolatey.org/docs/commands-upgrade)
 3. From powershell, navigate to the directory containing your Xcode project (.xcodeproj); As an example:
      
     ```
@@ -23,10 +23,67 @@ The vsimporter tool enables you to import your Xcode project into a new Visual S
 5. A Visual Studio solution file is created in your current directory. Double click this file to open your project in Visual Studio.
 6. Press **Ctrl-F5** to build your app and run it on your PC.
 
-## Custom imports and other options
-You can pass the **-i** option at the command line to run the vsimporter tool in interactive mode. Interactive mode lets you see and select the specific configurations of the Xcode project that you wish to import.
+## Command line options for vsimporter
 
-For help running vsimporter, use the **-help** option at the command line to see the full set of supported options.
+#### -alltargets
+Process all targets at the path. Specifying schemes is unavailable with this option.  
+_Default_: True, unless individual targets are set with -target
+#### -allschemes
+Process all schemes at the path. Specifying targets is unavailable with this option.  
+_Default_: True, unless individual schemes are set with -scheme
+#### -configuration [ALL CONFIGURATIONS | Debug | Release]
+Specify configuration(s) to add to the generated Visual Studio project.  
+_Default_: ALL CONFIGURATIONS
+#### -genpackaging=[0|1]
+Disable/Enable the generation of a NuGetizer project (.nuproj) that is automatically set up to build a NuGet package from projects in your solution. This option is enabled by default (set -genpackaging=0 to override) and will add a packaging project whenever a non-app project is imported.  
+_Default_: True, as long as at least one non-app project is imported
+#### -genprojections
+Generate a WinRT projections project that will create a WinMD library from the solution's ObjC code.  
+_Default_: False
+#### -help
+Print full usage message
+#### -interactive
+Enable interactive mode. User will be prompted for options about the import.  
+_Default_: Disabled
+#### -list
+List the targets and configurations in the project.
+#### -loglevel [debug | info | warning | error]
+Set the level of detail to log.  
+_Default_: warning
+#### -project PATH
+Specify path to the .xcodeproj to process
+#### -scheme NAME
+Specify scheme to process. This option is useful when the xcodeproj targets multiple platforms.
+#### -target NAME
+Specify target to process. For example, each project in the xcodeproj will register as individual targets. Run -list beforehand to see the available targets to choose from.
+#### -templates PATH
+Specify path to the vsimporter-templates directory (by default calculated from binary's location). Use this option if you are testing vsimporter from source.
+#### -usage
+Print brief usage message.
+#### -version
+Print the tool's version.
+#### -workspace PATH
+Specify path to the .xcworkspace to process.
+#### -xcconfig FILE
+Apply build settings defined in FILE as overrides.
+
+## How vsimporter imports your Xcode project
+
+vsimporter maps Xcode projects and targets to the closest Visual Studio equivalent. The approximation  of that mapping is listed below:
+
+|        Xcode        |       Visual Studio Equivalent       |
+| :-----------------: | :----------------------------------: |
+|  Aggregate          |  Utility Project                     |
+|  Bundle             |  Utility Project                     |
+|  Framework          |  Static Library (Universal Windows)  |
+|  iOS Application    |  App (Universal Windows)             |
+|  Shared Headers     |  Shared Items Project                |
+|  Static Library     |  Static Library (Universal Windows)  |
+|  Workspace          |  Visual Studio Solution              |
+
+Additionally, vsimporter can generate two other projects for your solution:
+1. Windows Runtime Project - Creates a WinMD library from your ObjC code. See -genprojections above.
+2. Packaging Project - Creates a NuGet package with the outputs of your projects. See -genpackaging above.
 
 ## Known issues with vsimporter
 1. `–f-no-arc-objc` is not supported (`–f-no` is unsupported for any option, as this is normally interpreted by a clang driver). To work around the issue:

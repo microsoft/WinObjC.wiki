@@ -100,7 +100,7 @@ and
 
 (If Alice builds a change for the language or logging packages, these packages will be in `\tools\OutputPackages\Release` and `\tools\OutputPackages\Debug`)
 
-3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution:
+3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution (if she does not have she should consider adding one to control how nuget is configured for that solution):
 
 ```
   <packageSources>
@@ -111,7 +111,23 @@ and
   </packageSources>
 ```
 
-This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable.
+The full `nuget.config` would look like: 
+```
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
+    <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
+    <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
+    <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
+  </packageSources>
+  <activePackageSource>
+    <add key="All" value="(Aggregate source)" />
+  </activePackageSource>
+  <disabledPackageSources />
+</configuration>
+```
+This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
 
 4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages. If she is using **project.json**, she changes the version of her dependencies to match what was just built.  If she is using **`<PackageReference>`** she can instead choose to add the following to her app's .vcxproj:
 

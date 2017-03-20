@@ -82,6 +82,57 @@ In addition to finding packages, consuming a just produced package locally means
 
 **NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages on the machine that may be influencing builds.
 
+
+#### Extremely Advanced Example
+
+When discussing how to find and use local packages it very useful to separate the package producer persona from that of the consumer. In the below example I will discuss a hypothetical scenario in which Alice and Bob work on an app together that uses WinObjC and, as advanced users, they wish to make local changes to WinObjC and share those changes with each other.
+
+1. Alice clones WinObjC and makes changes to fix a small bug in UIKit. She sets an environment variable called **WINOBJC_SDK_ROOT** to where she cloned the repo so that her awesome app can easily point back to it.
+
+2. Alice builds build.sln and sees new output packages at: 
+```
+\build\OutputPackages\Debug
+```
+and
+```
+\build\OutputPackages\Release
+```
+
+(If Alice builds a change for the language or logging packages, these packages will be in `\tools\OutputPackages\Release' and `\tools\OutputPackages\Debug')
+
+3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution:
+
+```
+  <packageSources>
+    <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
+    <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
+    <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
+    <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
+  </packageSources>
+```
+
+This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable.
+
+4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages. If she is using **project.json**, she changes the version of her dependencies to match what was just built.  If she is using **`<PackageReference>`** she can instead choose to add the following to her app's .vcxproj:
+
+```
+  <Import Project="$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets" Condition="Exists('$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets')"/>  
+```
+
+This allows her project to dynamically pick up the just built versions from the output directory to make it a little easier to consume new packages.
+
+5. Bob has not cloned WinObjC but wants to try out Alice's awesome changes.
+
+6. Alice puts her packages on a file share, internal NuGet feed, or otherwise shares them with Bob.
+
+7. Bob updates his nuget.config and project.json to look at these packages and tries out the changes.
+
+8. When Alice and Bob are happy with the changes they submit a pull request so that the change can make its way to the packages on the official nuget feed.
+
+**NOTE:** The above steps are already done for the sample apps in the WinObjC repo and the hope is that most consumers will be able to just use the official package feed without producing new packages themselves.
+
+
+
 ### How do I publish a new package?
 
 The short answer is that you don't. Packages are only built locally to allow a contributor or advanced developer to test out changes. Official packages hosted on nuget.org are built by our build machines and must go through release validation. If you require changes to a package in order to successfully use it, please submit a pull request so that other WinObjC consumers can benefit as well.

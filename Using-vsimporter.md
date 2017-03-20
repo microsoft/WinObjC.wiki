@@ -8,14 +8,13 @@ The vsimporter tool enables you to import your Xcode project into a new Visual S
     ```
     choco upgrade winobjc-tools
     ```
-
-or if you want to use the latest **pre-release version**
-
+    or if you want to use the latest **pre-release version**
     ```
     choco upgrade winobjc-tools --pre
     ```
 
-    (more information about this command and its options can be found [here](https://chocolatey.org/docs/commands-upgrade)
+
+    (more information about this command and its options can be found [here](https://chocolatey.org/docs/commands-upgrade))
 3. From powershell, navigate to the directory containing your Xcode project (.xcodeproj); As an example:
      
     ```

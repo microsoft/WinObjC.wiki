@@ -64,7 +64,7 @@ If you are packaging your own code into a NuGet (for middleware as an example), 
 If you are using a prebuilt SDK, download Visual Studio 2017, and re import your app using the latest **winobjc-tools** command line package (Instructions on [README](https://github.com/Microsoft/WinObjC/blob/develop/README.md)).
 
 If you are building the SDK locally, please [install Visual Studio 2017]((https://github.com/Microsoft/WinObjC/blob/develop/README.md)), the Nugetizer VSIX (either from the **winobjc-tools**
-package or directly as described below), and make sure any local/internal NuGet feeds are configured to pick up latest beta packages if desired.
+package or directly as described below), and make sure any local/internal NuGet feeds are configured to pick up latest beta packages if desired. Please see the [below](https://github.com/Microsoft/WinObjC/wiki/packaging#how-do-i-consume-packages-locally) for how to consume a new locally built SDK.
 
 ### How are WinObjC packages built locally?
 

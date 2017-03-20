@@ -6,8 +6,15 @@ The vsimporter tool enables you to import your Xcode project into a new Visual S
 2. Get the latest version of **WinObjC.Tools**, the command line tools for WinObjC. Run the below command from **powershell** to get the latest version:
     
     ```
-    choco upgrade WinObjC.Tools
+    choco upgrade winobjc-tools
     ```
+
+or if you want to use the latest **pre-release version**
+
+    ```
+    choco upgrade winobjc-tools --pre
+    ```
+
     (more information about this command and its options can be found [here](https://chocolatey.org/docs/commands-upgrade)
 3. From powershell, navigate to the directory containing your Xcode project (.xcodeproj); As an example:
      

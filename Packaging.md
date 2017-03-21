@@ -92,7 +92,7 @@ NuGet allows using a local directory as a package feed when restoring packages. 
 
 In addition to finding packages, consuming a just produced package locally means updating the consumer to pick up the new version. For projects using **project.json** the version needs to be updated locally. For projects using **`<PackageReference>`**, adding [`winobjc.packagereference.override.targets`](https://github.com/Microsoft/WinObjC/blob/develop/common/winobjc.packagereference.override.targets) as an import to your project (an example can be found at bottom of [WOCCatalog.vcxproj](https://github.com/Microsoft/WinObjC/blob/develop/samples/WOCCatalog/WOCCatalog.vsimporter/WOCCatalog-WinStore10/WOCCatalog.vcxproj)) will dynamically adjust version of packages based on what is built locally and what git tags are present. Again for cross repo scenarios, it advisable to set `WINOBJC_SDK_ROOT`. See the below full example.
 
-**NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages on the machine that may be influencing builds.
+**NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages.
 
 #### Extremely Advanced and Extremely Detailed Example 
 <details><summary>(Click to Expand)</summary><p>

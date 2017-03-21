@@ -76,8 +76,7 @@ If you are packaging your own code into a NuGet (for middleware as an example), 
 
 If you are using a prebuilt SDK, download Visual Studio 2017, and re import your app using the latest **winobjc-tools** command line package (Instructions on [README](https://github.com/Microsoft/WinObjC/blob/develop/README.md)).
 
-If you are building the SDK locally, please [install Visual Studio 2017]((https://github.com/Microsoft/WinObjC/blob/develop/README.md)), the Nugetizer VSIX (either from the **winobjc-tools**
-package or directly as described below), and make sure any local/internal NuGet feeds are configured to pick up latest beta packages if desired. Please see the [below](https://github.com/Microsoft/WinObjC/wiki/packaging#how-do-i-consume-packages-locally) for how to consume a new locally built SDK.
+If you are building the SDK locally, follow the [advanced installation instructions](https://github.com/Microsoft/WinObjC#advanced-installation-for-contributors-and-ninjas), and make sure any local/internal NuGet feeds are configured to pick up latest beta packages if desired. Please see the [below](https://github.com/Microsoft/WinObjC/wiki/packaging#how-do-i-consume-packages-locally) for how to consume a new locally built SDK.
 
 ### How are WinObjC packages built locally?
 
@@ -89,9 +88,9 @@ Project output is automatically inferred from all projects that the .nuproj refe
 
 ### How do I consume packages locally?
 
-NuGet allows using a local directory as a package feed when restoring packages. In order to make this as seamless as possible, the output directories for WinObjC packages have been added to the *nuget.config* files where feasible (in the samples directory for instance). In cross repository scenarios, please set `WINOBJC_SDK_ROOT` to your cloned directory and configure the nuget.config to use that.
+NuGet allows using a local directory as a package feed when restoring packages. In order to make this as seamless as possible, the output directories for WinObjC packages have been added to the *nuget.config* files where feasible (in the samples directory for instance). In cross repository scenarios (for example in your app), please set the `WINOBJC_SDK_ROOT` environment variable to your cloned directory and configure the nuget.config to use that as described in the below example.
 
-In addition to finding packages, consuming a just produced package locally means updating the consumer to automatically pick up the new version. Luckily by adding [`winobjc.packagereference.override.targets`](https://github.com/Microsoft/WinObjC/blob/develop/common/winobjc.packagereference.override.targets) as an import to your project (an example can be found at bottom of [WOCCatalog.vcxproj](https://github.com/Microsoft/WinObjC/blob/develop/samples/WOCCatalog/WOCCatalog.vsimporter/WOCCatalog-WinStore10/WOCCatalog.vcxproj)) the version that the consumer depends on can be swapped out on the fly. Again for cross repo scenarios, it advisable to set `WINOBJC_SDK_ROOT`.
+In addition to finding packages, consuming a just produced package locally means updating the consumer to pick up the new version. For projects using **project.json** the version needs to be updated locally. For projects using **`<PackageReference>`**, adding [`winobjc.packagereference.override.targets`](https://github.com/Microsoft/WinObjC/blob/develop/common/winobjc.packagereference.override.targets) as an import to your project (an example can be found at bottom of [WOCCatalog.vcxproj](https://github.com/Microsoft/WinObjC/blob/develop/samples/WOCCatalog/WOCCatalog.vsimporter/WOCCatalog-WinStore10/WOCCatalog.vcxproj)) will dynamically adjust version of packages based on what is built locally and what git tags are present. Again for cross repo scenarios, it advisable to set `WINOBJC_SDK_ROOT`. See the below full example.
 
 **NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages on the machine that may be influencing builds.
 

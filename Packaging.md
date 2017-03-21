@@ -51,6 +51,19 @@ Meta package that aids in creation of other packages. Especially useful for Midd
 
 WinObjC uses [GitVersion](https://github.com/GitTools/GitVersion) with a few [customizations](https://github.com/Microsoft/WinObjC/blob/develop/GitVersion.yml) (great documentation on all these options is found [here](http://gitversion.readthedocs.io/en/latest/configuration/)) to automatically determine package versions based on the git repository tags and branching structure.  The WinObjC release process follows a very similar workflow to [GitFlow](http://nvie.com/posts/a-successful-git-branching-model/) and thus the ground truth for our releases comes from the master branch tags. These tags are created during the release process to snapshot the state of the repository at that time. Our nightly builds and local development then start the cycle for the next release and thus get an incremented patch number along with a prerelease string indicating when they were created. 
 
+#### Example
+```
+WinObjC.Frameworks.0.2.170229-pr-20170318003711
+\----------------/\---------/\----------------/
+        |              |            |
+       (1)            (2)          (3)
+```
+1. Package Name
+2. Latest Git Tag + 1 - Master builds don't get the + 1
+3. Pre-release string with timestamp - Master builds aren't pre-release
+
+
+
 ## FAQ for daring developers, cunning contributors, and postulating porcupines
 
 ### Which Packages do I need in my project?
@@ -83,7 +96,7 @@ In addition to finding packages, consuming a just produced package locally means
 **NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages on the machine that may be influencing builds.
 
 
-#### Extremely Advanced Example
+#### Extremely Advanced and Extremely Detailed Example
 
 When discussing how to find and use local packages it very useful to separate the package producer persona from that of the consumer. In the below example I will discuss a hypothetical scenario in which Alice and Bob work on an app together that uses WinObjC and, as advanced users, they wish to make local changes to WinObjC and share those changes with each other.
 
@@ -129,7 +142,29 @@ The full `nuget.config` would look like:
 ```
 This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
 
-4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages. If she is using **project.json**, she changes the version of her dependencies to match what was just built.  If she is using **`<PackageReference>`** she can instead choose to add the following to her app's .vcxproj:
+4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages. If she is using **project.json**, she changes the version of her dependencies to match what was just built.  For instance she might change:
+```
+. . . 
+  "dependencies": {
+    "WinObjC.Frameowrks": "*"
+  },
+. . .
+```
+
+to be:
+
+```
+. . . 
+  "dependencies": {
+    "WinObjC.Frameowrks": "0.2.170229-dev-20170318003711"
+  },
+. . .
+```
+
+(the actual version should match what is in Alice's **OutputPackages** folder). A more in depth discussion of NuGet Version specifiers is [here](https://docs.microsoft.com/en-us/nuget/create-packages/dependency-versions)
+
+
+If she is using **`<PackageReference>`** she can instead choose to add the following to her app's .vcxproj:
 
 ```
   <Import Project="$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets" Condition="Exists('$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets')"/>  

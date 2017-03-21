@@ -95,9 +95,8 @@ In addition to finding packages, consuming a just produced package locally means
 
 **NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages on the machine that may be influencing builds.
 
-
-#### Extremely Advanced and Extremely Detailed Example
-
+#### Extremely Advanced and Extremely Detailed Example 
+<details><summary>(Click to Expand)</summary><p>
 When discussing how to find and use local packages it very useful to separate the package producer persona from that of the consumer. In the below example I will discuss a hypothetical scenario in which Alice and Bob work on an app together that uses WinObjC and, as advanced users, they wish to make local changes to WinObjC and share those changes with each other.
 
 1. Alice clones WinObjC and makes changes to fix a small bug in UIKit. She sets an environment variable called **WINOBJC_SDK_ROOT** to where she cloned the repo so that her awesome app can easily point back to it.
@@ -182,7 +181,7 @@ This allows her project to dynamically pick up the just built versions from the 
 
 **NOTE:** The above steps are already done for the sample apps in the WinObjC repo and the hope is that most consumers will be able to just use the official package feed without producing new packages themselves.
 
-
+</p></details>
 
 ### How do I publish a new package?
 

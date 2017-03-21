@@ -113,7 +113,7 @@ and
 
 (If Alice builds a change for the language or logging packages, these packages will be in `\tools\OutputPackages\Release` and `\tools\OutputPackages\Debug`)
 
-3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution (if she does not have she should consider adding one to control how nuget is configured for that solution):
+3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution (if she does not have a nuget.config, Alices should consider adding one to control how nuget is configured for that solution):
 
 ```
   <packageSources>

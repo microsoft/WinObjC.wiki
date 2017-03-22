@@ -125,7 +125,7 @@ When discussing how to find and use local packages it very useful to separate th
       ```
       This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
 
-4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages.
+4. Now that her app can find the locally built packages, Alice needs to update the awesome app to depend on the new version of the packages.
 
     - If she is using **project.json**, she changes the version of her dependencies to match what was just built.  For instance she might change:
        ```diff
@@ -161,13 +161,21 @@ When discussing how to find and use local packages it very useful to separate th
 
         This allows her project to dynamically pick up the just built versions from the output directory to make it a little easier to consume new packages.
 
-5. Bob has not cloned WinObjC but wants to try out Alice's awesome changes.
+5. Alice runs nuget restore on her Awesome App's solution and the new packages are installed. She rejoices.
+    - If she is using **project.json** nuget restore happens automatically when building in Visual Studio. See [nuget restore](https://docs.microsoft.com/en-us/nuget/consume-packages/package-restore) documentation.
+    - If she is using **`<PackageReference>`**, she will need to run nuget restore from the command line. If she does not have a copy of nuget.exe, she can run `init.cmd` or `init.ps1` located in the WinObjC repository root to get a copy at %WINOBJC_SDK_ROOT%\.tools\
+             
+              %WINOBJC_SDK_ROOT%\.tools\nuget.exe restore \Path\to\Awesome\app.sln
 
-6. Alice puts her packages on a file share, internal NuGet feed, or otherwise shares them with Bob.
+6. Bob has not cloned WinObjC but wants to try out Alice's awesome changes.
 
-7. Bob updates his nuget.config and project.json to look at these packages and tries out the changes.
+7. Alice puts her packages on a file share, internal NuGet feed, or otherwise shares them with Bob.
 
-8. When Alice and Bob are happy with the changes they submit a pull request so that the change can make its way to the packages on the official nuget feed.
+8. Bob updates his nuget.config and project.json to look at these packages.
+
+9. Bob runs nuget restore and installs Alice's awesome packages.
+
+10. When Alice and Bob are happy with the changes they submit a pull request so that the change can make its way to the packages on the official nuget feed.
 
 **NOTE:** The above steps are already done for the sample apps in the WinObjC repo and the hope is that most consumers will be able to just use the official package feed without producing new packages themselves.
 

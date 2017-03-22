@@ -14,6 +14,8 @@ NuGet operates on the notion of feeds of packages where a package producer (the 
 
 ![](https://github.com/Microsoft/WinObjC/wiki/images/Packaging/winobjc_packages.png)
 
+<details><summary><b>Package Details <i>(Click to Expand)</i></b></summary><p>
+
 ### winobjc-tools
 
 Command line tools / entry point into WinObjC. Includes **vsimporter** and **Visual Studio Extensions**
@@ -46,6 +48,8 @@ Third Party Dependencies that WinObjC relies on
 ### WinObjC.Packaging
 
 Meta package that aids in creation of other packages. Especially useful for Middleware.
+
+</p></details>
 
 ## How are WinObjC Packages Versioned?
 

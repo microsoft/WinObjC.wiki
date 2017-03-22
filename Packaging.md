@@ -94,7 +94,7 @@ In addition to finding packages, consuming a just produced package locally means
 
 **NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages.
 
-<details><summary><b>Extremely Advanced and Extremely Detailed Example (Click to Expand)</b></summary><p>
+<details><summary><b>Extremely Advanced and Extremely Detailed Example <i>(Click to Expand)</i></b></summary><p>
 When discussing how to find and use local packages it very useful to separate the package producer persona from that of the consumer. In the below example I will discuss a hypothetical scenario in which Alice and Bob work on an app together that uses WinObjC and, as advanced users, they wish to make local changes to WinObjC and share those changes with each other.
 
 1. Alice clones WinObjC and makes changes to fix a small bug in UIKit. She sets an environment variable called **WINOBJC_SDK_ROOT** to where she cloned the repo so that her awesome app can easily point back to it.
@@ -103,54 +103,51 @@ When discussing how to find and use local packages it very useful to separate th
   
       (If Alice builds a change for the language or logging packages, these packages will be in `\tools\OutputPackages\Release` and `\tools\OutputPackages\Debug`)
 
-3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution (if she does not have a nuget.config, Alices should consider adding one to control how nuget is configured for that solution):
-
-        <packageSources>
-          <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
-          <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
-          <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
-          <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
-        </packageSources>
-
-      The full `nuget.config` would look like: 
-
+3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution (if she does not have a nuget.config, Alices should consider adding one to control how nuget is configured for that solution). The full `nuget.config` shown as a diff would be: 
+      ```diff
         <?xml version="1.0" encoding="utf-8"?>
         <configuration>
           <packageSources>
-            <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
-            <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
-            <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
-            <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
+      +      <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
+      +      <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
+      +      <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
+      +      <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
           </packageSources>
           <activePackageSource>
             <add key="All" value="(Aggregate source)" />
           </activePackageSource>
           <disabledPackageSources />
         </configuration>
-
+      ```
       This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
 
 4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages. How this is done manually depends on the style of dependency specification used: **[project.json](https://docs.microsoft.com/en-us/nuget/schema/project-json)** or **[`<PackageReference>`](https://docs.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files)** (By default vsimporter uses **project.json**)
 
     - If she is using **project.json**, she changes the version of her dependencies to match what was just built.  For instance she might change:
-
-            . . . 
-            "dependencies": {
-              "WinObjC.Frameworks": "*"
-            },
-            . . .
-
-        to be:
-
-            . . . 
-            "dependencies": {
-              "WinObjC.Frameworks": "0.2.170229-dev-20170318003711"
-            },
-            . . .
+       ```diff
+            {
+              "dependencies": {
+       -         "WinObjC.Frameworks": "*",
+       +         "WinObjC.Frameworks": "0.2.170229-dev-20170318003711"
+                "WinObjC.Language": "*"
+              },
+              "frameworks": {
+                "uap10.0": {
+                  "imports": "native"
+                }
+              },
+              "runtimes": {
+                "win10-arm": {},
+                "win10-x86": {},
+                "win10-arm-aot": {},
+                "win10-x86-aot": {}
+              }
+            }
+       ```
 
        (the actual version should match what is in Alice's **OutputPackages** folder). A more in depth discussion of NuGet Version specifiers is [here](https://docs.microsoft.com/en-us/nuget/create-packages/dependency-versions)
 
-       To help with this, Alice can run `Override-ProjectJson.ps1` (see [here](https://github.com/Microsoft/WinObjC/blob/develop/common/Override-ProjectJson.ps1)) from **Powershell** to update her project.jsons:
+       To help with this, Alice can use the [Package Manager in Visual Studio](https://docs.microsoft.com/en-us/nuget/tools/package-manager-ui) or run `Override-ProjectJson.ps1` (see [here](https://github.com/Microsoft/WinObjC/blob/develop/common/Override-ProjectJson.ps1)) from **Powershell** to update her project.json files:
 
            Override-ProjectJson.ps1 -ProjectJsonSearchPath C:\Path\To\Awesome\App\Repo
 

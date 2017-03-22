@@ -123,7 +123,7 @@ When discussing how to find and use local packages it very useful to separate th
           <disabledPackageSources />
         </configuration>
       ```
-      This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
+      This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** environment variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
 
 4. Now that her app can find the locally built packages, Alice needs to update the awesome app to depend on the new version of the packages.
 

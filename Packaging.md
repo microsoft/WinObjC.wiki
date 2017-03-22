@@ -94,81 +94,71 @@ In addition to finding packages, consuming a just produced package locally means
 
 **NOTE:** Local packages are **always** preferred when using the override targets so make sure to not forget about locally produced packages.
 
-#### Extremely Advanced and Extremely Detailed Example 
-<details><summary>(Click to Expand)</summary><p>
+<details><summary><b>Extremely Advanced and Extremely Detailed Example (Click to Expand)</b></summary><p>
 When discussing how to find and use local packages it very useful to separate the package producer persona from that of the consumer. In the below example I will discuss a hypothetical scenario in which Alice and Bob work on an app together that uses WinObjC and, as advanced users, they wish to make local changes to WinObjC and share those changes with each other.
 
 1. Alice clones WinObjC and makes changes to fix a small bug in UIKit. She sets an environment variable called **WINOBJC_SDK_ROOT** to where she cloned the repo so that her awesome app can easily point back to it.
 
-2. Alice builds build.sln and sees new output packages at: 
-```
-\build\OutputPackages\Debug
-```
-and
-```
-\build\OutputPackages\Release
-```
-
-(If Alice builds a change for the language or logging packages, these packages will be in `\tools\OutputPackages\Release` and `\tools\OutputPackages\Debug`)
+2. Alice builds build.sln and sees new output packages at `\build\OutputPackages\Debug` and `\build\OutputPackages\Release`
+  
+      (If Alice builds a change for the language or logging packages, these packages will be in `\tools\OutputPackages\Release` and `\tools\OutputPackages\Debug`)
 
 3. To try out her changes locally, Alice adds the following lines to the `nuget.config` next to her awesome app's visual studio solution (if she does not have a nuget.config, Alices should consider adding one to control how nuget is configured for that solution):
 
-```
-  <packageSources>
-    <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
-    <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
-    <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
-    <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
-  </packageSources>
-```
+        <packageSources>
+          <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
+          <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
+          <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
+          <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
+        </packageSources>
 
-The full `nuget.config` would look like: 
-```
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <packageSources>
-    <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
-    <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
-    <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
-    <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
-  </packageSources>
-  <activePackageSource>
-    <add key="All" value="(Aggregate source)" />
-  </activePackageSource>
-  <disabledPackageSources />
-</configuration>
-```
-This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
+      The full `nuget.config` would look like: 
 
-4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages. If she is using **project.json**, she changes the version of her dependencies to match what was just built.  For instance she might change:
-```
-. . . 
-  "dependencies": {
-    "WinObjC.Frameowrks": "*"
-  },
-. . .
-```
+        <?xml version="1.0" encoding="utf-8"?>
+        <configuration>
+          <packageSources>
+            <add key="Local WinObjC Tools Packages" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Release\" />
+            <add key="Local WinObjC Tools Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\tools\OutputPackages\Debug\" />
+            <add key="Local WinObjC Frameworks Packages" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Release\" />
+            <add key="Local WinObjC Frameworks Packages - DEBUG" value="%WINOBJC_SDK_ROOT%\build\OutputPackages\Debug\" />
+          </packageSources>
+          <activePackageSource>
+            <add key="All" value="(Aggregate source)" />
+          </activePackageSource>
+          <disabledPackageSources />
+        </configuration>
 
-to be:
+      This way her app can locate the local packages based on the **WINOBJC_SDK_ROOT** variable. See [here](https://docs.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) for more info on `nuget.config`
 
-```
-. . . 
-  "dependencies": {
-    "WinObjC.Frameowrks": "0.2.170229-dev-20170318003711"
-  },
-. . .
-```
+4. Now that her app can find the locally built packages, Alice needs to update the awesome app to look for the new version of the packages. How this is done manually depends on the style of dependency specification used: **[project.json](https://docs.microsoft.com/en-us/nuget/schema/project-json)** or **[`<PackageReference>`](https://docs.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files)** (By default vsimporter uses **project.json**)
 
-(the actual version should match what is in Alice's **OutputPackages** folder). A more in depth discussion of NuGet Version specifiers is [here](https://docs.microsoft.com/en-us/nuget/create-packages/dependency-versions)
+    - If she is using **project.json**, she changes the version of her dependencies to match what was just built.  For instance she might change:
 
+            . . . 
+            "dependencies": {
+              "WinObjC.Frameworks": "*"
+            },
+            . . .
 
-If she is using **`<PackageReference>`** she can instead choose to add the following to her app's .vcxproj:
+        to be:
 
-```
-  <Import Project="$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets" Condition="Exists('$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets')"/>  
-```
+            . . . 
+            "dependencies": {
+              "WinObjC.Frameworks": "0.2.170229-dev-20170318003711"
+            },
+            . . .
 
-This allows her project to dynamically pick up the just built versions from the output directory to make it a little easier to consume new packages.
+       (the actual version should match what is in Alice's **OutputPackages** folder). A more in depth discussion of NuGet Version specifiers is [here](https://docs.microsoft.com/en-us/nuget/create-packages/dependency-versions)
+
+       To help with this, Alice can run `Override-ProjectJson.ps1` (see [here](https://github.com/Microsoft/WinObjC/blob/develop/common/Override-ProjectJson.ps1)) from **Powershell** to update her project.jsons:
+
+           Override-ProjectJson.ps1 -ProjectJsonSearchPath C:\Path\To\Awesome\App\Repo
+
+    - If she is using **`<PackageReference>`** she can instead choose to add the following to her app's .vcxproj:
+
+           <Import Project="$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets" Condition="Exists('$(WINOBJC_SDK_ROOT)\common\winobjc.packagereference.override.targets')"/>  
+
+        This allows her project to dynamically pick up the just built versions from the output directory to make it a little easier to consume new packages.
 
 5. Bob has not cloned WinObjC but wants to try out Alice's awesome changes.
 

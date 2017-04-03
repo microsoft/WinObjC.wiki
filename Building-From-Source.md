@@ -28,10 +28,12 @@ To build the SDK from source, follow the steps below:
 # Building from Source (Tools / Language)
 To build the SDK from source, follow the steps below:
 
-1. Ensure that you have WinObjC.Tools installed.
-2. Open the tools\tools.sln in Visual Studio 2017
-3. Build for the Platform and Configuration of your choice. NOTE: "Any CPU" builds for **both** ARM and x86
-4. tools\OutputPackages will contain the built NuGet packages
+1. Clone all submodules by running from the repo root:  
+    `git submodule update --init --recursive`
+2. Ensure that you have WinObjC.Tools installed.
+3. Open the tools\tools.sln in Visual Studio 2017
+4. Build for the Platform and Configuration of your choice. NOTE: "Any CPU" builds for **both** ARM and x86
+5. tools\OutputPackages will contain the built NuGet packages
 
 ## Git LFS Installer Known Issues
 1. When you run the Git LFS installer, if you choose to change the default installation folder, it’s possible for the **git-lfs.exe** executable to be installed on your **Desktop** and not under the path you selected (the **git-lfs-uninstaller.exe** executable, however, should be automatically installed in the right folder). To fix this, simply copy and paste the **git-lfs.exe** executable from your **Desktop** to the folder you chose for the installation.

@@ -33,24 +33,24 @@ The vsimporter tool enables you to import your Xcode project into a new Visual S
 
 #### -alltargets
 Process all targets at the path. Specifying schemes is unavailable with this option.  
-_Default_: True, unless individual targets are set with -target
+_Default_: True (Enabled), unless individual targets are set with -target
 #### -allschemes
 Process all schemes at the path. Specifying targets is unavailable with this option.  
-_Default_: True, unless individual schemes are set with -scheme
+_Default_: True (Enabled), unless individual schemes are set with -scheme
 #### -configuration [ALL CONFIGURATIONS | Debug | Release]
 Specify configuration(s) to add to the generated Visual Studio project.  
 _Default_: ALL CONFIGURATIONS
 #### -genpackaging=[0|1]
-Disable/Enable the generation of a NuGetizer project (.nuproj) that is automatically set up to build a NuGet package from projects in your solution. This option is enabled by default (set -genpackaging=0 to override) and will add a packaging project whenever a non-app project is imported.  
-_Default_: True, as long as at least one non-app project is imported
+Disable/Enable the addition of a NuGetizer packaging project (.nuproj) to the solution. The generated packaging project is automatically set up to build a NuGet package from projects in your solution. This option is disabled by default. By setting -genpackaging or -genpackaging=1 to enable, a packaging project will be added whenever any non-app project is imported.  
+_Default_: False (Disabled)
 #### -genprojections
 Generate a WinRT projections project that will create a WinMD library from the solution's ObjC code.  
-_Default_: False
+_Default_: False (Disabled)
 #### -help
 Print full usage message
 #### -interactive
 Enable interactive mode. User will be prompted for options about the import.  
-_Default_: Disabled
+_Default_: False (Disabled)
 #### -list
 List the targets and configurations in the project.
 #### -loglevel [debug | info | warning | error]

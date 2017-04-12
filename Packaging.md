@@ -205,19 +205,46 @@ When discussing how to find and use local packages it very useful to separate th
 
 </p></details>
 
-### How do I publish a new package?
+### How do I publish a new WinObjC package?
 
 The short answer is that you don't. Packages are only built locally to allow a contributor or advanced developer to test out changes. Official packages hosted on nuget.org are built by our build machines and must go through release validation. If you require changes to a package in order to successfully use it, please submit a pull request so that other WinObjC consumers can benefit as well.
 
 ### What does `Any CPU` mean for native code?
 
-The `Any CPU` build platform is used to indicate that both ARM and x86 builds should occur. This allows a single build to produce a full package (which is what our build machine uses). To speed up local development, build x86 or ARM will build a package that only works for that single platform.
+The `Any CPU` build platform is used to indicate that both ARM and x86 builds should occur. This allows a single build to produce a full package (which is what our build machine uses). To speed up local development, building x86 or ARM will build a package that only works for that single platform.
 
 **NOTE:** If you switch platforms, make sure to build a new package for that platform for any local packages previously made.
 
 ### Where are packages installed?
 
 Packages are installed to the nuget cache. This is typically located at `C:\Users\your_username\.nuget` The Visual Studio Package Manager has a **Clear Cache** button that can be used if you need to free up space.
+
+### How can I consume WinObjC packages offline?
+
+1. Install WinObjC packages to a local folder:
+
+         nuget.exe install WinObjC.Frameworks -OutputDirectory C:\Path\To\Where\You\Want\To\Store\Packages 
+
+    **NOTE:** WinObjC.Frameworks depends on the rest of the package so this should be sufficient but if you want more fine grained control you can choose install specific versions of specific packages with the `-Version` command line argument. A full list of available WinObjC packages is [here](https://github.com/Microsoft/WinObjC/wiki/Packaging#what-packages-does-winobjc-produce)
+
+    If you need a copy of nuget.exe you can see instructions [here](https://docs.microsoft.com/en-us/nuget/guides/install-nuget). It even supports **Mac OSX and Linux**!
+
+2. Set your local folder as a feed location. This can be done in the [Visual Studio Nuget Package Manager settings](https://docs.microsoft.com/en-us/nuget/tools/package-manager-ui#package-sources) or in a Nuget.Config file (shown below)
+
+      ```diff
+        <?xml version="1.0" encoding="utf-8"?>
+        <configuration>
+          <packageSources>
+      +      <add key="Offline WinObjC Packages" value="C:\Path\To\Where\You\Installed\The\Packages" />
+          </packageSources>
+          <activePackageSource>
+            <add key="All" value="(Aggregate source)" />
+          </activePackageSource>
+          <disabledPackageSources />
+        </configuration>
+      ```
+
+3. Profit. Nuget should now be configured to look locally for packages. 
 
 ## Known Issues
 

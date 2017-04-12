@@ -6,6 +6,30 @@ This document discusses the way WinObjC is packaged and released to customers al
 
 WinObjC is shipping its code and build integration via [**NuGet**](http://www.nuget.org/). NuGet packages are .zip files that carry semantic versioning information and conventions for discovery and installation. More information about what a package is and the details of creating and consuming a NuGet package can be found [here](https://docs.microsoft.com/en-us/nuget/).
 
+## What benefit does a developer get from WinObjC shipping via packages?
+
+1. Updateability
+    
+    NuGet packages are versioned and hosted on [nuget.org](https://www.nuget.org). This makes it really easy for a developer to specify what version of a package to use via the NuGet Package Manager or the project.json file. When a new version of WinObjC ships, that developer can choose to automatically get the latest version by using a floating version specification (`"*"`) or to grab a specific version that works for his or her scenarios. Updating is as simple as changing the version that a developer depends on.
+    
+    A developer can also choose to try out our daily pre-release builds if some required functionality is fresh off the presses. This additional version control is seamlessly integrated into the project and doesn't require managing multiple build drops and wiring up projects to different local folders etc.
+
+2. Portability
+
+    Projects using WinObjC shouldn't need to rely on the state of the machines they are being built on as much as possible. By using NuGet pacakges, projects using WinObjC can be shared / built on different machines with much less configuration / management between machines. As long as Visual Studio 2017 or later is installed (if only this could be described as a dependency as well), a project should be able to be built. 
+
+3. Lightweight
+
+   By not shipping WinObjC as a monolithic zip file, a developer that wants to get started doesn't need to download or build everything to get going. A one line command to install the winobjc-tools package lets a developer quickly see if an application can be imported and then the project handles all dependencies itself in a self contained manner.
+
+4. Componentization 
+
+   WinObjC is a large project that tries to provide functionality for the many frameworks that Objective C developers expect to be available to them. Naturally, a project may not need every single framework and in some cases, a developer may even wish to provide a custom version of certain frameworks. By componentizing WinObjC, a developer can pick and choose what to use more easily (for instance an app written against CoreFoundation may not need anything beyond the Frameworks.Core package). Additionally, this componentization has allowed the WinObjC team to directly use the same compiler and build tools as a developer would increasing coverage and robustness. 
+
+5. Flexibility
+
+   WinObjC is primarily directed at existing Objective-C applications, however, there is nothing stopping a developer adding Objective-C code to an existing project. Using NuGet packages makes this process easier and more familiar (just need to add the dependencies). This allows WinObjC to be used in a wider range of scenarios for our developers.
+
 ## How does a developer get / update / use a WinObjC package?
 
 NuGet operates on the notion of feeds of packages where a package producer (the WinObjC team) uploads and hosts its packages. For WinObjC, we are choosing to host our packages on nuget.org, the default package feed location. Both Visual Studio's package manager and the NuGet commandline client (which can be downloaded [here](https://dist.nuget.org/win-x86-commandline/v4.0.0/nuget.exe)) have this feed enabled by default. To install a WinObjC package, a developer simply needs to declare a dependency (via either **project.json** or **PackageReference**) to one of our packages (see below), and run `nuget restore` from the commandline or simply build the solution in Visual Studio. Updating is as simple as declaring a different version dependency. See the NuGet [documentation](https://docs.microsoft.com/en-us/nuget/consume-packages/overview-and-workflow) for an in depth overview. 

@@ -10,7 +10,7 @@ WinObjC is shipping its code and build integration via [**NuGet**](http://www.nu
 
 1. Updateability
     
-    NuGet packages are versioned and hosted on [nuget.org](https://www.nuget.org). This makes it really easy for a developer to specify what version of a package to use via the NuGet Package Manager or the project.json file. When a new version of WinObjC ships, that developer can choose to automatically get the latest version by using a floating version specification (`"*"`) or to grab a specific version that works for his or her scenarios. Updating is as simple as changing the version that a developer depends on.
+    NuGet packages are versioned and hosted on [nuget.org](https://www.nuget.org). This makes it really easy for a developer to specify what version of a package to use via the NuGet Package Manager or the project.json file. When a new version of WinObjC ships, that developer can choose to automatically get the latest version by using a floating version specification (`"*"`) or a developer can grab a specific version that works for his or her scenarios. Updating is as simple as changing the version that a developer depends on.
     
     A developer can also choose to try out our daily pre-release builds if some required functionality is fresh off the presses. This additional version control is seamlessly integrated into the project and doesn't require managing multiple build drops and wiring up projects to different local folders etc.
 

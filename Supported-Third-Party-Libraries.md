@@ -9,7 +9,7 @@ As many iOS apps make use of third-party libraries and SDKs, we're working to ma
 ## Partially supported
 
 **[Bolts](https://github.com/BoltsFramework/Bolts-ObjC)**: The Bolts library is partially supported. 
-- Background threading is supported by existing WinObjC APIs. A [Usage sample](https://github.com/Microsoft/WinObjC-Samples/tree/develop/ThirdParty/Bolts/BoltsInClasspath) is available on the [WinObjC-samples repository](https://github.com/Microsoft/WinObjC-Samples).
+- Background threading is supported by existing WinObjC APIs. A [usage sample](https://github.com/Microsoft/WinObjC-Samples/tree/develop/ThirdParty/Bolts/BoltsInClasspath) is available on the [WinObjC-samples repository](https://github.com/Microsoft/WinObjC-Samples).
 - App Links is not presently supported.
 
 **[Facebook iOS SDK](https://github.com/facebook/facebook-ios-sdk)**: The Facebook iOS SDK is partially supported. Basic scenarios work, including login. This SDK is a top priority for the iOS bridge team and more functionality will be added in the coming weeks and months. More information coming soon.

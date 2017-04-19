@@ -22,7 +22,7 @@ As many iOS apps make use of third-party libraries and SDKs, we're working to ma
 
 **[OpenUDID](https://github.com/ylechelle/OpenUDID)**: OpenUDID is partially supported. More information coming soon.
 
-**[Reachability](https://developer.apple.com/library/prerelease/content/samplecode/Reachability/Introduction/Intro.html)**
+**[Reachability](https://developer.apple.com/library/prerelease/content/samplecode/Reachability/Introduction/Intro.html)**:
 Apple's Reachability framework is partially supported. The UI in the sample app does not work, but Reachability's main functionality does.
 
 ## Not presently supported
